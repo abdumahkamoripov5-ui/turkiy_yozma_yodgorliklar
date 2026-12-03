@@ -6,32 +6,32 @@
 :root,
 [data-theme="light"] {
   color-scheme: light;
-  --bg: #f5efe3;
-  --bg2: #fffdf8;
-  --bg3: #ebe2cf;
-  --text: #1a2430;
-  --text2: #55606b;
-  --border: #dcd2bd;
-  --border-strong: #b5a685;
-  --accent: #1c6c67;
-  --accent-rgb: 28, 108, 103;
-  --accent2: #134e4a;
-  --accent3: #3c9f96;
-  --accent-grad: linear-gradient(120deg, #2a8781, #1c6c67);
-  --topline-bg: #134e4a;
-  --scholar-gold: #a87a33;
-  --scholar-panel: #efe7d4;
-  --button-text: #fffdf8;
-  --nav-bg: rgba(245, 239, 227, 0.88);
-  --danger: #9a3b29;
-  --shadow: 0 1px 2px rgba(26, 36, 48, 0.06), 0 6px 18px rgba(26, 36, 48, 0.06);
-  --shadow-lg: 0 2px 4px rgba(26, 36, 48, 0.06), 0 18px 40px rgba(26, 36, 48, 0.12);
-  --glow: 0 0 0 4px rgba(28, 108, 103, 0.16);
-  --radius: 14px;
-  --radius-lg: 22px;
+  --bg: #f4f6f9;
+  --bg2: #ffffff;
+  --bg3: #e9edf3;
+  --text: #0e1b2e;
+  --text2: #55627a;
+  --border: #d6dde8;
+  --border-strong: #98a5ba;
+  --accent: #1d3a66;
+  --accent-rgb: 29, 58, 102;
+  --accent2: #112548;
+  --accent3: #3d6496;
+  --accent-grad: linear-gradient(120deg, #2a4f85, #1d3a66);
+  --topline-bg: #0e1b2e;
+  --scholar-gold: #8f6a2c;
+  --scholar-panel: #edf1f6;
+  --button-text: #ffffff;
+  --nav-bg: rgba(255, 255, 255, 0.94);
+  --danger: #9b2c2c;
+  --shadow: 0 1px 2px rgba(14, 27, 46, 0.05), 0 4px 12px rgba(14, 27, 46, 0.05);
+  --shadow-lg: 0 1px 3px rgba(14, 27, 46, 0.06), 0 12px 28px rgba(14, 27, 46, 0.09);
+  --glow: 0 0 0 3px rgba(29, 58, 102, 0.18);
+  --radius: 8px;
+  --radius-lg: 12px;
   --transition: 0.22s cubic-bezier(0.2, 0.7, 0.2, 1);
   --motion-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --font-display: "Playfair Display", "Iowan Old Style", Georgia, serif;
+  --font-display: "Source Serif 4", "Source Serif Pro", Georgia, serif;
   --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-inscription: "Segoe UI Historic", "Noto Sans Old Turkic", "Noto Sans Runic", serif;
   --pattern-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M24 6l4 8-4 8-4-8zM6 24l8-4 8 4-8 4zM24 30l4 8-4 8-4-8zM30 24l8-4 8 4-8 4z' fill='%231c6c67' fill-opacity='.07'/%3E%3C/svg%3E");
@@ -41,24 +41,24 @@
 [data-theme="dark"],
 html[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0e1a1f;
-  --bg2: #15242a;
-  --bg3: #1d3036;
-  --text: #ece5d4;
-  --text2: #a7b3b1;
-  --border: #293d44;
-  --border-strong: #4a6168;
-  --accent: #6cc2b8;
-  --accent-rgb: 108, 194, 184;
-  --accent2: #9ad9d0;
-  --accent3: #3f9e95;
-  --accent-grad: linear-gradient(120deg, #8fd5cb, #5fb8ad);
-  --topline-bg: #0a2725;
-  --scholar-gold: #d6a65a;
-  --scholar-panel: #12222a;
-  --button-text: #0e1a1f;
-  --nav-bg: rgba(14, 26, 31, 0.88);
-  --danger: #e08a74;
+  --bg: #0b1220;
+  --bg2: #111a2b;
+  --bg3: #18243a;
+  --text: #e6ebf3;
+  --text2: #9aa6ba;
+  --border: #1f2c42;
+  --border-strong: #3a4a64;
+  --accent: #8fb3e8;
+  --accent-rgb: 143, 179, 232;
+  --accent2: #b7cdf0;
+  --accent3: #5f88c4;
+  --accent-grad: linear-gradient(120deg, #a9c6f0, #7ea6dd);
+  --topline-bg: #070d18;
+  --scholar-gold: #d1a866;
+  --scholar-panel: #131e31;
+  --button-text: #0b1220;
+  --nav-bg: rgba(11, 18, 32, 0.92);
+  --danger: #e7998a;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 22px rgba(0, 0, 0, 0.25);
   --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.3), 0 22px 46px rgba(0, 0, 0, 0.4);
   --glow: 0 0 0 4px rgba(108, 194, 184, 0.2);
@@ -73,17 +73,17 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.65;
-  letter-spacing: -0.005em;
+  font-size: 15px;
+  line-height: 1.6;
+  letter-spacing: 0;
   -webkit-font-smoothing: antialiased;
 }
 #root { overflow-x: clip; min-height: 100vh; display: flex; flex-direction: column; }
 #root > main { flex: 1; }
 h1, h2, h3, h4 { color: var(--text); margin: 0; line-height: 1.15; font-weight: 600; }
-h1 { font-family: var(--font-display); font-size: clamp(2.2rem, 4.6vw, 3.6rem); letter-spacing: -0.02em; font-weight: 600; }
-h2 { font-family: var(--font-display); font-size: clamp(1.6rem, 2.8vw, 2.2rem); letter-spacing: -0.015em; font-weight: 600; }
-h3 { font-size: 1.15rem; letter-spacing: -0.01em; }
+h1 { font-family: var(--font-display); font-size: clamp(2rem, 3.6vw, 2.9rem); letter-spacing: -0.01em; font-weight: 700; }
+h2 { font-family: var(--font-display); font-size: clamp(1.4rem, 2.2vw, 1.8rem); letter-spacing: -0.005em; font-weight: 600; }
+h3 { font-size: 1.02rem; font-weight: 600; letter-spacing: 0; }
 h4 { font-size: 1rem; }
 p { margin: 0 0 1em; color: var(--text2); }
 a { color: var(--accent); text-decoration: none; transition: color var(--transition); }
@@ -307,7 +307,7 @@ label { color: var(--text); font-weight: 500; font-size: 0.92rem; }
 }
 .corpus-collection:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); color: var(--text); }
 .corpus-collection-image { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg3); display: grid; place-items: center; }
-.corpus-collection-image:not(:has(img)) { background: radial-gradient(120% 90% at 30% 20%, #2f8a83, #134e4a 70%); }
+.corpus-collection-image:not(:has(img)) { background: radial-gradient(120% 90% at 30% 20%, #3d6496, #1d3a66 70%); }
 .corpus-collection-image:not(:has(img)) .corpus-mini-runes { position: static; color: rgba(255, 253, 248, 0.92); font-size: 2.4rem; letter-spacing: 0.3em; text-align: center; }
 .corpus-collection-image:not(:has(img)) .corpus-period { position: absolute; top: 16px; left: 16px; color: #fffdf8; background: rgba(255, 253, 248, 0.14); }
 .corpus-collection-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--motion-ease); }
@@ -544,3 +544,23 @@ tr:last-child td { border-bottom: 0; }
   .scholar-language select { max-width: 64px; }
   .scholar-controls .btn { padding: 0 10px; }
 }
+
+/* Skeleton loading placeholder: use <div className="skeleton" /> while data loads */
+.skeleton {
+  display: block;
+  min-height: 1em;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--bg2) 0%, var(--scholar-panel) 50%, var(--bg2) 100%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+@keyframes skeleton-shimmer {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+}
+
+/* Nav links stay on one line */
+.scholar-desktop a { white-space: nowrap; }
