@@ -513,4 +513,30 @@ tr:last-child td { border-bottom: 0; }
   .corpus-section { padding-top: 64px; }
   .corpus-tools-band { padding: 56px 0; margin-top: 64px; }
   .corpus-reading-visual { aspect-ratio: 4 / 3; }
+
+  /* Header: keep brand, language, theme, account and menu on one line */
+  .scholar-nav { gap: 8px; }
+  .scholar-brand { gap: 9px; min-width: 0; }
+  .scholar-mark { width: 38px; height: 38px; border-radius: 11px; font-size: 1.2rem; }
+  .scholar-brand > span:last-child { font-size: 1rem; white-space: nowrap; }
+  .scholar-controls { gap: 6px; flex-shrink: 0; }
+  .scholar-language { padding: 0 2px 0 6px; min-height: 38px; }
+  .scholar-language select { max-width: 88px; font-size: 0.78rem; text-overflow: ellipsis; }
+  .scholar-icon-button { width: 38px; height: 38px; }
+  .scholar-controls .btn { min-height: 38px; padding: 0 12px; font-size: 0.82rem; }
+  .scholar-controls .btn svg { display: none; }
+  .scholar-mobile-toggle { width: 38px; height: 38px; }
+
+  /* Hero caption on the stele photo: stack the place and year */
+  .corpus-image-label { grid-template-columns: minmax(0, 1fr); left: 20px; right: 20px; bottom: 22px; gap: 4px; }
+  .corpus-image-label strong { font-size: 1.55rem; }
+  .corpus-image-label > span:last-child { flex-wrap: wrap; }
+  .corpus-image-label b { margin-left: auto; font-size: 1.3rem; }
+  .corpus-photo-credit { top: 12px; right: 12px; max-width: 70%; font-size: 0.64rem; line-height: 1.3; }
+}
+
+@media (max-width: 420px) {
+  .scholar-brand > span:last-child { font-size: 0.92rem; }
+  .scholar-language select { max-width: 64px; }
+  .scholar-controls .btn { padding: 0 10px; }
 }
