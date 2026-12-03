@@ -160,7 +160,28 @@ class PollAdmin(admin.ModelAdmin):
         response['Content-Disposition'] = 'attachment; filename="turkiy-meros-postlar.txt"'
         return response
 
-    actions = [approve, social_drafts]
+    @admin.action(description='Ijtimoiy tarmoq uchun SVG kartochka yuklab olish')
+    def social_cards(self, request, queryset):
+        import io
+        import zipfile
+        from .social_card import render_poll_card
+        polls = list(queryset.prefetch_related('options').order_by('starts_at', 'pk'))
+        if not polls:
+            self.message_user(request, 'Kampaniya tanlanmadi.', messages.WARNING)
+            return None
+        if len(polls) == 1:
+            response = HttpResponse(render_poll_card(polls[0]), content_type='image/svg+xml; charset=utf-8')
+            response['Content-Disposition'] = f'attachment; filename="turkiy-meros-kartochka-{polls[0].pk}.svg"'
+            return response
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as archive:
+            for poll in polls:
+                archive.writestr(f'turkiy-meros-kartochka-{poll.pk}.svg', render_poll_card(poll))
+        response = HttpResponse(buffer.getvalue(), content_type='application/zip')
+        response['Content-Disposition'] = 'attachment; filename="turkiy-meros-kartochkalar.zip"'
+        return response
+
+    actions = [approve, social_drafts, social_cards]
 
 
 @admin.register(PollVote)

@@ -13,8 +13,9 @@ Interfeys: o‘zbek, rus va ingliz. Tarixiy manbalar o‘z tilida qoladi.
 
 Mehmon menyusida kashf etish va lug‘at; hisobga kirgach bosh sahifa, yodgorliklar,
 lug‘at, tadqiqot vositalari, hamjamiyat va saqlanganlar ko‘rinadi.
-Saqlash faqat hisobga kirgach ishlaydi; tanlangan so‘zlar ushbu brauzerda
-foydalanuvchi nomi bilan alohida saqlanadi. Qurilmalararo sinxronlash ulanmagan.
+Saqlash faqat hisobga kirgach ishlaydi; saqlangan elementlar serverda (`/workspace/items/`)
+hisob bilan bog‘lanadi va qurilmalar o‘rtasida sinxronlanadi. Eski brauzer xatcho‘plari
+birinchi kirishda bir marta serverga ko‘chiriladi.
 Xarita, vaqt shkalasi, konkordans, CSV/JSON eksport va taklif yuborish
 tadqiqot vositalarida joylashgan.
 
@@ -45,6 +46,9 @@ Admin → Ovoz berish kampaniyalari → tanlash → “Ijtimoiy tarmoq uchun pos
 matnlarini yuklab olish” orqali bir xil uslubdagi matnlar olinadi.
 Bu amal postni tashqi tarmoqqa joylamaydi. Vizual postning referens rasmi
 taqdim etilmagani uchun uning dizayniga aynan moslashtirish bajarilmagan.
+Buning o‘rniga umumiy shablon bor: Admin → Ovoz berish kampaniyalari → tanlash →
+“Ijtimoiy tarmoq uchun SVG kartochka yuklab olish” (1080×1080, bitta kampaniya — SVG;
+bir nechta — ZIP). Bu referens dizayn emas, faqat boshlang‘ich shablon.
 
 ## Faoliyat qaydlari
 
