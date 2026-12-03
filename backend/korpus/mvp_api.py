@@ -17,12 +17,43 @@ from rest_framework_simplejwt.tokens import RefreshToken
 
 from .models import Book, WordEntry, MediaLesson, WordPoll, PollOption, PollVote, ResearchWork, SourceLink
 from .throttling import ScopedRateThrottle
+from .demo_audio import demo_audio_url
 
 
 class WordSerializer(serializers.ModelSerializer):
+    reviewed = serializers.SerializerMethodField()
+    audio = serializers.SerializerMethodField()
+    audio_kind = serializers.SerializerMethodField()
+    audio_credit = serializers.SerializerMethodField()
+    audio_demo = serializers.SerializerMethodField()
+
+    def get_audio_demo(self, obj):
+        return not (obj.audio_approved and obj.audio) and bool(demo_audio_url(obj))
+
+    def get_audio(self, obj):
+        url = obj.audio.url if obj.audio_approved and obj.audio else demo_audio_url(obj)
+        if not url:
+            return None
+        request = self.context.get('request')
+        return request.build_absolute_uri(url) if request else url
+
+    def get_audio_kind(self, obj):
+        if self.get_audio_demo(obj):
+            return 'ai'
+        return obj.audio_kind if obj.audio_approved and obj.audio else None
+
+    def get_audio_credit(self, obj):
+        if self.get_audio_demo(obj):
+            return 'Microsoft Edge TTS · uz-UZ-MadinaNeural'
+        return obj.audio_credit if obj.audio_approved and obj.audio else ''
+
+    def get_reviewed(self, obj):
+        return obj.reviewed_at is not None and obj.reviewed_by_id is not None
+
     class Meta:
         model = WordEntry
-        fields = ['id', 'word', 'meaning', 'example', 'source', 'status', 'monument', 'campaign']
+        fields = ['id', 'word', 'pronunciation', 'meaning', 'example', 'source', 'status',
+                  'monument', 'campaign', 'equivalents', 'reviewed', 'audio', 'audio_kind', 'audio_credit', 'audio_demo', 'provenance']
 
 
 class BookSerializer(serializers.ModelSerializer):
@@ -79,7 +110,7 @@ class PollSerializer(serializers.ModelSerializer):
 
 
 class PublicReadOnlyViewSet(viewsets.ReadOnlyModelViewSet):
-    permission_classes = [permissions.AllowAny]
+    permission_classes = [permissions.IsAuthenticated]
     search_fields = ['title', 'description']
 
 
@@ -100,6 +131,87 @@ class WordViewSet(PublicReadOnlyViewSet):
     queryset = WordEntry.objects.filter(published=True)
     serializer_class = WordSerializer
     search_fields = ['word', 'meaning', 'example']
+    throttle_scope = 'search'
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        if self.request.query_params.get('scope') == 'core':
+            from django.db.models import Q
+            from .models import Monument
+            from .corpus_scope import core_monuments
+            queryset = queryset.filter(Q(monument__isnull=True) | Q(monument__in=core_monuments(
+                Monument.objects.filter(status='Chop etilgan'))))
+        reviewed = self.request.query_params.get('reviewed')
+        if reviewed == '1':
+            queryset = queryset.filter(reviewed_at__isnull=False, reviewed_by__isnull=False)
+        elif reviewed == '0':
+            from django.db.models import Q
+            queryset = queryset.filter(Q(reviewed_at__isnull=True) | Q(reviewed_by__isnull=True))
+        return queryset
+
+    def filter_queryset(self, queryset):
+        filtered = super().filter_queryset(queryset)
+        query = self.request.query_params.get('search', '').strip()
+        if self.action == 'list' and query and len(query) <= 150:
+            from .models import WordForm
+            from .research import canonical
+            from django.db.models import Q
+            key = canonical(query)
+            ids = [form.word_id for form in WordForm.objects.filter(published=True,
+                reviewed=True, reviewed_by__isnull=False, word__published=True)
+                if canonical(form.form) == key or canonical(form.lemma) == key]
+            exact_ids = [entry.pk for entry in queryset.only('id', 'word') if canonical(entry.word) == key]
+            return queryset.filter(Q(pk__in=filtered.values('pk')) | Q(pk__in=ids + exact_ids)).order_by('word', 'pk')
+        return filtered
+
+    @action(detail=True, methods=['get'])
+    def occurrences(self, request, pk=None):
+        from .models import Monument, WordForm
+        from .reading import normalize_word
+        from .research import corpus_rows, bibliography_text, result_target, WORD_RE
+        entry = self.get_object()
+        key = normalize_word(entry.word)
+        forms = {key}
+        if entry.provenance.get('verification') == 'source_prepared':
+            for form in entry.provenance.get('attested_forms', []):
+                if isinstance(form, str):
+                    forms.add(normalize_word(form))
+        for form in WordForm.objects.filter(published=True, reviewed=True, reviewed_by__isnull=False):
+            if form.word_id == entry.pk or normalize_word(form.lemma) == key:
+                forms.add(normalize_word(form.form))
+        results = []
+        from .corpus_scope import apply_scope
+        monuments = apply_scope(Monument.objects.filter(status='Chop etilgan'), request.query_params).prefetch_related('reading_lines')
+        for monument in monuments:
+            for line in corpus_rows(monument):
+                words = WORD_RE.findall(line.get('transliteration', ''))
+                if forms.intersection(normalize_word(word) for word in words):
+                    if len(results) == 100:
+                        return Response({'results': results, 'truncated': True})
+                    results.append({'monument': monument.pk, 'title': monument.title, **line,
+                        'source': line.get('source') or bibliography_text(monument),
+                        'target': result_target(monument.pk, line['position'] if line['alignment'] != 'unavailable' else None)})
+        return Response({'results': results, 'truncated': False})
+
+    @action(detail=False, methods=['get'], throttle_classes=[ScopedRateThrottle])
+    def lookup(self, request):
+        from .reading import normalize_word
+        from .models import WordForm
+        query = request.query_params.get('q', '').strip()
+        if not query or len(query) > 100:
+            raise ValidationError({'q': '1–100 belgili so‘z kiriting.'})
+        key = normalize_word(query)
+        form_ids = {form.word_id for form in WordForm.objects.filter(published=True, reviewed=True,
+            reviewed_by__isnull=False, word__published=True) if normalize_word(form.form) == key}
+        matches = []
+        for entry in self.get_queryset().iterator():
+            source_forms = entry.provenance.get('attested_forms', []) if entry.provenance.get('verification') == 'source_prepared' else []
+            source_match = isinstance(source_forms, list) and any(isinstance(form, str) and normalize_word(form) == key for form in source_forms)
+            if normalize_word(entry.word) == key or entry.pk in form_ids or source_match:
+                matches.append(entry)
+                if len(matches) == 20:
+                    break
+        return Response({'query': query, 'results': self.get_serializer(matches, many=True).data})
 
 
 class LessonViewSet(PublicReadOnlyViewSet):
@@ -263,6 +375,8 @@ class RegisterView(APIView):
         except IntegrityError:
             raise ValidationError({'username': 'Bu foydalanuvchi nomi band.'})
         token = RefreshToken.for_user(user)
+        from .signals import record
+        record(request, 'login', user=user)
         return Response({'username': user.username, 'is_staff': False,
                          'access': str(token.access_token), 'refresh': str(token)}, status=201)
 
@@ -278,4 +392,5 @@ class HealthView(APIView):
                 cursor.fetchone()
         except Exception:
             return Response({'status': 'unavailable'}, status=503)
-        return Response({'status': 'ok', 'mvp': True, 'release': os.environ.get('RENDER_GIT_COMMIT', 'local')})
+        return Response({'status': 'ok', 'mvp': True, 'release': (
+            os.environ.get('VERCEL_GIT_COMMIT_SHA') or os.environ.get('RENDER_GIT_COMMIT', 'local'))})

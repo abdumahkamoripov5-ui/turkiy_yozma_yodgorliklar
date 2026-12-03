@@ -4,13 +4,17 @@ from django.http import HttpResponse
 from django.urls import reverse
 from django.utils.html import format_html
 from django.utils.safestring import mark_safe
-from django.db.models import Sum
+from django.db.models import Sum, Count, Q, Exists, OuterRef
 from django.utils import timezone
 from django.core.mail import send_mail
 from django.conf import settings as django_settings
 from .csv_utils import safe_cell
-from .models import Monument, SiteSettings, MonumentSubmission, LoginActivity
+from .models import Monument, MonumentLine, SiteSettings, MonumentSubmission, LoginActivity
 from . import mvp_admin  # noqa: F401
+from . import research_admin  # noqa: F401
+from . import translation_admin  # noqa: F401
+from .admin_forms import MonumentAdminForm
+from .scientific_review import ScientificReviewMixin, approve_scientific_content
 
 
 # ── Custom actions ─────────────────────────────────────────────────────────────
@@ -47,13 +51,63 @@ def export_csv(modeladmin, request, queryset):
 
 # ── Monument Admin ─────────────────────────────────────────────────────────────
 
+class MonumentLineInline(admin.StackedInline):
+    model = MonumentLine
+    extra = 0
+    fields = ['position', 'label', 'original', 'transliteration', 'translation', 'source',
+              'certainty', 'editorial_note', 'facsimile_url', 'image_region', 'provenance', 'reviewed_by', 'reviewed_at', 'published']
+    readonly_fields = ['reviewed_by', 'reviewed_at']
+
+    class Media:
+        js = ['korpus/admin/facsimile.js']
+        css = {'all': ['korpus/admin/facsimile.css']}
+
+
+class EditorialQualityFilter(admin.SimpleListFilter):
+    title = 'Ma’lumot sifati'
+    parameter_name = 'editorial_quality'
+
+    def lookups(self, request, model_admin):
+        return [('source', 'Manbasi yetishmaydi'), ('text', 'Transliteratsiyasi yo‘q'),
+                ('translation', 'Tarjimasi yo‘q'), ('image', 'Surati yo‘q'), ('pending', 'Tekshirilmagan satrlari bor')]
+
+    def queryset(self, request, queryset):
+        if self.value() in ('source', 'text', 'translation'):
+            field = {'source': 'source', 'text': 'transliteration', 'translation': 'translation'}[self.value()]
+            lines = MonumentLine.objects.filter(monument_id=OuterRef('pk'), published=True).exclude(**{field: ''})
+            queryset = queryset.annotate(has_editorial=Exists(lines)).filter(has_editorial=False)
+            return queryset.filter(bibliography=[]) if self.value() == 'source' else queryset.filter(**{'transliteration' if self.value() == 'text' else 'translation': ''})
+        if self.value() == 'image':
+            return queryset.filter(image='')
+        if self.value() == 'pending':
+            return queryset.filter(reading_lines__published=False).distinct()
+        return queryset
+
+
+@admin.register(MonumentLine)
+class MonumentLineAdmin(ScientificReviewMixin, admin.ModelAdmin):
+    list_display = ['monument', 'position', 'label', 'certainty', 'source', 'published']
+    list_filter = ['published', 'certainty', 'monument__script']
+    search_fields = ['monument__title', 'label', 'original', 'transliteration', 'source']
+    autocomplete_fields = ['monument']
+    ordering = ['monument', 'position']
+    readonly_fields = ['reviewed_by', 'reviewed_at']
+    actions = [approve_scientific_content]
+
+    class Media:
+        js = ['korpus/admin/facsimile.js']
+        css = {'all': ['korpus/admin/facsimile.css']}
+
+
 @admin.register(Monument)
 class MonumentAdmin(admin.ModelAdmin):
+    form = MonumentAdminForm
+    inlines = [MonumentLineInline]
     list_display = [
         'image_preview', 'title', 'year', 'script_badge',
         'category', 'location', 'word_count', 'views_count', 'featured'
     ]
-    list_filter  = ['script', 'category', 'featured', 'language']
+    list_filter  = ['script', 'category', 'featured', 'language', EditorialQualityFilter]
     search_fields = ['title', 'description', 'location', 'transliteration']
     list_editable = ['featured']
     ordering      = ['year']
@@ -150,13 +204,14 @@ class MonumentAdmin(admin.ModelAdmin):
     def changelist_view(self, request, extra_context=None):
         extra_context = extra_context or {}
         qs = self.get_queryset(request)
-        agg = qs.aggregate(total_views=Sum('views'), total_words=Sum('word_count'))
+        agg = qs.aggregate(total_views=Sum('views'), total_words=Sum('word_count'),
+                           total=Count('pk'), featured_count=Count('pk', filter=Q(featured=True)))
         extra_context['summary_html'] = mark_safe(
             f'<div style="display:flex;gap:16px;margin-bottom:16px;flex-wrap:wrap">'
             f'<div style="background:#161b22;border:1px solid #30363d;border-radius:10px;'
             f'padding:12px 20px;min-width:120px">'
             f'<div style="font-size:11px;color:#8b949e;text-transform:uppercase;letter-spacing:1px">Jami</div>'
-            f'<div style="font-size:24px;font-weight:800;color:#d4a944">{qs.count()}</div></div>'
+            f'<div style="font-size:24px;font-weight:800;color:#d4a944">{agg["total"]}</div></div>'
             f'<div style="background:#161b22;border:1px solid #30363d;border-radius:10px;'
             f'padding:12px 20px;min-width:120px">'
             f'<div style="font-size:11px;color:#8b949e;text-transform:uppercase;letter-spacing:1px">Ko\'rishlar</div>'
@@ -169,7 +224,7 @@ class MonumentAdmin(admin.ModelAdmin):
             f'padding:12px 20px;min-width:120px">'
             f'<div style="font-size:11px;color:#8b949e;text-transform:uppercase;letter-spacing:1px">Tanlangan</div>'
             f'<div style="font-size:24px;font-weight:800;color:#f85149">'
-            f'{qs.filter(featured=True).count()}</div></div>'
+            f'{agg["featured_count"]}</div></div>'
             f'</div>'
         )
         return super().changelist_view(request, extra_context=extra_context)
@@ -427,6 +482,49 @@ class LoginActivityAdmin(admin.ModelAdmin):
 
 # ── Admin site customization ───────────────────────────────────────────────────
 
+from .models import UserActivity
+
+
+@admin.register(UserActivity)
+class UserActivityAdmin(admin.ModelAdmin):
+    list_display = ['user', 'method', 'path', 'status', 'timestamp']
+    list_filter = ['method', 'status', 'timestamp']
+    search_fields = ['user__username', 'path']
+    date_hierarchy = 'timestamp'
+
+    def get_urls(self):
+        from django.urls import path
+        return [path('report/', self.admin_site.admin_view(self.report_view),
+                     name='korpus_useractivity_report')] + super().get_urls()
+
+    def report_view(self, request):
+        from django.core.exceptions import PermissionDenied
+        from django.template.response import TemplateResponse
+        from .analytics import usage_report
+        report = usage_report(request)
+        if report is None:
+            raise PermissionDenied
+        return TemplateResponse(request, 'admin/analytics_report.html', {
+            **self.admin_site.each_context(request), 'title': 'Tashriflar va foydalanish statistikasi',
+            'report': report, 'opts': self.model._meta,
+        })
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+
 admin.site.site_header  = "Turkiy Korpus — Boshqaruv Paneli"
 admin.site.site_title   = "Turkiy Korpus Admin"
 admin.site.index_title  = "Yodgorliklar boshqaruvi"
+
+# Phase-two content and JWT internals are not part of the editorial workspace.
+# Unregistering removes their admin routes without deleting stored records.
+from .models import Book, MediaLesson, ResearchWork, PollVote
+from rest_framework_simplejwt.token_blacklist.models import OutstandingToken, BlacklistedToken
+
+for archived_model in (Book, MediaLesson, ResearchWork, PollVote, OutstandingToken, BlacklistedToken):
+    if admin.site.is_registered(archived_model):
+        admin.site.unregister(archived_model)

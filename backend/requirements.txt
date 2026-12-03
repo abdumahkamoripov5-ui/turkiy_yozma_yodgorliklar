@@ -8,6 +8,7 @@ djangorestframework-simplejwt==5.5.1
 django-filter==25.1
 django-cors-headers==4.9.0
 Pillow==12.2.0
+openpyxl==3.1.5
 
 # ── Production / deploy (Render) ──────────────────────────
 gunicorn==23.0.0
@@ -17,3 +18,4 @@ dj-database-url==3.0.1
 
 # Yuklangan fayllar uchun tashqi xotira (S3 / Cloudflare R2) — AWS_STORAGE_BUCKET_NAME berilganda
 django-storages[s3]==1.14.6
+google-cloud-translate==3.28.0

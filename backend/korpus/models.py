@@ -2,6 +2,8 @@ import os
 import uuid
 
 from django.db import models
+from django.conf import settings
+from django.utils import timezone
 
 
 def _random_name(folder, filename):
@@ -137,6 +139,62 @@ class Monument(models.Model):
         }
 
 
+class MonumentLine(models.Model):
+    monument = models.ForeignKey(Monument, on_delete=models.CASCADE, related_name='reading_lines')
+    position = models.PositiveIntegerField('Tartib', default=1)
+    label = models.CharField('Satr belgisi', max_length=80, blank=True)
+    original = models.TextField('Asl yozuv', blank=True)
+    transliteration = models.TextField('Transliteratsiya', blank=True)
+    translation = models.TextField('Tarjima', blank=True)
+    source = models.CharField('Nashr / manba va sahifa', max_length=1000, blank=True)
+    published = models.BooleanField('Tekshirilgan va nashr qilingan', default=False)
+    facsimile_url = models.URLField('Satr surati URL', blank=True, max_length=2000)
+    image_region = models.JSONField('Suratdagi hudud: x, y, width, height (%)', default=dict, blank=True)
+    certainty = models.CharField('O‘qilish holati', max_length=20, choices=[('certain', 'Aniq'), ('uncertain', 'Noaniq'), ('restored', 'Tiklangan')], default='certain')
+    editorial_note = models.TextField('Ilmiy izoh', blank=True)
+    provenance = models.JSONField('Nashr, huquqlar va tekshiruv tarixi', default=dict, blank=True)
+    reviewed_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name='reviewed_monument_lines')
+    reviewed_at = models.DateTimeField('Mustaqil ilmiy tasdiq vaqti', null=True, blank=True)
+
+    class Meta:
+        ordering = ['position', 'id']
+        verbose_name = 'Parallel satr'
+        verbose_name_plural = 'Parallel satrlar'
+        constraints = [models.UniqueConstraint(fields=['monument', 'position'], name='unique_monument_line_position')]
+        permissions = [('review_monumentline', 'Parallel satrni ilmiy tasdiqlash')]
+
+    def save(self, *args, **kwargs):
+        if self.pk:
+            previous = type(self).objects.filter(pk=self.pk).first()
+            if previous and any(getattr(previous, field) != getattr(self, field) for field in
+                ('original', 'transliteration', 'translation', 'source', 'provenance', 'certainty', 'editorial_note', 'label')):
+                self.reviewed_by = None
+                self.reviewed_at = None
+                if kwargs.get('update_fields') is not None:
+                    kwargs['update_fields'] = set(kwargs['update_fields']) | {'reviewed_by', 'reviewed_at'}
+        super().save(*args, **kwargs)
+
+    def clean(self):
+        from django.core.exceptions import ValidationError
+        if not any(value.strip() for value in [self.original, self.transliteration, self.translation]):
+            raise ValidationError('Satrga kamida bitta matn kiriting.')
+        if self.published and not self.source.strip():
+            raise ValidationError({'source': 'Tekshirilgan satr uchun nashr va sahifani ko‘rsating.'})
+        region = self.image_region
+        if region:
+            keys = ('x', 'y', 'width', 'height')
+            if (not isinstance(region, dict) or set(region) != set(keys)
+                    or any(type(region.get(k)) not in (int, float) or not 0 <= region[k] <= 100 for k in keys)
+                    or region['width'] <= 0 or region['height'] <= 0
+                    or region['x'] + region['width'] > 100 or region['y'] + region['height'] > 100):
+                raise ValidationError({'image_region': 'x, y, width, height foizlarda; hudud surat chegarasidan chiqmasin.'})
+        if self.facsimile_url and not self.facsimile_url.startswith(('https://', 'http://')):
+            raise ValidationError({'facsimile_url': 'HTTP yoki HTTPS surat manzilini kiriting.'})
+
+    def __str__(self):
+        return f'{self.monument}: {self.label or self.position}'
+
+
 class MonumentSubmission(models.Model):
     STATUS_CHOICES = [
         ('pending',  'Kutilmoqda'),
@@ -223,6 +281,44 @@ class LoginActivity(models.Model):
         return f"{who} — {self.get_event_display()} ({self.timestamp:%d.%m.%Y %H:%M})"
 
 
+class UserActivity(models.Model):
+    user = models.ForeignKey('auth.User', on_delete=models.SET_NULL, null=True)
+    method = models.CharField(max_length=10)
+    path = models.CharField(max_length=250)
+    status = models.PositiveSmallIntegerField()
+    timestamp = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    class Meta:
+        ordering = ['-timestamp']
+        verbose_name = 'Foydalanuvchi faoliyati'
+        verbose_name_plural = 'Foydalanuvchi faoliyati'
+
+
+class SiteVisit(models.Model):
+    visitor_key = models.UUIDField(db_index=True)
+    session_key = models.UUIDField(default=uuid.uuid4, unique=True)
+    user = models.ForeignKey('auth.User', null=True, blank=True, on_delete=models.SET_NULL)
+    started_at = models.DateTimeField(auto_now_add=True, db_index=True)
+    last_seen = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        verbose_name = 'Sayt tashrifi'
+        verbose_name_plural = 'Sayt tashriflari'
+
+
+class PageView(models.Model):
+    visit = models.ForeignKey(SiteVisit, on_delete=models.CASCADE, related_name='pageviews')
+    event_key = models.UUIDField(unique=True)
+    user = models.ForeignKey('auth.User', null=True, blank=True, on_delete=models.SET_NULL)
+    page = models.CharField(max_length=32)
+    timestamp = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    class Meta:
+        indexes = [models.Index(fields=['page', 'timestamp'], name='pageview_page_time')]
+        verbose_name = 'Sahifa ochilishi'
+        verbose_name_plural = 'Sahifa ochilishlari'
+
+
 class SiteSettings(models.Model):
     site_title = models.CharField(max_length=255, default="Turkiy Yozma Yodgorliklar Korpusi")
     site_subtitle = models.CharField(max_length=500, default="VII–XI asrlardagi turkiy yozma merosning elektron to'plami")
@@ -241,3 +337,5 @@ class SiteSettings(models.Model):
 from .mvp_models import (  # noqa: E402,F401
     Book, WordEntry, MediaLesson, WordPoll, PollOption, PollVote, ResearchWork, SourceLink,
 )
+from .research_models import EditorialSuggestion, ResearchItem, WordForm, ReadingVariant  # noqa: E402,F401
+from .translation_models import InterfaceTranslation  # noqa: E402,F401

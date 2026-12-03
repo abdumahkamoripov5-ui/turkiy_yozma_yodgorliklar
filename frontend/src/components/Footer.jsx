@@ -1,57 +1,7 @@
 import { Link } from 'react-router-dom'
-import { useApp } from '../context/AppContext'
-
+import { ArrowUpRight } from 'lucide-react'
+import { useCopy } from '../mvp/copy'
 export default function Footer() {
-  const { t } = useApp()
-  return (
-    <footer className="site-footer">
-      <div className="container" style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(180px,1fr))', gap:'1.5rem' }}>
-        <div>
-          <div style={{ fontSize:'1.1rem', fontWeight:700, color:'var(--accent)', marginBottom:'0.75rem' }}>
-            𐰴 Turkiy Meros
-          </div>
-          <p style={{ fontSize:'0.85rem', color:'var(--text2)', lineHeight:1.5 }}>
-            Yozma meros, ochiq kitobxona va o‘rganish makoni. MVPdagi namuna materiallar ilmiy tekshiruvni talab qiladi.
-          </p>
-        </div>
-        <div>
-          <div style={{ fontWeight:600, marginBottom:'0.75rem', fontSize:'0.9rem' }}>{t('footer_pages')}</div>
-          <div style={{ display:'flex', flexDirection:'column', gap:'0.4rem' }}>
-            {[
-              ['/monuments', t('nav_monuments')],
-              ['/library', 'Kitobxona'],
-              ['/learn', 'Bolalar va o‘smirlar'],
-              ['/polls', 'Ovoz berish'],
-              ['/timeline', t('nav_timeline')],
-              ['/stats', t('nav_stats')],
-              ['/about', t('nav_about')],
-            ].map(([to, label]) => (
-              <Link key={to} to={to} style={{ fontSize:'0.85rem', color:'var(--text2)' }}>{label}</Link>
-            ))}
-          </div>
-        </div>
-        <div>
-          <div style={{ fontWeight:600, marginBottom:'0.75rem', fontSize:'0.9rem' }}>{t('footer_other')}</div>
-          <div style={{ display:'flex', flexDirection:'column', gap:'0.4rem' }}>
-            {[
-              ['/concordance', t('nav_concordance')],
-              ['/compare', t('nav_compare')],
-              ['/bibliography', t('nav_bibliography')],
-              ['/glossary', t('nav_glossary')],
-              ['/submit', t('nav_submit')],
-            ].map(([to, label]) => (
-              <Link key={to} to={to} style={{ fontSize:'0.85rem', color:'var(--text2)' }}>{label}</Link>
-            ))}
-          </div>
-        </div>
-        <div>
-          <div style={{ fontWeight:600, marginBottom:'0.75rem', fontSize:'0.9rem' }}>{t('footer_contact')}</div>
-          <Link to="/research" style={{ fontSize:'0.85rem', color:'var(--text2)' }}>Ilmiy ish yuborish →</Link>
-        </div>
-      </div>
-      <div className="container" style={{ marginTop:'1.5rem', paddingTop:'1rem', borderTop:'1px solid var(--border)', textAlign:'center', fontSize:'0.8rem', color:'var(--text2)' }}>
-        𐰴 · © {new Date().getFullYear()} Turkiy Meros — {t('footer_rights')}
-      </div>
-    </footer>
-  )
+  const c = useCopy()
+  return <footer className="scholar-footer" id="site-footer"><div className="container"><div className="scholar-footer-grid"><div><Link to="/" className="scholar-brand"><span className="scholar-mark" aria-hidden="true">𐱅</span><span>Turkiy Meros<small>VII–VIII · DIGITAL HUMANITIES</small></span></Link><p>{c('Asrlarni bog‘laydigan matnlar. Dalillarga tayangan izlanishlar. Barchamizga tegishli meros.', 'Тексты, соединяющие века. Исследования на основе источников. Наше общее наследие.', 'Texts that connect centuries. Research grounded in evidence. A heritage we share.')}</p></div><div><h3>{c('Korpusni o‘rganing', 'Изучайте корпус', 'Explore the corpus')}</h3><Link to="/monuments">{c('Yodgorliklar', 'Памятники', 'Monuments')}</Link><Link to="/words">{c('Tarixiy lug‘at', 'Исторический словарь', 'Historical dictionary')}</Link><Link to="/map">{c('Geografik xarita', 'Географическая карта', 'Geographical atlas')}</Link><Link to="/timeline">{c('Vaqt shkalasi', 'Хронология', 'Timeline')}</Link></div><div><h3>{c('Tadqiqot uchun', 'Для исследователей', 'For researchers')}</h3><Link to="/corpus">{c('Qidiruv va konkordans', 'Поиск и конкорданс', 'Search and concordance')}</Link><Link to="/sources">{c('Ilmiy manbalar', 'Научные источники', 'Scholarly sources')}</Link><Link to="/quality">{c('Korpus sifati', 'Качество корпуса', 'Corpus quality')}</Link><Link to="/guide">{c('Qo‘llanma va tamoyillar', 'Руководство и принципы', 'Guide and principles')}</Link><Link to="/submit">{c('Hissa qo‘shish', 'Внести вклад', 'Contribute')} <ArrowUpRight size={13} /></Link></div></div><div className="scholar-footer-bottom"><span>© {new Date().getFullYear()} Turkiy Meros</span><span>{c('Har bir matnning manbasi va foydalanish shartlarini tekshiring.', 'Проверяйте источник и условия использования каждого текста.', 'Check each text’s source and reuse conditions.')}</span><Link to="/guide#citation">{c('Qanday iqtibos olinadi?', 'Как цитировать?', 'How to cite')}</Link></div></div></footer>
 }

@@ -36,18 +36,22 @@ WORDFREQ_CACHE_TIMEOUT = 3600
 # ── Filters ───────────────────────────────────────────────────────────────────
 
 class MonumentFilter(FilterSet):
-    year_min  = NumberFilter(field_name='year', lookup_expr='gte')
+    year_min  = NumberFilter(method='filter_year_min')
     year_max  = NumberFilter(field_name='year', lookup_expr='lte')
     script    = CharFilter(field_name='script', lookup_expr='iexact')
     category  = CharFilter(field_name='category', lookup_expr='iexact')
     featured  = CharFilter(method='filter_featured')
+    location = CharFilter(field_name='location', lookup_expr='icontains')
+
+    def filter_year_min(self, qs, name, value):
+        return qs.filter(Q(year_end__gte=value) | Q(year_end__isnull=True, year__gte=value))
 
     def filter_featured(self, qs, name, value):
         return qs.filter(featured=(value.lower() == 'true'))
 
     class Meta:
         model  = Monument
-        fields = ['script', 'category', 'language', 'featured', 'year_min', 'year_max']
+        fields = ['script', 'category', 'language', 'location', 'featured', 'year_min', 'year_max']
 
 
 # ── Custom JWT — username ni javobga qo'shish ─────────────────────────────────
@@ -76,7 +80,7 @@ class MonumentViewSet(viewsets.ModelViewSet):
     queryset = Monument.objects.filter(status='Chop etilgan').order_by('year')
     filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]
     filterset_class = MonumentFilter
-    search_fields   = ['title', 'description', 'location', 'transliteration', 'translation']
+    search_fields   = ['title', 'title_original', 'description', 'location', 'full_text', 'transliteration', 'translation']
     ordering_fields = ['year', 'views', 'title', 'importance', 'word_count']
     ordering        = ['year']
 
@@ -93,11 +97,12 @@ class MonumentViewSet(viewsets.ModelViewSet):
         if (self.request.query_params.get('include_drafts') == '1'
                 and user.is_authenticated and user.is_staff):
             return qs
-        return qs.filter(status='Chop etilgan')
+        from .research import filtered_monuments
+        return filtered_monuments(self.request.query_params)
 
     def get_permissions(self):
         if self.action in ('list', 'retrieve', 'featured', 'stats', 'concordance', 'word_frequency'):
-            return [permissions.AllowAny()]
+            return [permissions.IsAuthenticated()]
         return [permissions.IsAdminUser()]
 
     def retrieve(self, request, *args, **kwargs):
@@ -113,13 +118,15 @@ class MonumentViewSet(viewsets.ModelViewSet):
 
     @action(detail=False, methods=['get'], url_path='featured')
     def featured(self, request):
-        qs = self.get_queryset().filter(featured=True)
+        qs = self.get_queryset()
+        qs = qs.filter(featured=True)
         serializer = self.get_serializer(qs, many=True)
         return Response(serializer.data)
 
     @action(detail=False, methods=['get'], url_path='stats')
     def stats(self, request):
-        qs = Monument.objects.filter(status='Chop etilgan')
+        from .research import filtered_monuments, frequency_data, corpus_rows
+        qs = filtered_monuments(request.query_params)
         agg = qs.aggregate(
             total_views=Sum('views'),
             total_words=Sum('word_count'),
@@ -141,11 +148,15 @@ class MonumentViewSet(viewsets.ModelViewSet):
             if year is not None:
                 by_century[(year < 0, century_of(year))] += 1
         centuries = sorted(by_century.items(), key=lambda kv: -kv[0][1] if kv[0][0] else kv[0][1])
+        lexical = frequency_data({**request.query_params.dict(), 'field': 'transliteration', 'limit': '1'})
+        line_total = sum(1 for monument in qs for line in corpus_rows(monument) if line.get('transliteration', '').strip())
         return Response({
             'total':      qs.count(),
             'totalViews': agg['total_views'] or 0,
-            'totalWords': agg['total_words'] or 0,
-            'totalLines': agg['total_lines'] or 0,
+            'totalWords': lexical['total_tokens'],
+            'totalLines': line_total,
+            'recordedTotalWords': agg['total_words'] or 0,
+            'countingMethod': 'published_transliteration_tokens',
             'byScript':   by_script,
             'byCategory': by_category,
             'byCentury':  [
@@ -160,7 +171,8 @@ class MonumentViewSet(viewsets.ModelViewSet):
         q = request.query_params.get('q', '').strip()
         if not q or len(q) < 2:
             return Response({'error': "Kamida 2 ta belgi kiriting"}, status=400)
-        cache_key = f'concordance:{content_version()}:{hashlib.sha256(q.encode()).hexdigest()}'
+        scope = request.query_params.get('scope', '')
+        cache_key = f'concordance:{content_version()}:{hashlib.sha256((scope + chr(0) + q).encode()).hexdigest()}'
         cached = cache.get(cache_key)
         if cached is not None:
             return Response(cached)
@@ -174,7 +186,8 @@ class MonumentViewSet(viewsets.ModelViewSet):
         # re.IGNORECASE — moslik o'rinlari asl matnda hisoblanadi. text.lower() ba'zi
         # harflarda (masalan 'İ' → 'i̇') qator uzunligini o'zgartirib, o'rinlarni siljitardi.
         pattern = re.compile(re.escape(q), re.IGNORECASE)
-        qs = Monument.objects.filter(status='Chop etilgan')
+        from .corpus_scope import apply_scope
+        qs = apply_scope(Monument.objects.filter(status='Chop etilgan'), self.request.query_params)
         for m in qs:
             if len(results) >= max_results:
                 break
@@ -207,7 +220,7 @@ class MonumentViewSet(viewsets.ModelViewSet):
             return Response({'error': "limit butun son bo'lishi kerak"}, status=400)
         limit = max(1, min(limit, 300))
 
-        cache_key = f'word-frequency:{content_version()}'
+        cache_key = f'word-frequency:{content_version()}:{request.query_params.get("scope", "")}'
         top = cache.get(cache_key)
         if top is None:
             top = self._word_counts().most_common(300)
@@ -221,7 +234,8 @@ class MonumentViewSet(viewsets.ModelViewSet):
     def _word_counts(self):
         word_re = re.compile(r"[^\W\d_]+(?:['’ʼʻ][^\W\d_]+)*", re.UNICODE)
         counter = Counter()
-        qs = Monument.objects.filter(status='Chop etilgan').exclude(transliteration='')
+        from .corpus_scope import apply_scope
+        qs = apply_scope(Monument.objects.filter(status='Chop etilgan'), self.request.query_params).exclude(transliteration='')
         for text in qs.values_list('transliteration', flat=True):
             for word in word_re.findall(text or ''):
                 word = word.lower()
@@ -233,7 +247,7 @@ class MonumentViewSet(viewsets.ModelViewSet):
 # ── MonumentSubmission API ────────────────────────────────────────────────────
 
 class SubmissionCreateView(APIView):
-    permission_classes = [permissions.AllowAny]
+    permission_classes = [permissions.IsAuthenticated]
     # Spam va begona manzillarga xat yuborishni cheklash (settings: 'submit')
     throttle_classes = [ScopedRateThrottle]
     throttle_scope = 'submit'
@@ -321,14 +335,15 @@ class SiteSettingsView(APIView):
 # ── Export ────────────────────────────────────────────────────────────────────
 
 class ExportView(APIView):
-    permission_classes = [permissions.AllowAny]
+    permission_classes = [permissions.IsAuthenticated]
     throttle_classes = [ExportRateThrottle]
 
     def get(self, request):
         import csv
         from django.http import HttpResponse, JsonResponse
         fmt = request.query_params.get('format', 'json')
-        qs  = Monument.objects.filter(status='Chop etilgan').order_by('year')
+        from .research import filtered_monuments
+        qs = filtered_monuments(request.query_params)
 
         if fmt == 'csv':
             response = HttpResponse(content_type='text/csv; charset=utf-8')
