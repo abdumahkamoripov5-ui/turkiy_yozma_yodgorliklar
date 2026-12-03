@@ -21,6 +21,9 @@ try{
  await call('Page.reload');await new Promise(r=>setTimeout(r,350))
  await until(`Boolean(document.querySelector('.corpus-home'))`)
  await run('document.fonts.ready.then(()=>true)')
+ // Lazy images below the fold only load once scrolled into view.
+ for (let y = 0; y <= 6; y++) { await run(`window.scrollTo(0, document.body.scrollHeight * ${y} / 6)`); await new Promise(r=>setTimeout(r,250)) }
+ await run('window.scrollTo(0, 0)')
  await until(`[...document.images].every(i=>i.complete)`)
  assert.equal(await run('document.querySelectorAll("h1").length'),1)
  assert.equal(await run('document.documentElement.scrollWidth<=innerWidth'),true,'desktop overflow')

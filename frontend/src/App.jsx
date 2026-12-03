@@ -6,7 +6,6 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Home from './pages/CorpusHome'
 import ErrorBoundary from './components/ErrorBoundary'
-import './mvp/landing.css'
 import MotionEffects from './components/MotionEffects'
 import UsageTracker from './components/UsageTracker'
 
