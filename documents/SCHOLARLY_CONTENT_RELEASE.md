@@ -79,6 +79,16 @@ Render build va Vercelning aniq chaqiriladigan `bootstrap_vercel` jarayoniga ush
 
 ## Tekshiruv
 
-Backend testlari: 123 ta. Manba paketining takroriy importi, tahrirlarni saqlash, pozitsiya to‘qnashuvida rollback, haqiqiy shakldan lug‘atga o‘tish, eksportda huquqlar, soxta tasdiqning oldini olish va tahrirdan keyin tasdiqni bekor qilish tekshirildi.
+Backend testlari: 147 ta (2026-12-03 tekshiruvi, shu jumladan sayt marshrutlari va SVG kartochka). Frontend testlari: 10 ta; lint va production build toza. Manba paketining takroriy importi, tahrirlarni saqlash, pozitsiya to‘qnashuvida rollback, haqiqiy shakldan lug‘atga o‘tish, eksportda huquqlar, soxta tasdiqning oldini olish va tahrirdan keyin tasdiqni bekor qilish tekshirildi.
 
 Brauzer: haqiqiy nashr skani yuklanishi, fransuzcha ko‘chirma, 11/37 ko‘rsatkichlari, qapıγqa shaklidan qapıγ maqolasiga o‘tish, provenance bilan eksport va mobil o‘lcham tekshirildi. Production build ham muvaffaqiyatli tugadi.
+
+2026-12-03 tekshiruvi: `corpus-browser.mjs` va `corpus-workflow-browser.mjs` (Vite dev server, 5173) o‘tdi. `npm audit` dastlab 3 ta zaiflik (2 yuqori, 1 kritik) ko‘rsatdi — `react-router` yangilandi, hozir 0. `audit_corpus` natijasi: 17 yodgorlik, 37 ta manbali lug‘at yozuvi, 11 ta manbali parallel satr, 0 ta ekspert tasdiqlangan satr.
+
+## Ochiq ishlar (inson mutaxassis talab qiladi)
+
+- **Ekspert tasdig‘i:** 0 ta satr va 0 ta lug‘at yozuvi mustaqil filolog tomonidan tasdiqlangan. Bu kodda bajarilmaydi; filolog hisobi va `korpus.review_*` huquqi kerak.
+- **Davrdan tashqari nashr qilingan yodgorliklar (10 ta):** Bugut bitigi (584), Yenisey, Talas, Xuastuanift, Turfon, Suji, Irq Bitig, Altun Yoruq, Qutadg‘u Bilig, Devonu Lug‘atit Turk. Ular `/monuments` ro‘yxatida ko‘rinadi; asosiy korpus filtri (`scope=core`) ularni chiqarib tashlaydi. Nashrda qolishi yoki yashirilishi tahririyat qarori.
+- **Manbasi tayyor bo‘lmagan qoralamalar (5 ta):** Tonyuquq, Ongin, Kul-chur (Ixe-Xushotu), Tariat (Terxin), Shine-Usu. Ularning parallel satrlari uchun manba nashri `documents/corpus_sources/` da yo‘q; ularni taxmin bilan to‘ldirish mumkin emas.
+- **Kültigin va Bilge Xoqon:** to‘liq tahririy qatlamlar yo‘q (faqat tanlangan 11 parcha). To‘liq matn uchun Thomsen nashridagi qolgan sahifalarni filolog bilan ishlash kerak.
+- **Import shabloni:** `documents/parallel-lines-template.csv` bo‘sh — `import_corpus_lines` buni to‘g‘ri rad etadi (“No text lines found”). Haqiqiy satrlar mutaxassis tomonidan to‘ldiriladi.
