@@ -12,7 +12,7 @@ MONUMENTS = [
         "title": "Tonyuquq bitigi",
         "title_original": "𐱃𐰆𐰪𐰸𐰸",
         "year": 716, "year_end": 720,
-        "location": "Moʻg'uliston, Nalayh tumani",
+        "location": "Moʻgʻuliston, Nalayh tumani",
         "script": "koktürk", "category": "bitiglar", "language": "Koʻhna turkiy",
         "description": (
             "Ikkinchi Koʻktürk xoqonligining davlat arbobi va sarkardasi dono Toʻnyuquq "
@@ -36,7 +36,7 @@ MONUMENTS = [
             "Малов С.Е. (1951). Памятники древнетюркской письменности.",
             "Aydın E. (2019). Türklerin Bilge Atası Tonyukuk.",
         ],
-        "tags": ["Koʻktürk", "runik", "memuar", "Moʻg'uliston"],
+        "tags": ["Koʻktürk", "runik", "memuar", "Moʻgʻuliston"],
         "views": 245, "word_count": 312, "line_count": 62,
         "importance": 5, "featured": True,
     },
@@ -44,7 +44,7 @@ MONUMENTS = [
         "title": "Kültigin bitigi",
         "title_original": "𐰚𐰇𐰠 𐱅𐰃𐰏𐰤",
         "year": 732, "year_end": None,
-        "location": "Moʻg'uliston, Arxangay viloyati",
+        "location": "Moʻgʻuliston, Arxangay viloyati",
         "script": "koktürk", "category": "bitiglar", "language": "Koʻhna turkiy",
         "description": (
             "Ikkinchi Koʻktürk xoqonligining buyuk sarkardasi Kultegin sharafiga akasi "
@@ -64,7 +64,7 @@ MONUMENTS = [
             "Kişi oγlïnta üzä ečüm apam Bumïn qaγan İstämi qaγan olurmïş."
         ),
         "translation": (
-            "Yuqorida koʻk osmon, pastda qoʻng'ir yer yaratilganda, ikkisi orasida inson bolalari yaratilgan.\n"
+            "Yuqorida koʻk osmon, pastda qoʻngʻir yer yaratilganda, ikkisi orasida inson bolalari yaratilgan.\n"
             "Inson bolalari uzra ota-bobolarim Bumin xoqon (va) Istami xoqon taxtga oʻtirgan."
         ),
         "image": IMG + "Kultigin%20Monument%20of%20Orkhon%20Inscriptions.jpeg?width=800",
@@ -82,10 +82,10 @@ MONUMENTS = [
         "title": "Bilge Xoqon bitigi",
         "title_original": "𐰋𐰃𐰠𐰏𐰀 𐰴𐰍𐰣",
         "year": 735, "year_end": None,
-        "location": "Moʻg'uliston, Arxangay viloyati",
+        "location": "Moʻgʻuliston, Arxangay viloyati",
         "script": "koktürk", "category": "bitiglar", "language": "Koʻhna turkiy",
         "description": (
-            "Ikkinchi Koʻktürk xoqonligi hukmdori Bilga xoqon vafotidan soʻng oʻg'li "
+            "Ikkinchi Koʻktürk xoqonligi hukmdori Bilga xoqon vafotidan soʻng oʻgʻli "
             "oʻrnattirgan yodgorlik. Xoqonning xalqqa murojaati, davlat birligi va "
             "ibrat haqidagi oʻgitlari bitilgan."
         ),
@@ -119,7 +119,7 @@ MONUMENTS = [
         "title": "Ongin bitigi",
         "title_original": "Ongin",
         "year": 720, "year_end": None,
-        "location": "Moʻg'uliston, Oʻvorxangay viloyati",
+        "location": "Moʻgʻuliston, Oʻvorxangay viloyati",
         "script": "koktürk", "category": "bitiglar", "language": "Koʻhna turkiy",
         "description": (
             "Ongin daryosi boʻyidan topilgan runik bitik. Ikkinchi xoqonlik davri "
@@ -138,7 +138,7 @@ MONUMENTS = [
             "Clauson G. (1957). The Ongin Inscription. JRAS.",
             "Радлов В.В. (1895). Атлас древностей Монголии.",
         ],
-        "tags": ["Koʻktürk", "runik", "Moʻg'uliston"],
+        "tags": ["Koʻktürk", "runik", "Moʻgʻuliston"],
         "views": 98, "word_count": 154, "line_count": 12,
         "importance": 3, "featured": False,
     },
@@ -146,7 +146,7 @@ MONUMENTS = [
         "title": "Kul-chur bitigi (Ixe-Xushotu)",
         "title_original": "Küli Čor",
         "year": 724, "year_end": None,
-        "location": "Moʻg'uliston, Toʻv viloyati",
+        "location": "Moʻgʻuliston, Toʻv viloyati",
         "script": "koktürk", "category": "bitiglar", "language": "Koʻhna turkiy",
         "description": (
             "Tardush qabilalarini boshqargan sarkarda Kul-chur xotirasiga oʻrnatilgan "
@@ -172,17 +172,17 @@ MONUMENTS = [
         "title": "Bugut bitigi",
         "title_original": "Bugut",
         "year": 584, "year_end": None,
-        "location": "Moʻg'uliston, Arxangay viloyati",
-        "script": "sogd", "category": "bitiglar", "language": "Soʻg'd tili",
+        "location": "Moʻgʻuliston, Arxangay viloyati",
+        "script": "sogd", "category": "bitiglar", "language": "Soʻgʻd tili",
         "description": (
             "Birinchi Koʻktürk xoqonligi davridan qolgan eng qadimgi tosh bitik. "
-            "Taspar xoqon xotirasiga oʻrnatilgan boʻlib, matni soʻg'd tilida bitilgan."
+            "Taspar xoqon xotirasiga oʻrnatilgan boʻlib, matni soʻgʻd tilida bitilgan."
         ),
         "significance": (
-            "Toshning uch tarafi soʻg'dcha, bir tarafi brahma yozuvida — ilk xoqonlik "
-            "davrida soʻg'd tili rasmiy diplomatiya tili boʻlganining yorqin dalili."
+            "Toshning uch tarafi soʻgʻdcha, bir tarafi brahma yozuvida — ilk xoqonlik "
+            "davrida soʻgʻd tili rasmiy diplomatiya tili boʻlganining yorqin dalili."
         ),
-        "full_text": "(Soʻg'd tilida, ilmiy transliteratsiyada)\n…βγy mγʾn tykyn…",
+        "full_text": "(Soʻgʻd tilida, ilmiy transliteratsiyada)\n…βγy mγʾn tykyn…",
         "transliteration": "…baγi Maγan tegin…",
         "translation": "…ilohiy Magʻan-tegin…",
         "image": IMG + "Bugut.jpg?width=800",
@@ -190,7 +190,7 @@ MONUMENTS = [
         "bibliography": [
             "Kljaštornyj S.G., Livšic V.A. (1972). The Sogdian Inscription of Bugut Revised. AOH 26.",
         ],
-        "tags": ["Soʻg'd", "birinchi xoqonlik", "Moʻg'uliston"],
+        "tags": ["Soʻgʻd", "birinchi xoqonlik", "Moʻgʻuliston"],
         "views": 178, "word_count": 148, "line_count": 24,
         "importance": 4, "featured": False,
     },
@@ -198,7 +198,7 @@ MONUMENTS = [
         "title": "Tariat (Terxin) bitigi",
         "title_original": "Tariat",
         "year": 753, "year_end": None,
-        "location": "Moʻg'uliston, Arxangay viloyati",
+        "location": "Moʻgʻuliston, Arxangay viloyati",
         "script": "koktürk", "category": "bitiglar", "language": "Koʻhna turkiy",
         "description": (
             "Uygʻur xoqonligi asoschisi Eletmish Bilga xoqon oʻrnattirgan runik bitik. "
@@ -217,7 +217,7 @@ MONUMENTS = [
             "Tekin T. (1983). The Tariat (Terkhin) Inscription. AOH 37.",
             "Кляшторный С.Г. (1980). Терхинская надпись.",
         ],
-        "tags": ["Uygʻur xoqonligi", "runik", "Moʻg'uliston"],
+        "tags": ["Uygʻur xoqonligi", "runik", "Moʻgʻuliston"],
         "views": 121, "word_count": 235, "line_count": 30,
         "importance": 4, "featured": False,
     },
@@ -225,7 +225,7 @@ MONUMENTS = [
         "title": "Shine-Usu bitigi",
         "title_original": "Šine-Usu",
         "year": 759, "year_end": None,
-        "location": "Moʻg'uliston, Zavxan viloyati",
+        "location": "Moʻgʻuliston, Zavxan viloyati",
         "script": "koktürk", "category": "bitiglar", "language": "Koʻhna turkiy",
         "description": (
             "Uygʻur xoqoni Moʻyin-chur (Bayan-choʻr) xotirasiga oʻrnatilgan, runik "
@@ -253,14 +253,14 @@ MONUMENTS = [
         "title": "Suji bitigi",
         "title_original": "Suji",
         "year": 840, "year_end": None,
-        "location": "Moʻg'uliston, Suji dovoni",
+        "location": "Moʻgʻuliston, Suji dovoni",
         "script": "koktürk", "category": "bitiglar", "language": "Koʻhna turkiy",
         "description": (
             "Qirgʻizlar uygʻur xoqonligini yenggan davrga (IX asr oʻrtasi) oid runik "
             "bitik. Muallif oʻz nasl-nasabi va boyligi haqida faxr bilan yozadi."
         ),
         "significance": (
-            "Qirgʻiz davri runik yozuvining Moʻg'ulistondagi nodir namunasi; oddiy "
+            "Qirgʻiz davri runik yozuvining Moʻgʻulistondagi nodir namunasi; oddiy "
             "zodagon hayotini oʻz tilidan hikoya qiladi."
         ),
         "full_text": (
@@ -273,7 +273,7 @@ MONUMENTS = [
         ),
         "translation": (
             "Uygʻur yeridan Yagʻlaqar xon ota (avlodi boʻlib) keldim.\n"
-            "Qirgʻiz oʻg'liman. Boyla Qutlug' Yargʻan (unvonli) men."
+            "Qirgʻiz oʻgʻliman. Boyla Qutlug' Yargʻan (unvonli) men."
         ),
         "image": "",
         "researchers": ["G.J. Ramstedt", "S.Ye. Malov"],
@@ -281,7 +281,7 @@ MONUMENTS = [
             "Ramstedt G.J. (1913). Zwei uigurische Runeninschriften in der Nord-Mongolei.",
             "Малов С.Е. (1959). Памятники древнетюркской письменности Монголии и Киргизии.",
         ],
-        "tags": ["qirgʻiz", "runik", "Moʻg'uliston"],
+        "tags": ["qirgʻiz", "runik", "Moʻgʻuliston"],
         "views": 112, "word_count": 260, "line_count": 11,
         "importance": 3, "featured": False,
     },
@@ -301,7 +301,7 @@ MONUMENTS = [
         ),
         "full_text": "𐰸𐰆𐰖𐰑𐰀 𐰸𐰆𐰨𐰆𐰖𐰢𐰴𐰀 𐰇𐰔𐰓𐰀 𐰆𐰍𐰞𐰢𐰴𐰀 𐰋𐰇𐰚𐰢𐰓𐰢",
         "transliteration": "Quyda qunčuyïmqa, özdä oγlïmqa bökmädim.",
-        "translation": "Uydagi malikamga (xotinimga), vodiydagi oʻg'limga toʻymay (ayrilib) ketdim.",
+        "translation": "Uydagi malikamga (xotinimga), vodiydagi oʻgʻlimga toʻymay (ayrilib) ketdim.",
         "image": IMG + "Minusinsk%20stele.png?width=800",
         "researchers": ["V.V. Radlov", "S.Ye. Malov", "D.D. Vasilyev"],
         "bibliography": [
@@ -323,7 +323,7 @@ MONUMENTS = [
             "qayroqtoshlarga oʻyilgan qisqa xotira matnlaridan iborat."
         ),
         "significance": (
-            "Runik yozuv faqat Moʻg'uliston va Sibirda emas, Oʻrta Osiyoda ham keng "
+            "Runik yozuv faqat Moʻgʻuliston va Sibirda emas, Oʻrta Osiyoda ham keng "
             "qoʻllanilganining asosiy isboti."
         ),
         "full_text": "𐰆𐱃𐰆𐰔 𐰆𐰍𐰞𐰣 𐰽𐰍𐰑𐰲𐰞𐰺𐰃",
@@ -365,7 +365,7 @@ MONUMENTS = [
             "Anča biliŋlär: ädgü ol!"
         ),
         "translation": (
-            "Men — Tan'si (Osmon oʻg'li). Ertayu kech oltin taxt uzra oʻtirib shodlanurmen.\n"
+            "Men — Tan'si (Osmon oʻgʻli). Ertayu kech oltin taxt uzra oʻtirib shodlanurmen.\n"
             "Shuni bilinglar: bu — yaxshi (fol)!  (1-irq)"
         ),
         "image": IMG + "Irk%20bitig%2007.jpg?width=800",
@@ -573,7 +573,7 @@ class Command(BaseCommand):
                 'site_subtitle': "VII–XI asrlardagi turkiy yozma merosning elektron toʻplami",
                 'about_text': (
                     "Bu korpus VII–XI asrlarda yaratilgan turkiy yozma yodgorliklarni oʻrganish va "
-                    "targʻib qilish maqsadida yaratilgan. Koʻktürk, Soʻg'd, Uygʻur va Arab "
+                    "targʻib qilish maqsadida yaratilgan. Koʻktürk, Soʻgʻd, Uygʻur va Arab "
                     "yozuvlarida bitilgan yodgorliklar haqida batafsil ma'lumot olishingiz mumkin."
                 ),
             }

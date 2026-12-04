@@ -66,7 +66,7 @@ def parse_workbook(upload):
             headers.pop()
         if (not {'word', 'meaning', 'source'}.issubset(headers)
                 or len(set(headers)) != len(headers) or any(h not in HEADERS for h in headers)):
-            raise ValidationError('Ustunlar notoʻg‘ri. Namuna faylini yuklab olib toʻldiring.')
+            raise ValidationError('Ustunlar notoʻgʻri. Namuna faylini yuklab olib toʻldiring.')
         entries, errors, text_size = [], [], 0
         for number, cells in enumerate(iterator, 2):
             if not any(cell.value is not None for cell in cells):

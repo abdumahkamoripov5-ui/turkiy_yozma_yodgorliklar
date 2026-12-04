@@ -124,7 +124,7 @@ const TRANSLATIONS = {
     login_username: "Foydalanuvchi nomi",
     login_password: "Parol",
     login_submit: "Kirish",
-    login_error: "Notoʻg'ri foydalanuvchi nomi yoki parol",
+    login_error: "Notoʻgʻri foydalanuvchi nomi yoki parol",
 
     // Glossary
     glossary_title: "Lugʻat",

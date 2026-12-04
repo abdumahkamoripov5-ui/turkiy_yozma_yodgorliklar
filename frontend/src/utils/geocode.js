@@ -16,7 +16,7 @@ const PLACES = [
   { key: 'talas',     coord: [42.52, 72.24] },  // Talas bitiklari
   { key: 'yenisey',   coord: [53.72, 91.43] },  // Yenisey bitiklari
   { key: 'sibir',     coord: [53.72, 91.43] },
-  { key: 'uliston',   coord: [46.86, 103.85] }, // Moʻg'uliston (umumiy) — Suji, Moʻyinchur
+  { key: 'uliston',   coord: [46.86, 103.85] }, // Moʻgʻuliston (umumiy) — Suji, Moʻyinchur
 ]
 
 // Bir joyda bir necha yodgorlik boʻlsa, belgilar ustma-ust tushmasligi uchun
