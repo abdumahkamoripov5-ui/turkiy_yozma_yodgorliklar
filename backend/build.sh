@@ -27,6 +27,9 @@ python manage.py seed_data
 python manage.py seed_mvp
 python manage.py seed_scholarly_corpus --archive-samples --quarantine-unsourced
 
+# Yodgorlik rasmlari muallifi va litsenziyasi; bo'sh rasmlarga Commons rasmi (idempotent)
+python manage.py set_monument_images
+
 # Superuser — env'dan (DJANGO_SUPERUSER_*); eski demo parollar bloklanadi
 python manage.py shell <<'PY'
 import os
