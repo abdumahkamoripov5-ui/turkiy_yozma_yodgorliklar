@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { monuments as api } from '../api'
 import { useApp } from '../context/AppContext'
+import { compareByLang } from '../utils/uzSort'
 import { formatYear } from '../utils/format'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useCopy } from '../mvp/copy'
@@ -12,7 +13,7 @@ import '../pages/research.css'
 const TEXT_FIELDS = { text: 'full_text', transliteration: 'transliteration', translation: 'translation' }
 
 export default function Compare() {
-  const { t } = useApp()
+  const { t, lang } = useApp()
   const c = useCopy()
   const [params, setParams] = useSearchParams()
   const [all, setAll] = useState([])
@@ -136,7 +137,7 @@ export default function Compare() {
             </div>
 
             <div className="research-actions"><Link to={`/corpus?monuments=${selected.map(item => item.id).join(',')}`}>{c('Tanlangan matnlardan izlash', 'Поиск в выбранных текстах', 'Search selected texts')} ↗</Link><Link to={`/frequent-words?monuments=${selected.map(item => item.id).join(',')}`}>{c('Chastotalarni ko‘rish', 'Посмотреть частоты', 'View frequencies')} ↗</Link></div>
-            {tab === 'lexical' && allReady && <section className="compare-vocabulary"><label>{c('Shaklni filtrlash', 'Фильтр словоформ', 'Filter word forms')}<input value={wordFilter} onChange={event => setWordFilter(event.target.value)} /></label><h3>{c('Barcha tanlangan matnlarda uchragan', 'Встречаются во всех выбранных текстах', 'Present in all selected texts')} · {common.length}</h3><p>{common.filter(word => word.includes(wordFilter.toLowerCase())).sort().slice(0, 200).map(word => <Link key={word} to={`/corpus?q=${encodeURIComponent(word)}&monuments=${selected.map(item => item.id).join(',')}`}>{word} </Link>)}</p><p className="meros-meta">{c('Shakllar transliteratsiyadan olinadi. Ro‘yxat 200 tagacha ko‘rsatiladi; so‘z bilan toraytirishingiz mumkin.', 'Формы извлекаются из транслитерации. Показано до 200; уточните фильтр.', 'Forms come from transliteration. Up to 200 are displayed; use the word filter to narrow them.')}</p></section>}
+            {tab === 'lexical' && allReady && <section className="compare-vocabulary"><label>{c('Shaklni filtrlash', 'Фильтр словоформ', 'Filter word forms')}<input value={wordFilter} onChange={event => setWordFilter(event.target.value)} /></label><h3>{c('Barcha tanlangan matnlarda uchragan', 'Встречаются во всех выбранных текстах', 'Present in all selected texts')} · {common.length}</h3><p>{common.filter(word => word.includes(wordFilter.toLowerCase())).sort(compareByLang(lang)).slice(0, 200).map(word => <Link key={word} to={`/corpus?q=${encodeURIComponent(word)}&monuments=${selected.map(item => item.id).join(',')}`}>{word} </Link>)}</p><p className="meros-meta">{c('Shakllar transliteratsiyadan olinadi. Ro‘yxat 200 tagacha ko‘rsatiladi; so‘z bilan toraytirishingiz mumkin.', 'Формы извлекаются из транслитерации. Показано до 200; уточните фильтр.', 'Forms come from transliteration. Up to 200 are displayed; use the word filter to narrow them.')}</p></section>}
 
             {/* Side-by-side content */}
             <div className="compare-grid" style={{ display:'grid', gridTemplateColumns:`repeat(${selected.length}, minmax(0, 1fr))`, gap:'1rem' }}>
@@ -146,7 +147,7 @@ export default function Compare() {
                 return (
                 <div key={sel.id} className="card" style={{ minWidth:0 }}>
                   <h3 style={{ fontSize:'0.95rem', color:'var(--accent)', marginBottom:'0.75rem' }}>{m.title}</h3>
-                  {tab === 'lexical' && !ready ? <p role="status">{detailErrors[sel.id] ? t('error_load') : t('loading')}</p> : tab === 'lexical' ? <div><strong>{c('Faqat ushbu matnda', 'Только в этом тексте', 'Only in this text')}</strong><p>{[...vocabulary[selected.indexOf(sel)]].filter(word => !vocabulary.some((words, index) => index !== selected.indexOf(sel) && words.has(word))).filter(word => word.includes(wordFilter.toLowerCase())).sort().slice(0, 200).map(word => <Link key={word} to={`/corpus?q=${encodeURIComponent(word)}&monuments=${sel.id}`}>{word} </Link>)}</p></div> : tab === 'info' ? (
+                  {tab === 'lexical' && !ready ? <p role="status">{detailErrors[sel.id] ? t('error_load') : t('loading')}</p> : tab === 'lexical' ? <div><strong>{c('Faqat ushbu matnda', 'Только в этом тексте', 'Only in this text')}</strong><p>{[...vocabulary[selected.indexOf(sel)]].filter(word => !vocabulary.some((words, index) => index !== selected.indexOf(sel) && words.has(word))).filter(word => word.includes(wordFilter.toLowerCase())).sort(compareByLang(lang)).slice(0, 200).map(word => <Link key={word} to={`/corpus?q=${encodeURIComponent(word)}&monuments=${sel.id}`}>{word} </Link>)}</p></div> : tab === 'info' ? (
                     <div style={{ fontSize:'0.85rem', display:'flex', flexDirection:'column', gap:'0.4rem' }}>
                       {[[t('modal_year'), m.year != null ? formatYear(m.year, t) : null],
                         [t('modal_location'), m.location],

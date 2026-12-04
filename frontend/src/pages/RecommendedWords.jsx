@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useApp } from '../context/AppContext'
+import { compareByLang } from '../utils/uzSort'
 
 // O'zbek tili qoida va me'yorlari asosida shakllantirilgan hamda rasmiy
 // muomalaga kiritiladigan yangi so'z va atamalar ro'yxati (Davlat tomonidan tavsiya etilgan).
@@ -48,7 +49,7 @@ const RECOMMENDED_WORDS = [
 ]
 
 export default function RecommendedWords() {
-  const { t } = useApp()
+  const { t, lang } = useApp()
   const [search, setSearch] = useState('')
 
   const filtered = RECOMMENDED_WORDS.filter(w => {
@@ -57,7 +58,7 @@ export default function RecommendedWords() {
       w.foreign.toLowerCase().includes(q) ||
       w.recommended.toLowerCase().includes(q) ||
       w.meaning.toLowerCase().includes(q)
-  }).sort((a, b) => a.recommended.localeCompare(b.recommended))
+  }).sort((a, b) => compareByLang(lang)(a.recommended, b.recommended))
 
   return (
     <div className="page">
