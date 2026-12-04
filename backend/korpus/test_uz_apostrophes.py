@@ -10,6 +10,8 @@ class NormalizeUzApostropheTests(TestCase):
         self.assertEqual(normalize("o'g'il"), "oʻgʻil")
         self.assertEqual(normalize("Qutadg‘u Bilig"), "Qutadgʻu Bilig")
         self.assertEqual(normalize("Mo`g`uliston"), "Moʻgʻuliston")
+        self.assertEqual(normalize("Moʻg‘uliston"), "Moʻgʻuliston")
+        self.assertEqual(normalize("Toʻg‘ri"), "Toʻgʻri")
 
     def test_leaves_other_letters_and_already_normalized_text(self):
         self.assertEqual(normalize("Bilge Xoqon"), "Bilge Xoqon")

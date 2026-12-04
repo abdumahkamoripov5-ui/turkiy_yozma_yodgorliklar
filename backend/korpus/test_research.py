@@ -58,7 +58,7 @@ class ResearchTests(TestCase):
         self.assertEqual(found['left'], '')
         self.assertTrue(found['right'].startswith(' el'))
         self.assertEqual(self.search(q="OʻGʻIL").data['results'][0]['match'], 'oʻgʻil')
-        self.assertEqual(self.search(q="oʻgʻil", normalize='0').data['count'], 0)
+        self.assertEqual(self.search(q="oʻg'il", normalize='0').data['count'], 0)
         self.assertEqual(self.search(q='EL', case_sensitive='1').data['count'], 0)
         self.assertGreater(self.search(q='bod', mode='substring').data['count'], self.search(q='bod').data['count'])
         self.assertEqual(self.search(q="gʻil").data['count'], 0)
