@@ -64,7 +64,7 @@ def add_citations(request, rows):
         row['url'] = target if absolute else request.build_absolute_uri(target)
         row['citation'] = f"{row['monumentTitle']} ({row['year']}), {row['label']}. {row['source']}. {row['url']}"
         if row.get('provenance', {}).get('release'):
-            row['citation'] += ' [Manbaga bog‘langan tanlangan parcha; normalizatsiya va UZ tarjima ishchi; mustaqil ilmiy tasdiq: ' + ('bor' if row.get('expert_reviewed') else 'yo‘q') + '.]'
+            row['citation'] += ' [Manbaga bogʻlangan tanlangan parcha; normalizatsiya va UZ tarjima ishchi; mustaqil ilmiy tasdiq: ' + ('bor' if row.get('expert_reviewed') else 'yoʻq') + '.]'
 
 
 class ResearchSearchView(APIView):
@@ -78,8 +78,8 @@ class ResearchSearchView(APIView):
         fmt = request.query_params.get('download')
         if fmt:
             response = download_rows(all_rows, [('monumentTitle', 'Yodgorlik'), ('year', 'Yil'),
-                ('label', 'Satr'), ('field', 'Matn turi'), ('left', 'Chap kontekst'), ('match', 'So‘z'),
-                ('right', 'O‘ng kontekst'), ('source', 'Nashr va sahifa'), ('url', 'Havola'), ('citation', 'Iqtibos'), ('provenance', 'Manba va huquqlar'), ('expert_reviewed', 'Mustaqil ilmiy tasdiq')], fmt, 'konkordans')
+                ('label', 'Satr'), ('field', 'Matn turi'), ('left', 'Chap kontekst'), ('match', 'Soʻz'),
+                ('right', 'Oʻng kontekst'), ('source', 'Nashr va sahifa'), ('url', 'Havola'), ('citation', 'Iqtibos'), ('provenance', 'Manba va huquqlar'), ('expert_reviewed', 'Mustaqil ilmiy tasdiq')], fmt, 'konkordans')
             response['X-Results-Truncated'] = str(result['truncated']).lower()
             return response
         return Response(result)
@@ -93,8 +93,8 @@ class ResearchFrequencyView(APIView):
         data = frequency_data(request.query_params)
         fmt = request.query_params.get('download')
         if fmt:
-            response = download_rows(data['results'], [('word', 'So‘z'), ('count', 'Takrorlanish'),
-                ('documents', 'Yodgorliklar'), ('per_10000', 'Har 10 000 so‘zga')], fmt, 'chastota')
+            response = download_rows(data['results'], [('word', 'Soʻz'), ('count', 'Takrorlanish'),
+                ('documents', 'Yodgorliklar'), ('per_10000', 'Har 10 000 soʻzga')], fmt, 'chastota')
             response['X-Results-Truncated'] = str(data['truncated']).lower()
             return response
         return Response(data)
@@ -129,7 +129,7 @@ class MorphologyView(APIView):
     def get(self, request):
         query = request.query_params.get('q', '').strip()
         if not 1 <= len(query) <= 150:
-            raise ValidationError({'q': '1–150 belgili so‘z kiriting.'})
+            raise ValidationError({'q': '1–150 belgili soʻz kiriting.'})
         key = canonical(query)
         rows = []
         for form in WordForm.objects.filter(published=True, reviewed=True, reviewed_by__isnull=False).select_related('word'):
@@ -167,13 +167,13 @@ class EditorialSuggestionSerializer(serializers.ModelSerializer):
     def validate_proposed_reading(self, value):
         value = value.strip()
         if not value:
-            raise serializers.ValidationError('Taklif etilgan o‘qilishni kiriting.')
+            raise serializers.ValidationError('Taklif etilgan oʻqilishni kiriting.')
         return value
 
     def validate_rationale(self, value):
         value = value.strip()
         if len(value) < 20:
-            raise serializers.ValidationError('Izoh kamida 20 belgidan iborat bo‘lsin.')
+            raise serializers.ValidationError('Izoh kamida 20 belgidan iborat boʻlsin.')
         return value
 
     def validate_source(self, value):
@@ -203,9 +203,9 @@ class WorkspaceSerializer(serializers.ModelSerializer):
 
     def validate_key(self, value):
         if self.instance and value != self.instance.key:
-            raise serializers.ValidationError('Saqlangan yozuv kalitini o‘zgartirib bo‘lmaydi.')
+            raise serializers.ValidationError('Saqlangan yozuv kalitini oʻzgartirib boʻlmaydi.')
         if not re.fullmatch(r'[A-Za-z0-9:_-]{1,180}', value):
-            raise serializers.ValidationError('Yozuv kaliti noto‘g‘ri.')
+            raise serializers.ValidationError('Yozuv kaliti notoʻg‘ri.')
         return value
 
     def validate_target(self, value):
@@ -216,7 +216,7 @@ class WorkspaceSerializer(serializers.ModelSerializer):
 
     def validate_payload(self, value):
         if not isinstance(value, dict) or len(json.dumps(value, ensure_ascii=False)) > 20000:
-            raise serializers.ValidationError('Yozuv ma’lumoti obyekt va 20 000 belgidan kichik bo‘lsin.')
+            raise serializers.ValidationError('Yozuv ma’lumoti obyekt va 20 000 belgidan kichik boʻlsin.')
         return value
 
 
@@ -244,7 +244,7 @@ class WorkspaceViewSet(viewsets.ModelViewSet):
         with transaction.atomic():
             get_user_model().objects.select_for_update().get(pk=self.request.user.pk)
             if ResearchItem.objects.filter(user=self.request.user).count() >= 5000:
-                raise ValidationError('Daftarda 5000 ta yozuv bor. Keraksizlarini o‘chiring.')
+                raise ValidationError('Daftarda 5000 ta yozuv bor. Keraksizlarini oʻchiring.')
             if ResearchItem.objects.filter(user=self.request.user, key=serializer.validated_data['key']).exists():
                 raise ValidationError({'key': 'Bu kalitli yozuv allaqachon bor.'})
             serializer.save(user=self.request.user)
@@ -253,7 +253,7 @@ class WorkspaceViewSet(viewsets.ModelViewSet):
     def by_key(self, request):
         key = request.data.get('key', '')
         if not isinstance(key, str) or not re.fullmatch(r'[A-Za-z0-9:_-]{1,180}', key):
-            raise ValidationError({'key': 'Yozuv kaliti noto‘g‘ri.'})
+            raise ValidationError({'key': 'Yozuv kaliti notoʻg‘ri.'})
         if request.method == 'DELETE':
             ResearchItem.objects.filter(user=request.user, key=key).delete()
             return Response(status=204)
@@ -283,7 +283,7 @@ class WorkspaceExportView(APIView):
         if query:
             queryset = queryset.filter(Q(title__icontains=query) | Q(note__icontains=query))
         rows = WorkspaceSerializer(queryset, many=True).data
-        response = download_rows(rows, [('title', 'Sarlavha'), ('kind', 'Turi'), ('collection', 'To‘plam'),
+        response = download_rows(rows, [('title', 'Sarlavha'), ('kind', 'Turi'), ('collection', 'Toʻplam'),
             ('note', 'Shaxsiy izoh'), ('target', 'Havola'), ('updated_at', 'Yangilangan')], request.query_params.get('download', 'json'), 'tadqiqot-daftari')
         response['Cache-Control'] = 'private, no-store'
         return response
@@ -300,7 +300,7 @@ def tei_export(monuments):
     header = node(root, 'teiHeader')
     desc = node(header, 'fileDesc')
     node(node(desc, 'titleStmt'), 'title', 'Turkiy Meros — tanlangan korpus')
-    node(node(desc, 'publicationStmt'), 'p', 'Turkiy Meros. Har bir materialning manbasi alohida ko‘rsatilgan.')
+    node(node(desc, 'publicationStmt'), 'p', 'Turkiy Meros. Har bir materialning manbasi alohida koʻrsatilgan.')
     node(node(desc, 'sourceDesc'), 'p', 'Nashr qilingan matnlar; manba va mustaqil ilmiy tasdiq holati har bir parchada alohida berilgan.')
     for monument in monuments:
         tei = node(root, 'TEI', **{'{http://www.w3.org/XML/1998/namespace}id': f'm{monument.pk}'})
@@ -366,7 +366,7 @@ class ResearchCorpusExportView(APIView):
                 raise ValidationError('Eksportdan oldin qidiruv filtrlarini toraytiring.')
             qs = qs.filter(pk__in={row['monumentId'] for row in matches['_all']})
         if qs.count() > 1000:
-            raise ValidationError('Eksport uchun ko‘pi bilan 1000 ta yodgorlik tanlang.')
+            raise ValidationError('Eksport uchun koʻpi bilan 1000 ta yodgorlik tanlang.')
         fmt = request.query_params.get('download', 'tei')
         if fmt == 'tei':
             return tei_export(qs)

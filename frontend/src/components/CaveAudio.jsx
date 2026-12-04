@@ -44,10 +44,10 @@ export default function CaveAudio() {
     }
   }
   return <div className="cave-audio">
-    <button type="button" onClick={toggle} aria-pressed={playing} aria-label={playing ? c('Fon musiqasini o‘chirish', 'Выключить музыку', 'Turn background music off') : c('Fon musiqasini yoqish', 'Включить музыку', 'Turn background music on')}>
+    <button type="button" onClick={toggle} aria-pressed={playing} aria-label={playing ? c('Fon musiqasini oʻchirish', 'Выключить музыку', 'Turn background music off') : c('Fon musiqasini yoqish', 'Включить музыку', 'Turn background music on')}>
       <span aria-hidden="true">{playing ? 'Ⅱ' : '♪'}</span> {c('Musiqa', 'Музыка', 'Music')}
     </button>
     {playing && <label className="cave-volume"><span>{c('Ovoz', 'Громкость', 'Volume')}</span><input type="range" min="0" max="1" step=".05" value={volume} onChange={event => { const value = Number(event.target.value); setVolume(value); engine.current?.setVolume(value) }} /></label>}
-    {error && <span className="cave-audio-error" role="status">{c('Musiqa yoqilmadi. Qayta urinib ko‘ring.', 'Не удалось включить музыку. Попробуйте ещё раз.', 'Music could not start. Try again.')}</span>}
+    {error && <span className="cave-audio-error" role="status">{c('Musiqa yoqilmadi. Qayta urinib koʻring.', 'Не удалось включить музыку. Попробуйте ещё раз.', 'Music could not start. Try again.')}</span>}
   </div>
 }

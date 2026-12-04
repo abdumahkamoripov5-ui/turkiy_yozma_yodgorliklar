@@ -32,8 +32,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const input = document.getElementById('id_password')
     const show = input.type === 'password'
     input.type = show ? 'text' : 'password'
-    event.currentTarget.textContent = show ? 'Yashirish' : 'Ko‘rsatish'
-    event.currentTarget.setAttribute('aria-label', show ? 'Parolni yashirish' : 'Parolni ko‘rsatish')
+    event.currentTarget.textContent = show ? 'Yashirish' : 'Koʻrsatish'
+    event.currentTarget.setAttribute('aria-label', show ? 'Parolni yashirish' : 'Parolni koʻrsatish')
     event.currentTarget.setAttribute('aria-pressed', String(show))
   })
 })

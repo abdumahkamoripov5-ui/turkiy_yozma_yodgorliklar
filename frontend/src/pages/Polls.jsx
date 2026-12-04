@@ -11,10 +11,10 @@ export default function Polls() {
   const [page, setPage] = useState(1)
   const remote = useRemote(`/polls/?page=${page}`)
   const polls = items(remote.data)
-  return <div className="container meros-page"><PageHeading eyebrow={tr("TIL — UMUMIY BOYLIGIMIZ")} title={tr("So‘zga ovoz bering")}>{tr("Tarixiy so‘zlarni qayta kashf etamiz, yangi tushunchalarga birga muqobil izlaymiz.")}</PageHeading>
-    <div className="meros-poll-intro"><span>{tr("01 · Dalil bilan tanishing")}</span><span>{tr("02 · O‘z ovozingizni bering")}</span><span>{tr("03 · Natijani kuzating")}</span></div>
+  return <div className="container meros-page"><PageHeading eyebrow={tr("TIL — UMUMIY BOYLIGIMIZ")} title={tr("Soʻzga ovoz bering")}>{tr("Tarixiy soʻzlarni qayta kashf etamiz, yangi tushunchalarga birga muqobil izlaymiz.")}</PageHeading>
+    <div className="meros-poll-intro"><span>{tr("01 · Dalil bilan tanishing")}</span><span>{tr("02 · Oʻz ovozingizni bering")}</span><span>{tr("03 · Natijani kuzating")}</span></div>
     <RemoteState remote={remote} empty={!polls.length}>{polls.map(poll => <Poll key={poll.id} initial={poll} />)}<Pagination data={remote.data} page={page} setPage={setPage} /></RemoteState>
-    <p className="meros-notice">{tr("MVPda saytdagi ovozlar hisoblanadi. Ijtimoiy tarmoqlardan ovoz yig‘ish hali ulanmagan. Jamoatchilik tanlovi rasmiy til me’yori yoki tarixiy dalil hisoblanmaydi.")}</p>
+    <p className="meros-notice">{tr("MVPda saytdagi ovozlar hisoblanadi. Ijtimoiy tarmoqlardan ovoz yigʻish hali ulanmagan. Jamoatchilik tanlovi rasmiy til me’yori yoki tarixiy dalil hisoblanmaydi.")}</p>
   </div>
 }
 
@@ -32,12 +32,12 @@ function Poll({ initial }) {
       setError(errorMessage(err))
       if (err.response?.status === 409) {
         try { const { data } = await api.get(`/polls/${poll.id}/`); setPoll(data) }
-        catch { setError(tr("Ovozingiz oldin qabul qilingan. Natijani ko‘rish uchun sahifani yangilang.")) }
+        catch { setError(tr("Ovozingiz oldin qabul qilingan. Natijani koʻrish uchun sahifani yangilang.")) }
       }
     } finally { setBusy(false) }
   }
   return <article className="meros-poll"><div className="meros-section-top"><span className={`meros-status ${poll.is_open ? 'open' : ''}`}>{poll.is_open ? tr("● Ovoz berish ochiq") : tr("Ovoz berish yopiq")}</span><span className="meros-meta">{poll.total_votes}{' '}{tr("ta ovoz ·")}{' '}{new Date(poll.ends_at).toLocaleDateString(localeCode())}{' '}{tr("gacha")}</span></div><h2>{poll.title}</h2><p>{poll.context}</p>
-    <fieldset disabled={busy || !!poll.my_vote || !poll.is_open}><legend className="sr-only">{tr("So‘z variantini tanlang")}</legend>{poll.options.map(option => {
+    <fieldset disabled={busy || !!poll.my_vote || !poll.is_open}><legend className="sr-only">{tr("Soʻz variantini tanlang")}</legend>{poll.options.map(option => {
       const percent = poll.total_votes ? Math.round(option.votes_count / poll.total_votes * 100) : 0
       return <label className={`meros-poll-option ${choice === option.id || poll.my_vote === option.id ? 'selected' : ''}`} key={option.id}>
         <span className="poll-option-top"><span><input type="radio" name={`poll-${poll.id}`} checked={choice === option.id || poll.my_vote === option.id} onChange={() => setChoice(option.id)} /> <strong>{option.word}</strong></span><span>{percent}% · {option.votes_count}{' '}{tr("ovoz")}</span></span><span className="poll-explanation">{option.explanation}</span>{option.source && <small>{option.source}</small>}<span className="poll-bar"><span style={{ width: `${percent}%` }} /></span>

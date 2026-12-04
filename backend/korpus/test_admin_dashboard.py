@@ -55,7 +55,7 @@ class EditorialDashboardTests(TestCase):
         data = dashboard_data(self.request_for(self.owner))
         self.assertEqual(data['pending'], 1)
         self.assertEqual(len(data['cards']), 3)
-        word = next(item for item in data['cards'] if item['label'] == 'Lug‘at so‘zlari')
+        word = next(item for item in data['cards'] if item['label'] == 'Lugʻat soʻzlari')
         self.assertEqual((word['count'], word['published'], word['draft']), (2, 1, 1))
 
     def test_archived_sections_have_no_admin_routes_and_keep_records(self):

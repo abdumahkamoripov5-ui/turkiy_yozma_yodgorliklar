@@ -2,7 +2,7 @@
 // content remain in their documented source language.
 export const EXTRA_LANGUAGES = ['tr', 'tg', 'ky', 'kk']
 export const LANGUAGE_NAMES = {
-  uz: 'O‘zbekcha', ru: 'Русский', en: 'English', tr: 'Türkçe',
+  uz: 'Oʻzbekcha', ru: 'Русский', en: 'English', tr: 'Türkçe',
   tg: 'Тоҷикӣ', ky: 'Кыргызча', kk: 'Қазақша',
 }
 
@@ -46,8 +46,8 @@ export const EXTRA_READING = {
 }
 
 export const EXTRA_COPY = {
-  tr: { 'Yodgorliklar': 'Yazıtlar', 'Korpus qidiruvi': 'Derlemde ara', 'Lug‘at': 'Sözlük', 'Xarita': 'Harita', 'Tadqiqot': 'Araştırma', 'Kirish': 'Giriş', 'Chiqish': 'Çıkış', 'Menyu': 'Menü', 'Asosiy menyu': 'Ana menü', 'Foydalanish qo‘llanmasi': 'Kullanım kılavuzu', 'Sahifalar': 'Sayfalar', 'Barchasi': 'Tümü', 'Qayta urinish': 'Tekrar dene', 'Til': 'Dil' },
-  tg: { 'Yodgorliklar': 'Ёдгориҳо', 'Korpus qidiruvi': 'Ҷустуҷӯ дар корпус', 'Lug‘at': 'Фарҳанг', 'Xarita': 'Харита', 'Tadqiqot': 'Таҳқиқот', 'Kirish': 'Вуруд', 'Chiqish': 'Баромадан', 'Menyu': 'Меню', 'Asosiy menyu': 'Менюи асосӣ', 'Foydalanish qo‘llanmasi': 'Дастури истифода', 'Sahifalar': 'Саҳифаҳо', 'Barchasi': 'Ҳама', 'Qayta urinish': 'Такрор кардан', 'Til': 'Забон' },
-  ky: { 'Yodgorliklar': 'Эстеликтер', 'Korpus qidiruvi': 'Корпустан издөө', 'Lug‘at': 'Сөздүк', 'Xarita': 'Карта', 'Tadqiqot': 'Изилдөө', 'Kirish': 'Кирүү', 'Chiqish': 'Чыгуу', 'Menyu': 'Меню', 'Asosiy menyu': 'Башкы меню', 'Foydalanish qo‘llanmasi': 'Колдонмо', 'Sahifalar': 'Беттер', 'Barchasi': 'Баары', 'Qayta urinish': 'Кайра аракет кылуу', 'Til': 'Тил' },
-  kk: { 'Yodgorliklar': 'Ескерткіштер', 'Korpus qidiruvi': 'Корпустан іздеу', 'Lug‘at': 'Сөздік', 'Xarita': 'Карта', 'Tadqiqot': 'Зерттеу', 'Kirish': 'Кіру', 'Chiqish': 'Шығу', 'Menyu': 'Мәзір', 'Asosiy menyu': 'Басты мәзір', 'Foydalanish qo‘llanmasi': 'Пайдалану нұсқаулығы', 'Sahifalar': 'Беттер', 'Barchasi': 'Барлығы', 'Qayta urinish': 'Қайталау', 'Til': 'Тіл' },
+  tr: { 'Yodgorliklar': 'Yazıtlar', 'Korpus qidiruvi': 'Derlemde ara', 'Lugʻat': 'Sözlük', 'Xarita': 'Harita', 'Tadqiqot': 'Araştırma', 'Kirish': 'Giriş', 'Chiqish': 'Çıkış', 'Menyu': 'Menü', 'Asosiy menyu': 'Ana menü', 'Foydalanish qoʻllanmasi': 'Kullanım kılavuzu', 'Sahifalar': 'Sayfalar', 'Barchasi': 'Tümü', 'Qayta urinish': 'Tekrar dene', 'Til': 'Dil' },
+  tg: { 'Yodgorliklar': 'Ёдгориҳо', 'Korpus qidiruvi': 'Ҷустуҷӯ дар корпус', 'Lugʻat': 'Фарҳанг', 'Xarita': 'Харита', 'Tadqiqot': 'Таҳқиқот', 'Kirish': 'Вуруд', 'Chiqish': 'Баромадан', 'Menyu': 'Меню', 'Asosiy menyu': 'Менюи асосӣ', 'Foydalanish qoʻllanmasi': 'Дастури истифода', 'Sahifalar': 'Саҳифаҳо', 'Barchasi': 'Ҳама', 'Qayta urinish': 'Такрор кардан', 'Til': 'Забон' },
+  ky: { 'Yodgorliklar': 'Эстеликтер', 'Korpus qidiruvi': 'Корпустан издөө', 'Lugʻat': 'Сөздүк', 'Xarita': 'Карта', 'Tadqiqot': 'Изилдөө', 'Kirish': 'Кирүү', 'Chiqish': 'Чыгуу', 'Menyu': 'Меню', 'Asosiy menyu': 'Башкы меню', 'Foydalanish qoʻllanmasi': 'Колдонмо', 'Sahifalar': 'Беттер', 'Barchasi': 'Баары', 'Qayta urinish': 'Кайра аракет кылуу', 'Til': 'Тил' },
+  kk: { 'Yodgorliklar': 'Ескерткіштер', 'Korpus qidiruvi': 'Корпустан іздеу', 'Lugʻat': 'Сөздік', 'Xarita': 'Карта', 'Tadqiqot': 'Зерттеу', 'Kirish': 'Кіру', 'Chiqish': 'Шығу', 'Menyu': 'Мәзір', 'Asosiy menyu': 'Басты мәзір', 'Foydalanish qoʻllanmasi': 'Пайдалану нұсқаулығы', 'Sahifalar': 'Беттер', 'Barchasi': 'Барлығы', 'Qayta urinish': 'Қайталау', 'Til': 'Тіл' },
 }

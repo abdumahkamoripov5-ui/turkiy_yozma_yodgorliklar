@@ -13,9 +13,9 @@ def dashboard_data(request):
     if not request or not request.user.is_active or not request.user.is_staff:
         return result
     definitions = [
-        (Monument, 'Yodgorliklar', 'Yodgorlik qo‘shish', '𐰴', 'sage', Q(status='Chop etilgan')),
-        (WordEntry, 'Lug‘at so‘zlari', 'So‘z qo‘shish', 'Aa', 'gold', Q(published=True)),
-        (WordPoll, 'Ovoz kampaniyalari', 'Kampaniya qo‘shish', '◉', 'sage', Q(published=True)),
+        (Monument, 'Yodgorliklar', 'Yodgorlik qoʻshish', '𐰴', 'sage', Q(status='Chop etilgan')),
+        (WordEntry, 'Lugʻat soʻzlari', 'Soʻz qoʻshish', 'Aa', 'gold', Q(published=True)),
+        (WordPoll, 'Ovoz kampaniyalari', 'Kampaniya qoʻshish', '◉', 'sage', Q(published=True)),
     ]
     for model, label, action, icon, tone, published_filter in definitions:
         model_admin = admin.site._registry[model]
@@ -64,6 +64,6 @@ def dashboard_data(request):
         if not model_admin or not model_admin.has_view_or_change_permission(request):
             continue
         result['activity'].append({'title': entry.object_repr, 'date': entry.action_time,
-            'label': 'Qo‘shildi' if entry.is_addition() else 'O‘chirildi' if entry.is_deletion() else 'Tahrirlandi',
+            'label': 'Qoʻshildi' if entry.is_addition() else 'Oʻchirildi' if entry.is_deletion() else 'Tahrirlandi',
             'url': None if entry.is_deletion() else entry.get_admin_url()})
     return result

@@ -5,17 +5,17 @@ import { PageHeading } from '../mvp/components'
 import ExportControls from '../components/ExportControls'
 
 const tools = [
-  ['/corpus', '⌕', 'Kengaytirilgan korpus qidiruvi', 'Davr, hudud, manba, yozuv va lemma bo‘yicha izlang; natijalarni manbasi bilan yuklab oling.'],
-  ['/morphology', '≡', 'Lemma va morfologiya', 'Ekspert tekshirgan bosh shakl, o‘zak va grammatik tahlillar.'],
-  ['/saved', '▤', 'Tadqiqot daftari', 'Qaydlar, satrlar, saqlangan qidiruvlar va o‘qish joyingizni qurilmalararo saqlang.'],
-  ['/concordance', '⌕', 'Kontekstli qidiruv', 'So‘zlarni asl matn, transliteratsiya va tarjimadan konteksti bilan toping.'],
+  ['/corpus', '⌕', 'Kengaytirilgan korpus qidiruvi', 'Davr, hudud, manba, yozuv va lemma boʻyicha izlang; natijalarni manbasi bilan yuklab oling.'],
+  ['/morphology', '≡', 'Lemma va morfologiya', 'Ekspert tekshirgan bosh shakl, oʻzak va grammatik tahlillar.'],
+  ['/saved', '▤', 'Tadqiqot daftari', 'Qaydlar, satrlar, saqlangan qidiruvlar va oʻqish joyingizni qurilmalararo saqlang.'],
+  ['/concordance', '⌕', 'Kontekstli qidiruv', 'Soʻzlarni asl matn, transliteratsiya va tarjimadan konteksti bilan toping.'],
   ['/compare', '⇄', 'Matnlarni taqqoslash', 'Ikki yodgorlik matnini yonma-yon solishtiring.'],
   ['/map', '◎', 'Meros xaritasi', 'Yodgorliklarning geografiyasi bilan tanishing.'],
-  ['/timeline', '↔', 'Vaqt chizig‘i', 'Yozma merosni davrlar ketma-ketligida ko‘ring.'],
+  ['/timeline', '↔', 'Vaqt chizigʻi', 'Yozma merosni davrlar ketma-ketligida koʻring.'],
   ['/scripts', '𐰚', 'Yozuv tizimlari', 'Yodgorliklardagi yozuv turlari bilan tanishing.'],
   ['/bibliography', '▤', 'Bibliografiya', 'Nashrlar, mualliflar va ilmiy manbalarni izlang.'],
-  ['/stats', '◴', 'Korpus statistikasi', 'Bazadagi materiallar taqsimotini ko‘ring.'],
-  ['/frequent-words', '≋', 'So‘zlar chastotasi', 'Korpusda ko‘p qo‘llangan so‘zlarni o‘rganing.'],
+  ['/stats', '◴', 'Korpus statistikasi', 'Bazadagi materiallar taqsimotini koʻring.'],
+  ['/frequent-words', '≋', 'Soʻzlar chastotasi', 'Korpusda koʻp qoʻllangan soʻzlarni oʻrganing.'],
   ['/submit', '＋', 'Yodgorlik taklif qilish', 'Yangi materialni admin tekshiruviga yuboring.'],
 ]
 export default function ResearchTools() {

@@ -28,23 +28,23 @@ function LessonContent({ lesson }) {
     finally { setBusy(false) }
   }
   return <>
-    <Link to="/learn" className="meros-back">{tr("← O‘rganish bo‘limi")}</Link>
+    <Link to="/learn" className="meros-back">{tr("← Oʻrganish boʻlimi")}</Link>
     <PageHeading eyebrow={`${lesson.audience === 'children' ? tr("7–12 YOSH") : tr("12–18 YOSH")} / ${lesson.series} / ${lesson.episode}${tr('-QISM')}`} title={lesson.title}>{lesson.description}</PageHeading>
     <div className="meros-lesson-layout"><div>
       {lesson.video ? <video ref={video} className="meros-video" controls playsInline preload="metadata" src={lesson.video}
         onLoadedMetadata={() => { const position = Number(stored(`meros-video-${lesson.id}`, 0)); if (position > 0 && position < video.current.duration - 2) video.current.currentTime = position }}
         onTimeUpdate={() => { if (Date.now() - lastSaved.current > 4000) { localStorage.setItem(`meros-video-${lesson.id}`, JSON.stringify(video.current.currentTime)); lastSaved.current = Date.now() } }}
-        onError={() => setError(tr("Video faylini ochib bo‘lmadi. Keyinroq qayta urinib ko‘ring."))}>{tr("Brauzeringiz video pleyerni qo‘llab-quvvatlamaydi.")}</video>
-        : <div className={`meros-video-placeholder ${lesson.audience}`}><span aria-hidden="true">𐰚</span><h2>{tr("Hikoyani o‘qishdan boshlaymiz")}</h2><p>{tr("Video hali yuklanmagan. Hozircha dars matni va topshiriqdan foydalanishingiz mumkin.")}</p></div>}
+        onError={() => setError(tr("Video faylini ochib boʻlmadi. Keyinroq qayta urinib koʻring."))}>{tr("Brauzeringiz video pleyerni qoʻllab-quvvatlamaydi.")}</video>
+        : <div className={`meros-video-placeholder ${lesson.audience}`}><span aria-hidden="true">𐰚</span><h2>{tr("Hikoyani oʻqishdan boshlaymiz")}</h2><p>{tr("Video hali yuklanmagan. Hozircha dars matni va topshiriqdan foydalanishingiz mumkin.")}</p></div>}
       {error && <p className="error-msg" role="alert">{error}</p>}
-      {lesson.is_sample && <p className="meros-notice">{tr("O‘quv namunasi. Tayyor videolar loyiha jamoasi tomonidan keyinchalik yuklanadi.")}</p>}
-      <section className="meros-transcript"><span className="meros-eyebrow">{tr("HIKOYA MATNI")}</span><h2>{tr("Diqqat bilan o‘qing")}</h2><p>{lesson.transcript || tr("Matn hali kiritilmagan.")}</p></section>
-      {lesson.quiz?.question && <section className="meros-quiz"><span className="meros-eyebrow">{tr("O‘ZINGIZNI SINAB KO‘RING")}</span><h2>{lesson.quiz.question}</h2><fieldset disabled={busy || !!result}><legend className="sr-only">{tr("Javobni tanlang")}</legend>{lesson.quiz.options.map((option, index) => <label key={index} className={selection === index ? 'selected' : ''}><input type="radio" name="quiz" checked={selection === index} onChange={() => setSelection(index)} />{option}</label>)}</fieldset>
-        {!result ? <button className="btn btn-primary" disabled={selection === null || busy} onClick={answer}>{busy ? tr("Tekshirilmoqda…") : tr("Javobni tekshirish →")}</button> : <div className="meros-quiz-result" role="status"><h3>{result.correct ? tr("To‘g‘ri topdingiz!") : tr("Yana bir bor o‘rganamiz")}</h3><p>{result.explanation}</p><button className="btn btn-outline" onClick={() => { setSelection(null); setResult(null) }}>{tr("Qayta bajarish")}</button></div>}
+      {lesson.is_sample && <p className="meros-notice">{tr("Oʻquv namunasi. Tayyor videolar loyiha jamoasi tomonidan keyinchalik yuklanadi.")}</p>}
+      <section className="meros-transcript"><span className="meros-eyebrow">{tr("HIKOYA MATNI")}</span><h2>{tr("Diqqat bilan oʻqing")}</h2><p>{lesson.transcript || tr("Matn hali kiritilmagan.")}</p></section>
+      {lesson.quiz?.question && <section className="meros-quiz"><span className="meros-eyebrow">{tr("OʻZINGIZNI SINAB KOʻRING")}</span><h2>{lesson.quiz.question}</h2><fieldset disabled={busy || !!result}><legend className="sr-only">{tr("Javobni tanlang")}</legend>{lesson.quiz.options.map((option, index) => <label key={index} className={selection === index ? 'selected' : ''}><input type="radio" name="quiz" checked={selection === index} onChange={() => setSelection(index)} />{option}</label>)}</fieldset>
+        {!result ? <button className="btn btn-primary" disabled={selection === null || busy} onClick={answer}>{busy ? tr("Tekshirilmoqda…") : tr("Javobni tekshirish →")}</button> : <div className="meros-quiz-result" role="status"><h3>{result.correct ? tr("Toʻg‘ri topdingiz!") : tr("Yana bir bor oʻrganamiz")}</h3><p>{result.explanation}</p><button className="btn btn-outline" onClick={() => { setSelection(null); setResult(null) }}>{tr("Qayta bajarish")}</button></div>}
       </section>}
-    </div><aside className="meros-word-sidebar"><SaveButton item={{ key: `lesson-${lesson.id}`, title: lesson.title, to: `/learn/${lesson.id}`, type: 'Dars' }} /><h2>{tr("Darsdagi so‘zlar")}</h2><p>{tr("So‘zni tanlab, uning izohini ko‘ring.")}</p>{lesson.words.map(entry => <button className={`meros-word-chip ${word?.id === entry.id ? 'active' : ''}`} key={entry.id} onClick={() => setWord(entry)}>{entry.word} ↗</button>)}
+    </div><aside className="meros-word-sidebar"><SaveButton item={{ key: `lesson-${lesson.id}`, title: lesson.title, to: `/learn/${lesson.id}`, type: 'Dars' }} /><h2>{tr("Darsdagi soʻzlar")}</h2><p>{tr("Soʻzni tanlab, uning izohini koʻring.")}</p>{lesson.words.map(entry => <button className={`meros-word-chip ${word?.id === entry.id ? 'active' : ''}`} key={entry.id} onClick={() => setWord(entry)}>{entry.word} ↗</button>)}
       {word && <div className="meros-word-detail"><h3>{word.word}</h3><p>{word.meaning}</p><blockquote>{word.example}</blockquote><small>{word.source}</small></div>}
-      <Link to="/words" className="meros-text-link">{tr("Lug‘atni ochish →")}</Link>
+      <Link to="/words" className="meros-text-link">{tr("Lugʻatni ochish →")}</Link>
     </aside></div>
   </>
 }

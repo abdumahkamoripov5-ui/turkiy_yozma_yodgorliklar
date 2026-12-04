@@ -5,18 +5,18 @@ import MonumentCard from '../components/MonumentCard'
 import MonumentModal from '../components/MonumentModal'
 
 const SCRIPT_INFO = {
-  "Ko'ktürk": {
-    desc: "Qadimgi turkiy runik (O'rxun-Enasoy) yozuvi. VII–X asrlarda qo'llanilgan.",
+  "Koʻktürk": {
+    desc: "Qadimgi turkiy runik (Oʻrxun-Enasoy) yozuvi. VII–X asrlarda qoʻllanilgan.",
     sample: '𐰴𐰃𐰔 𐱃𐰇𐰼𐰚 𐰉𐰆𐰑𐰣',
   },
-  "So'g'd": {
-    desc: "Birinchi Ko'ktürk xoqonligi davrida diplomatiya va rasmiy hujjatlarda qo'llanilgan yozuv.",
+  "Soʻg'd": {
+    desc: "Birinchi Koʻktürk xoqonligi davrida diplomatiya va rasmiy hujjatlarda qoʻllanilgan yozuv.",
     sample: '',
   },
-  "Uyg'ur": {
-    desc: "So'g'd yozuvi asosida shakllangan ko'hna uyg'ur yozuvi. VIII–XVIII asrlarda qo'llanilgan.",
-    // Eski uyg'ur yozuvining Unicode bloki (U+10F70) ko'p shriftlarda yo'q,
-    // mo'g'ul harflari esa boshqa yozuv — namuna ko'rsatilmaydi
+  "Uygʻur": {
+    desc: "Soʻg'd yozuvi asosida shakllangan koʻhna uygʻur yozuvi. VIII–XVIII asrlarda qoʻllanilgan.",
+    // Eski uygʻur yozuvining Unicode bloki (U+10F70) koʻp shriftlarda yoʻq,
+    // moʻg'ul harflari esa boshqa yozuv — namuna koʻrsatilmaydi
     sample: '',
   },
   'Arab': {
@@ -59,7 +59,7 @@ export default function Scripts() {
         {!loading && (
           <div style={{ display:'flex', gap:'1.5rem', flexWrap:'wrap' }}>
             {/* Script list */}
-            {/* Ro'yxat ~220px; tor ekranda kontent pastga o'tadi (flex-wrap) — siqilib qolmaydi */}
+            {/* Roʻyxat ~220px; tor ekranda kontent pastga oʻtadi (flex-wrap) — siqilib qolmaydi */}
             <div style={{ flex:'1 1 220px', display:'flex', flexDirection:'column', gap:'0.5rem' }}>
               {Object.entries(byScript).map(([script, items]) => (
                 <button key={script}

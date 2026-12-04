@@ -23,7 +23,7 @@ def integer(params, key, default, low, high):
     except (ValueError, TypeError):
         raise ValidationError({key: 'Butun son kiriting.'})
     if not low <= number <= high:
-        raise ValidationError({key: f'{low}–{high} oralig‘ida kiriting.'})
+        raise ValidationError({key: f'{low}–{high} oraligʻida kiriting.'})
     return number
 
 
@@ -34,7 +34,7 @@ def filtered_monuments(params):
     search = params.get('search', '').strip()
     if search:
         if len(search) > 150:
-            raise ValidationError({'search': 'Ko‘pi bilan 150 belgi kiriting.'})
+            raise ValidationError({'search': 'Koʻpi bilan 150 belgi kiriting.'})
         for quoted, plain in re.findall(r'"([^"]+)"|(\S+)', search):
             term = quoted or plain
             qs = qs.filter(Q(title__icontains=term) | Q(title_original__icontains=term)
@@ -50,14 +50,14 @@ def filtered_monuments(params):
     low = integer(params, 'year_min', -10000, -10000, 10000)
     high = integer(params, 'year_max', 10000, -10000, 10000)
     if low > high:
-        raise ValidationError({'year_max': 'Tugash yili boshlanish yilidan kichik bo‘lmasin.'})
+        raise ValidationError({'year_max': 'Tugash yili boshlanish yilidan kichik boʻlmasin.'})
     # A work spanning several years belongs to every overlapping interval.
     qs = qs.filter(year__lte=high).filter(Q(year_end__gte=low) | Q(year_end__isnull=True, year__gte=low))
     selected = params.get('monuments', '').strip()
     if selected:
         parts = selected.split(',')
         if len(parts) > 100 or any(not part.isdigit() for part in parts):
-            raise ValidationError({'monuments': 'Vergul bilan ajratilgan ko‘pi bilan 100 ta ID kiriting.'})
+            raise ValidationError({'monuments': 'Vergul bilan ajratilgan koʻpi bilan 100 ta ID kiriting.'})
         qs = qs.filter(pk__in=[int(part) for part in parts])
     source = params.get('source', '').strip()
     if source:
@@ -93,13 +93,13 @@ def indexed_text(text, normalize=True, case_sensitive=False):
 def query_options(params, required=True):
     query = params.get('q', '').strip()
     if (required and not query) or len(query) > 150:
-        raise ValidationError({'q': '1–150 belgili so‘z yoki ibora kiriting.'})
+        raise ValidationError({'q': '1–150 belgili soʻz yoki ibora kiriting.'})
     field = params.get('field', 'all')
     if field not in (*FIELDS, 'all'):
         raise ValidationError({'field': 'Asl matn, transliteratsiya yoki tarjimani tanlang.'})
     mode = params.get('mode', 'word')
     if mode not in ('word', 'substring', 'phrase', 'lemma'):
-        raise ValidationError({'mode': 'Qidiruv usuli noto‘g‘ri.'})
+        raise ValidationError({'mode': 'Qidiruv usuli notoʻg‘ri.'})
     normalize = params.get('normalize', '1') != '0'
     case_sensitive = params.get('case_sensitive', '0') == '1'
     forms = [query]
@@ -156,7 +156,7 @@ def search_corpus(params):
     page_size = integer(params, 'page_size', 25, 1, 100)
     ordering = params.get('sort', 'source')
     if ordering not in ('source', 'left', 'right', 'match', 'title'):
-        raise ValidationError({'sort': 'Saralash usuli noto‘g‘ri.'})
+        raise ValidationError({'sort': 'Saralash usuli notoʻg‘ri.'})
     results = []
     qs = filtered_monuments(params)
     document_count = qs.count()

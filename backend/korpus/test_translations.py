@@ -19,7 +19,7 @@ class TranslationApiTests(TestCase):
 
     def test_public_catalog_contains_only_published_translations(self):
         InterfaceTranslation.objects.create(key='nav_map', source_text='Xarita', language='kk', translated_text='Карта', status='published')
-        InterfaceTranslation.objects.create(key='nav_words', source_text='Lug‘at', language='kk', translated_text='Сөздік', status='draft')
+        InterfaceTranslation.objects.create(key='nav_words', source_text='Lugʻat', language='kk', translated_text='Сөздік', status='draft')
         response = self.client.get('/api/v2/translations/kk/')
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.data['translations'], {'nav_map': 'Карта'})
@@ -106,12 +106,12 @@ class GoogleTranslationDraftTests(TestCase):
         client.translate_text.return_value.translations = [Mock(translated_text='ZXQTMPL0QXZ ескерткіш'), Mock(translated_text='Өткөрүү')]
         client.translate_text.return_value.glossary_translations = []
         get_client.return_value = (client, 'unit-test-project', 'global')
-        translated = translate_interface_texts(['{n} yodgorlik', 'O‘tkazish'], 'kk')
+        translated = translate_interface_texts(['{n} yodgorlik', 'Oʻtkazish'], 'kk')
         self.assertEqual(translated, ['{n} ескерткіш', 'Өткөрүү'])
         request = client.translate_text.call_args.kwargs['request']
         self.assertEqual(request['source_language_code'], 'uz')
         self.assertEqual(request['target_language_code'], 'kk')
-        self.assertEqual(request['contents'], ['ZXQTMPL0QXZ yodgorlik', 'O‘tkazish'])
+        self.assertEqual(request['contents'], ['ZXQTMPL0QXZ yodgorlik', 'Oʻtkazish'])
 
     @patch('korpus.google_translation._client_and_project')
     def test_provider_rejects_a_translation_that_drops_a_format_placeholder(self, get_client):
@@ -144,13 +144,13 @@ class TranslationAdminTests(TestCase):
             {'key': 'nav_words', 'language': 'tr', 'status': 'draft'},
         ])
         response = self.client.post(reverse('admin:korpus_interfacetranslation_google_draft'), {
-            'items': 'nav_map\tXarita\nnav_words\tLug‘at',
+            'items': 'nav_map\tXarita\nnav_words\tLugʻat',
             'target_languages': ['tr'],
         })
         self.assertEqual(response.status_code, 302)
         generate.assert_called_once_with([
             {'key': 'nav_map', 'source_text': 'Xarita'},
-            {'key': 'nav_words', 'source_text': 'Lug‘at'},
+            {'key': 'nav_words', 'source_text': 'Lugʻat'},
         ], ['tr'], user)
 
     def test_editor_cannot_publish_without_review_permission(self):

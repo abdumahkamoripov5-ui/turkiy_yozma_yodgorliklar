@@ -4,7 +4,7 @@ from .models import Monument, MonumentSubmission, SiteSettings, century_of
 
 
 class MonumentListSerializer(serializers.ModelSerializer):
-    """Ro'yxat uchun yengil serializer."""
+    """Roʻyxat uchun yengil serializer."""
     script_display   = serializers.CharField(source='get_script_display',   read_only=True)
     category_display = serializers.CharField(source='get_category_display', read_only=True)
     century = serializers.SerializerMethodField()
@@ -30,7 +30,7 @@ class MonumentListSerializer(serializers.ModelSerializer):
 
 
 class MonumentDetailSerializer(MonumentListSerializer):
-    """To'liq ma'lumot uchun serializer.
+    """Toʻliq ma'lumot uchun serializer.
 
     author_email ataylab chiqarilmagan — API ochiq, muallif emaili maxfiy qolishi kerak.
     """
@@ -47,7 +47,7 @@ class MonumentDetailSerializer(MonumentListSerializer):
         ]
 
 
-# Hujjat turlarining fayl belgisi (magic bytes). Kengaytma o'zgartirilishi mumkin,
+# Hujjat turlarining fayl belgisi (magic bytes). Kengaytma oʻzgartirilishi mumkin,
 # shuning uchun mazmun ham tekshiriladi.
 _OLE = b'\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1'   # doc, xls, ppt (eski Office)
 _ZIP = b'PK\x03\x04'                        # docx, xlsx, pptx, odt, ods
@@ -122,12 +122,12 @@ class MonumentSubmissionSerializer(serializers.ModelSerializer):
 
     def validate_year(self, value):
         if not (-3000 <= value <= 2000):
-            raise serializers.ValidationError("Yil -3000 va 2000 orasida bo'lishi kerak.")
+            raise serializers.ValidationError("Yil -3000 va 2000 orasida boʻlishi kerak.")
         return value
 
     def validate_description(self, value):
         if len(value.strip()) < 30:
-            raise serializers.ValidationError("Tavsif kamida 30 ta belgidan iborat bo'lishi kerak.")
+            raise serializers.ValidationError("Tavsif kamida 30 ta belgidan iborat boʻlishi kerak.")
         return value
 
     def validate_image_file(self, value):

@@ -10,11 +10,11 @@ const GLOSSARY_DATA = [
   { term: 'Bitiktosh', def: 'Qadimgi turkiy yozuvlar bilan qoplangan tosh yodgorlik.' },
   { term: 'Mazmun', def: 'Yozma manbaning asosiy fikri va g\'oyasi.' },
   { term: 'Kodeks', def: 'Qo\'lyozma kitobning qadimgi shakli.' },
-  { term: "Ko'hna turkiy", def: 'VII-XIII asrlardagi qadimgi turkiy til. Orxun va Uyg\'ur yozuvida yodgorliklar mavjud.' },
+  { term: "Koʻhna turkiy", def: 'VII-XIII asrlardagi qadimgi turkiy til. Orxun va Uyg\'ur yozuvida yodgorliklar mavjud.' },
   { term: "Qoraxoniylar davri", def: 'X-XIII asrlarda Markaziy Osiyoda hukm surgan turkiy sulola davri.' },
-  { term: 'Devon', def: "Bir shoir she'rlarining to'plami. (Mahmud Koshg'ariyning «Devonu lug'otit turk» asari esa she'rlar devoni emas, turkiy so'zlar lug'atidir — bu yerda «devon» «to'plam» ma'nosida.)" },
+  { term: 'Devon', def: "Bir shoir she'rlarining toʻplami. (Mahmud Koshgʻariyning «Devonu lugʻotit turk» asari esa she'rlar devoni emas, turkiy soʻzlar lugʻatidir — bu yerda «devon» «toʻplam» ma'nosida.)" },
   { term: 'Chagatoy tili', def: 'XIV-XX asrlarda Markaziy Osiyoda keng qo\'llanilgan adabiy turkiy til.' },
-  { term: "Lug'at", def: 'So\'z va atamalar ro\'yxati, ularning izohli tavsifi.' },
+  { term: "Lugʻat", def: 'So\'z va atamalar ro\'yxati, ularning izohli tavsifi.' },
 ]
 
 export default function Glossary() {

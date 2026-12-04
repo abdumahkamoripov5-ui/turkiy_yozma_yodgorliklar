@@ -17,8 +17,8 @@ export function PageHeading({ eyebrow, title, children }) {
 export function RemoteState({ remote, empty, children }) {
   useMerosLocale()
   if (remote.loading) return <div className="meros-empty" role="status"><div className="spinner" />{tr("Ma’lumotlar yuklanmoqda…")}</div>
-  if (remote.error) return <div className="meros-empty" role="alert"><h2>{tr("Hozircha ulana olmadik")}</h2><p>{remote.message || tr("Server bilan aloqani tekshirib, qayta urinib ko‘ring.")}</p><button className="btn btn-outline" onClick={remote.reload}>{tr("Qayta urinish")}</button></div>
-  if (empty) return <div className="meros-empty"><h2>{tr("Hali material topilmadi")}</h2><p>{tr("Boshqa so‘z bilan qidiring yoki keyinroq qayting.")}</p></div>
+  if (remote.error) return <div className="meros-empty" role="alert"><h2>{tr("Hozircha ulana olmadik")}</h2><p>{remote.message || tr("Server bilan aloqani tekshirib, qayta urinib koʻring.")}</p><button className="btn btn-outline" onClick={remote.reload}>{tr("Qayta urinish")}</button></div>
+  if (empty) return <div className="meros-empty"><h2>{tr("Hali material topilmadi")}</h2><p>{tr("Boshqa soʻz bilan qidiring yoki keyinroq qayting.")}</p></div>
   return children
 }
 
@@ -31,23 +31,23 @@ export function SaveButton({ item }) {
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
   const active = saved.some(entry => entry.key === item.key)
-  if (!user) return <Link className="meros-text-link" to={`/login?mode=register&next=${encodeURIComponent(location.pathname + location.search + location.hash)}`}>{c('Saqlash uchun qo‘shiling', 'Войдите, чтобы сохранить', 'Join to save')}</Link>
+  if (!user) return <Link className="meros-text-link" to={`/login?mode=register&next=${encodeURIComponent(location.pathname + location.search + location.hash)}`}>{c('Saqlash uchun qoʻshiling', 'Войдите, чтобы сохранить', 'Join to save')}</Link>
   return <span><button type="button" className={`meros-save ${active ? 'is-saved' : ''}`} disabled={busy || loading} aria-pressed={active} onClick={async () => {
     setBusy(true); setFailed(false)
     try { await toggle(item) } catch { setFailed(true) } finally { setBusy(false) }
   }}>
     {active ? tr("Saqlandi") : tr("Saqlash")}
-  </button>{failed && <small role="alert">{c('Saqlanmadi. Qayta urinib ko‘ring.', 'Не сохранено. Повторите попытку.', 'Not saved. Try again.')}</small>}</span>
+  </button>{failed && <small role="alert">{c('Saqlanmadi. Qayta urinib koʻring.', 'Не сохранено. Повторите попытку.', 'Not saved. Try again.')}</small>}</span>
 }
 
 export function BookCard({ book }) {
   useMerosLocale()
   return <article className="meros-book-card">
-    <Link to={`/library/${book.id}`} className={`meros-book-cover ${book.cover_style}`} aria-label={`${book.title} — ${tr('o‘qish')}`}>
+    <Link to={`/library/${book.id}`} className={`meros-book-cover ${book.cover_style}`} aria-label={`${book.title} — ${tr('oʻqish')}`}>
       <span className="cover-top">{tr("TURKIY MEROS · KITOBXONA")}</span><span className="cover-mark" aria-hidden="true">𐰃</span>
       <h2>{book.title}</h2><span className="cover-author">{book.author}</span><span className="cover-bottom">{book.page_count}{' '}{tr("sahifa ·")}{' '}{book.language}</span>
     </Link>
-    <div className="meros-book-info"><div><span className="meros-meta">{book.is_sample ? tr("O‘quv namunasi") : book.period || tr("Elektron kitob")}</span><h3><Link to={`/library/${book.id}`}>{book.title}</Link></h3></div>
+    <div className="meros-book-info"><div><span className="meros-meta">{book.is_sample ? tr("Oʻquv namunasi") : book.period || tr("Elektron kitob")}</span><h3><Link to={`/library/${book.id}`}>{book.title}</Link></h3></div>
       <SaveButton item={{ key: `book-${book.id}`, title: book.title, to: `/library/${book.id}`, type: 'Kitob' }} /></div>
   </article>
 }

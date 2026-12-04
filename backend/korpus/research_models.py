@@ -7,10 +7,10 @@ from django.db import models
 class ResearchItem(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='research_items')
     key = models.CharField(max_length=180)
-    kind = models.CharField(max_length=20, choices=[('bookmark', 'Saqlangan'), ('note', 'Qayd'), ('query', 'Qidiruv'), ('progress', 'O‘qish joyi')], default='bookmark')
+    kind = models.CharField(max_length=20, choices=[('bookmark', 'Saqlangan'), ('note', 'Qayd'), ('query', 'Qidiruv'), ('progress', 'Oʻqish joyi')], default='bookmark')
     title = models.CharField(max_length=250)
     target = models.CharField(max_length=2000, blank=True)
-    collection = models.CharField('To‘plam', max_length=100, blank=True)
+    collection = models.CharField('Toʻplam', max_length=100, blank=True)
     note = models.TextField('Shaxsiy izoh', blank=True, max_length=10000)
     payload = models.JSONField(default=dict, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -30,9 +30,9 @@ class ResearchItem(models.Model):
 class WordForm(models.Model):
     form = models.CharField('Matndagi shakl', max_length=150)
     lemma = models.CharField('Bosh shakl (lemma)', max_length=150)
-    part_of_speech = models.CharField('So‘z turkumi', max_length=80, blank=True)
-    root = models.CharField('O‘zak', max_length=150, blank=True)
-    segmentation = models.CharField('O‘zak va qo‘shimchalar', max_length=300, blank=True)
+    part_of_speech = models.CharField('Soʻz turkumi', max_length=80, blank=True)
+    root = models.CharField('Oʻzak', max_length=150, blank=True)
+    segmentation = models.CharField('Oʻzak va qoʻshimchalar', max_length=300, blank=True)
     features = models.CharField('Grammatik belgilar', max_length=500, blank=True)
     source = models.CharField('Manba va sahifa', max_length=1000)
     word = models.ForeignKey('korpus.WordEntry', null=True, blank=True, on_delete=models.SET_NULL, related_name='forms')
@@ -57,19 +57,19 @@ class WordForm(models.Model):
 class ReadingVariant(models.Model):
     line = models.ForeignKey('korpus.MonumentLine', on_delete=models.CASCADE, related_name='variants')
     scholar = models.CharField('Olim / nashr muallifi', max_length=250)
-    reading = models.TextField('O‘qilish varianti')
+    reading = models.TextField('Oʻqilish varianti')
     translation = models.TextField('Tarjima', blank=True)
     source = models.CharField('Nashr, yil va sahifa', max_length=1000)
     note = models.TextField('Ilmiy izoh', blank=True)
-    certainty = models.CharField('O‘qilish holati', max_length=20, choices=[('certain', 'Aniq'), ('uncertain', 'Noaniq'), ('restored', 'Tiklangan')], default='certain')
+    certainty = models.CharField('Oʻqilish holati', max_length=20, choices=[('certain', 'Aniq'), ('uncertain', 'Noaniq'), ('restored', 'Tiklangan')], default='certain')
     published = models.BooleanField('Ekspert tekshirgan va nashr qilingan', default=False)
     reviewed_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name='+')
     reviewed_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         ordering = ['line__position', 'scholar', 'id']
-        verbose_name = 'Ilmiy o‘qilish varianti'
-        verbose_name_plural = 'Ilmiy o‘qilish variantlari'
+        verbose_name = 'Ilmiy oʻqilish varianti'
+        verbose_name_plural = 'Ilmiy oʻqilish variantlari'
 
     def clean(self):
         if self.published and (not self.scholar.strip() or not self.source.strip()):
@@ -81,16 +81,16 @@ class ReadingVariant(models.Model):
 
 class EditorialSuggestion(models.Model):
     """User-submitted, source-backed correction; never public before review."""
-    STATUS = [('pending', 'Ko‘rib chiqilmoqda'), ('accepted', 'Qabul qilindi'), ('declined', 'Qabul qilinmadi')]
+    STATUS = [('pending', 'Koʻrib chiqilmoqda'), ('accepted', 'Qabul qilindi'), ('declined', 'Qabul qilinmadi')]
     line = models.ForeignKey('korpus.MonumentLine', on_delete=models.CASCADE, related_name='suggestions')
     author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name='editorial_suggestions')
-    proposed_reading = models.TextField('Taklif etilgan o‘qilish', max_length=5000)
+    proposed_reading = models.TextField('Taklif etilgan oʻqilish', max_length=5000)
     rationale = models.TextField('Asos va izoh', max_length=5000)
     source = models.CharField('Nashr / manba / sahifa', max_length=1000)
     status = models.CharField('Holat', max_length=20, choices=STATUS, default='pending', db_index=True)
     reviewer_note = models.TextField('Tahririyat izohi', blank=True, max_length=3000)
     submitted_at = models.DateTimeField('Yuborilgan vaqt', auto_now_add=True)
-    reviewed_at = models.DateTimeField('Ko‘rib chiqilgan vaqt', null=True, blank=True)
+    reviewed_at = models.DateTimeField('Koʻrib chiqilgan vaqt', null=True, blank=True)
 
     class Meta:
         ordering = ['status', '-submitted_at', '-id']

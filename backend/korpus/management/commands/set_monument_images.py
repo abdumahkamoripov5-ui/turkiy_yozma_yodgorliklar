@@ -1,7 +1,7 @@
-"""Yodgorliklar uchun rasm muallifi va litsenziyasini yozadi (ma'lumotni o'chirmaydi).
+"""Yodgorliklar uchun rasm muallifi va litsenziyasini yozadi (ma'lumotni oʻchirmaydi).
 
 Ishlatish:  python manage.py set_monument_images
-Faqat rasm URL bo'sh bo'lgan yodgorliklarga rasm qo'yiladi; muallif yozuvi har doim yangilanadi.
+Faqat rasm URL boʻsh boʻlgan yodgorliklarga rasm qoʻyiladi; muallif yozuvi har doim yangilanadi.
 Talas bitiklari rasmi uchun litsenziya Commons'da aniq emas — muallif yozilmadi, tekshirish kerak.
 """
 from django.core.management.base import BaseCommand
@@ -10,7 +10,7 @@ from korpus.models import Monument
 
 IMG = "https://commons.wikimedia.org/wiki/Special:FilePath/"
 
-# title -> (rasm fayli (bo'sh bo'lsa o'zgartirilmaydi), muallif va litsenziya)
+# title -> (rasm fayli (boʻsh boʻlsa oʻzgartirilmaydi), muallif va litsenziya)
 PHOTOS = {
     "Tonyuquq bitigi": (None, "Surat: Vezirtonyukuk · CC BY-SA 4.0"),
     "Kültigin bitigi": (None, "Surat: Vezirtonyukuk · CC BY-SA 4.0"),
@@ -23,9 +23,9 @@ PHOTOS = {
     "Irq Bitig": (None, "Surat: International Dunhuang Project · Public domain"),
     "Xuastuanift": (None, "Surat: muallif noma'lum · CC0"),
     "Altun Yoruq": (None, "Surat: Woudloper · CC BY-SA 4.0"),
-    "Turfon qo'lyozmalari": (None, "Surat: noma'lum uyg'ur kotibi · Public domain"),
-    "Qutadg'u Bilig": (None, "Surat: muallif ko'rsatilmagan · Public domain"),
-    "Devonu Lug'atit Turk": (None, "Surat: Maytham Mahdipoor · CC BY-SA 3.0"),
+    "Turfon qoʻlyozmalari": (None, "Surat: noma'lum uygʻur kotibi · Public domain"),
+    "Qutadgʻu Bilig": (None, "Surat: muallif koʻrsatilmagan · Public domain"),
+    "Devonu Lugʻatit Turk": (None, "Surat: Maytham Mahdipoor · CC BY-SA 3.0"),
 }
 
 

@@ -1,10 +1,10 @@
-# "Ko'p uchraydigan so'zlar" rubrikasi uchun — korpusdagi qadimgi turkiy
-# so'zlarning zamonaviy turkcha (Türkiye türkçesi) muqobili/izohi.
+# "Koʻp uchraydigan soʻzlar" rubrikasi uchun — korpusdagi qadimgi turkiy
+# soʻzlarning zamonaviy turkcha (Türkiye türkçesi) muqobili/izohi.
 # Manba: standart turkologiya (Tekin, Clauson, Erdal) — Orxun-Yenisey bitiktoshlari,
-# Irq Bitig, Xuastuanift va Oltin Yorug' matnlaridagi so'zlar.
-# 27 ta so'z qo'shimcha ravishda bitig.kz ("Türik Bitig" — Qozog'iston Til qo'mitasi
+# Irq Bitig, Xuastuanift va Oltin Yorug' matnlaridagi soʻzlar.
+# 27 ta soʻz qoʻshimcha ravishda bitig.kz ("Türik Bitig" — Qozogʻiston Til qoʻmitasi
 # bazasi, Wayback Machine arxivi orqali, sayt joriy holatda 503 bilan javob beryapti)
-# dagi qadimgi turkiy-qozoqcha lug'ati bilan tasdiqlandi/aniqlandi.
+# dagi qadimgi turkiy-qozoqcha lugʻati bilan tasdiqlandi/aniqlandi.
 WORD_TR = {
     'qaγan': 'kağan (hükümdar)',
     'bilgä': 'bilge (akıllı, bilgili)',

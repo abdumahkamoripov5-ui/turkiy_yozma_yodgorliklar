@@ -1,4 +1,4 @@
-// Yil va asrni bir xil ko'rinishda chiqarish (barcha sahifalar uchun).
+// Yil va asrni bir xil koʻrinishda chiqarish (barcha sahifalar uchun).
 // Asr hisobi backend (korpus/models.py: century_of) bilan bir xil:
 // 1–100 → 1-asr, 601–700 → 7-asr, 701–800 → 8-asr.
 

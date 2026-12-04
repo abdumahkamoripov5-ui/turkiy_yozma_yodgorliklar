@@ -10,12 +10,12 @@ export default function About() {
         <div className="card" style={{ marginBottom:'1.5rem' }}>
           <h2 style={{ color:'var(--accent)', marginBottom:'1rem', fontSize:'1.2rem' }}>Loyiha haqida</h2>
           <p style={{ lineHeight:1.8, marginBottom:'1rem' }}>
-            Turkiy Yozma Yodgorliklar Elektron Korpusi — O'rta asrlar turkiy yozma merosini
+            Turkiy Yozma Yodgorliklar Elektron Korpusi — Oʻrta asrlar turkiy yozma merosini
             raqamlashtirish va ilmiy tadqiq qilish uchun yaratilgan platforma.
           </p>
           <p style={{ lineHeight:1.8, color:'var(--text2)' }}>
-            Ushbu korpus qadimgi turkiy, uyg'ur, arab yozuvlaridagi yodgorliklarni
-            o'z ichiga oladi va tadqiqotchilar, o'quvchilar hamda barcha qiziquvchilar
+            Ushbu korpus qadimgi turkiy, uygʻur, arab yozuvlaridagi yodgorliklarni
+            oʻz ichiga oladi va tadqiqotchilar, oʻquvchilar hamda barcha qiziquvchilar
             uchun ochiq manba sifatida xizmat qiladi.
           </p>
         </div>

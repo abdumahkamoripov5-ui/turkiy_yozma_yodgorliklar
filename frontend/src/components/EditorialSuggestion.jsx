@@ -18,7 +18,7 @@ export default function EditorialSuggestion({ line }) {
       setSent(true); setForm({ proposed_reading: '', rationale: '', source: '' })
     } catch (failure) {
       const data = failure.response?.data
-      setError(typeof data === 'string' ? data : Object.values(data || {}).flat().join(' ') || c('Yuborilmadi. Qayta urinib ko‘ring.', 'Не отправлено. Повторите попытку.', 'Could not submit. Please try again.'))
+      setError(typeof data === 'string' ? data : Object.values(data || {}).flat().join(' ') || c('Yuborilmadi. Qayta urinib koʻring.', 'Не отправлено. Повторите попытку.', 'Could not submit. Please try again.'))
     } finally { setBusy(false) }
   }
   if (!line.id) return null
@@ -27,9 +27,9 @@ export default function EditorialSuggestion({ line }) {
       {c('Satrga manbali tuzatish taklif qilish', 'Предложить исправление строки с источником', 'Suggest a sourced correction to this line')}
     </button>
     {open && <div className="editorial-suggestion-panel">
-      <p>{c('Taklif avval tahririyatga boradi. U tasdiqlanmaguncha nashr qilingan matn o‘zgarmaydi.', 'Предложение сначала поступит редакции. Опубликованный текст не изменится до проверки.', 'Your suggestion goes to the editors first. It will not change the published text before review.')}</p>
-      {sent ? <p role="status">{c('Taklif yuborildi. Rahmat — tahririyat ko‘rib chiqadi.', 'Предложение отправлено. Спасибо — редакция его рассмотрит.', 'Suggestion submitted. Thank you; the editors will review it.')}</p> : <form onSubmit={submit}>
-        <label>{c('Taklif etilgan o‘qilish yoki tarjima', 'Предлагаемое чтение или перевод', 'Proposed reading or translation')}<textarea required maxLength={5000} rows={3} value={form.proposed_reading} onChange={set('proposed_reading')} /></label>
+      <p>{c('Taklif avval tahririyatga boradi. U tasdiqlanmaguncha nashr qilingan matn oʻzgarmaydi.', 'Предложение сначала поступит редакции. Опубликованный текст не изменится до проверки.', 'Your suggestion goes to the editors first. It will not change the published text before review.')}</p>
+      {sent ? <p role="status">{c('Taklif yuborildi. Rahmat — tahririyat koʻrib chiqadi.', 'Предложение отправлено. Спасибо — редакция его рассмотрит.', 'Suggestion submitted. Thank you; the editors will review it.')}</p> : <form onSubmit={submit}>
+        <label>{c('Taklif etilgan oʻqilish yoki tarjima', 'Предлагаемое чтение или перевод', 'Proposed reading or translation')}<textarea required maxLength={5000} rows={3} value={form.proposed_reading} onChange={set('proposed_reading')} /></label>
         <label>{c('Dalil va izoh (kamida 20 belgi)', 'Обоснование (не менее 20 знаков)', 'Reasoning (at least 20 characters)')}<textarea required minLength={20} maxLength={5000} rows={3} value={form.rationale} onChange={set('rationale')} /></label>
         <label>{c('Nashr, sahifa yoki barqaror manba havolasi', 'Издание, страница или постоянная ссылка на источник', 'Edition, page or stable source link')}<input required minLength={5} maxLength={1000} value={form.source} onChange={set('source')} /></label>
         {error && <p role="alert">{error}</p>}

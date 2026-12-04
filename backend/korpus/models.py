@@ -7,7 +7,7 @@ from django.utils import timezone
 
 
 def _random_name(folder, filename):
-    # Tasodifiy nom — ochiq xotirada (S3/R2) fayl manzilini taxmin qilib bo'lmasin
+    # Tasodifiy nom — ochiq xotirada (S3/R2) fayl manzilini taxmin qilib boʻlmasin
     ext = os.path.splitext(filename)[1].lower()[:10]
     return f'{folder}/{uuid.uuid4().hex}{ext}'
 
@@ -32,16 +32,16 @@ def submission_document_path(instance, filename):
 
 class Monument(models.Model):
     SCRIPT_CHOICES = [
-        ('koktürk', "Ko'ktürk"),
-        ('sogd', "So'g'd"),
-        ('uyg\'ur', "Uyg'ur"),
+        ('koktürk', "Koʻktürk"),
+        ('sogd', "Soʻg'd"),
+        ('uyg\'ur', "Uygʻur"),
         ('arab', "Arab"),
         ('boshqa', "Boshqa"),
     ]
 
     CATEGORY_CHOICES = [
         ('bitiglar', "Bitik toshlar"),
-        ('qollanmalar', "Qo'llanmalar"),
+        ('qollanmalar', "Qoʻllanmalar"),
         ('diniy', "Diniy matnlar"),
         ('adabiy', "Adabiy asarlar"),
         ('boshqa', "Boshqa"),
@@ -54,10 +54,10 @@ class Monument(models.Model):
     location = models.CharField(max_length=255, verbose_name="Joy")
     script = models.CharField(max_length=50, choices=SCRIPT_CHOICES, verbose_name="Yozuv turi")
     category = models.CharField(max_length=50, choices=CATEGORY_CHOICES, verbose_name="Kategoriya")
-    language = models.CharField(max_length=100, default="Ko'hna turkiy", verbose_name="Til")
+    language = models.CharField(max_length=100, default="Koʻhna turkiy", verbose_name="Til")
     description = models.TextField(verbose_name="Tavsif")
     significance = models.TextField(blank=True, verbose_name="Ahamiyati")
-    full_text = models.TextField(blank=True, verbose_name="To'liq matn (asl yozuv)")
+    full_text = models.TextField(blank=True, verbose_name="Toʻliq matn (asl yozuv)")
     transliteration = models.TextField(blank=True, verbose_name="Transliteratsiya")
     translation = models.TextField(blank=True, verbose_name="Tarjima")
     image = models.URLField(blank=True, verbose_name="Rasm URL")
@@ -65,7 +65,7 @@ class Monument(models.Model):
     researchers = models.JSONField(default=list, verbose_name="Tadqiqotchilar")
     bibliography = models.JSONField(default=list, verbose_name="Bibliografiya")
     tags = models.JSONField(default=list, verbose_name="Teglar")
-    word_count = models.IntegerField(default=0, verbose_name="So'zlar soni")
+    word_count = models.IntegerField(default=0, verbose_name="Soʻzlar soni")
     line_count = models.IntegerField(default=0, verbose_name="Qatorlar soni")
     STATUS_CHOICES = [
         ('Chop etilgan', "Chop etilgan"),
@@ -74,7 +74,7 @@ class Monument(models.Model):
     status = models.CharField(max_length=100, default="Chop etilgan", choices=STATUS_CHOICES,
                               verbose_name="Holat")
     importance = models.IntegerField(default=3, verbose_name="Ahamiyat (1-5)")
-    views = models.IntegerField(default=0, verbose_name="Ko'rishlar soni")
+    views = models.IntegerField(default=0, verbose_name="Koʻrishlar soni")
     featured = models.BooleanField(default=False, verbose_name="Tanlangan")
     author_name = models.CharField(max_length=200, blank=True, verbose_name="Muallif ismi")
     author_email = models.EmailField(blank=True, verbose_name="Muallif email")
@@ -151,7 +151,7 @@ class MonumentLine(models.Model):
     published = models.BooleanField('Tekshirilgan va nashr qilingan', default=False)
     facsimile_url = models.URLField('Satr surati URL', blank=True, max_length=2000)
     image_region = models.JSONField('Suratdagi hudud: x, y, width, height (%)', default=dict, blank=True)
-    certainty = models.CharField('O‘qilish holati', max_length=20, choices=[('certain', 'Aniq'), ('uncertain', 'Noaniq'), ('restored', 'Tiklangan')], default='certain')
+    certainty = models.CharField('Oʻqilish holati', max_length=20, choices=[('certain', 'Aniq'), ('uncertain', 'Noaniq'), ('restored', 'Tiklangan')], default='certain')
     editorial_note = models.TextField('Ilmiy izoh', blank=True)
     provenance = models.JSONField('Nashr, huquqlar va tekshiruv tarixi', default=dict, blank=True)
     reviewed_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name='reviewed_monument_lines')
@@ -180,7 +180,7 @@ class MonumentLine(models.Model):
         if not any(value.strip() for value in [self.original, self.transliteration, self.translation]):
             raise ValidationError('Satrga kamida bitta matn kiriting.')
         if self.published and not self.source.strip():
-            raise ValidationError({'source': 'Tekshirilgan satr uchun nashr va sahifani ko‘rsating.'})
+            raise ValidationError({'source': 'Tekshirilgan satr uchun nashr va sahifani koʻrsating.'})
         region = self.image_region
         if region:
             keys = ('x', 'y', 'width', 'height')
@@ -209,14 +209,14 @@ class MonumentSubmission(models.Model):
     location     = models.CharField(max_length=255, verbose_name="Joy")
     script       = models.CharField(max_length=50, choices=Monument.SCRIPT_CHOICES, verbose_name="Yozuv turi")
     category     = models.CharField(max_length=50, choices=Monument.CATEGORY_CHOICES, verbose_name="Kategoriya")
-    language     = models.CharField(max_length=100, default="Ko'hna turkiy", verbose_name="Til")
+    language     = models.CharField(max_length=100, default="Koʻhna turkiy", verbose_name="Til")
     description  = models.TextField(verbose_name="Tavsif")
     image        = models.URLField(blank=True, verbose_name="Rasm URL (ixtiyoriy)")
     image_file   = models.ImageField(upload_to=submission_image_path, blank=True, null=True,
                                      verbose_name="Rasm fayli (yuklash)")
     document     = models.FileField(upload_to=submission_document_path, blank=True, null=True,
                                     verbose_name="Hujjat (PDF/Word/boshqa)")
-    full_text    = models.TextField(blank=True, verbose_name="To'liq matn (ixtiyoriy)")
+    full_text    = models.TextField(blank=True, verbose_name="Toʻliq matn (ixtiyoriy)")
     transliteration = models.TextField(blank=True, verbose_name="Transliteratsiya (ixtiyoriy)")
     translation  = models.TextField(blank=True, verbose_name="Tarjima (ixtiyoriy)")
     source_info  = models.TextField(blank=True, verbose_name="Manba / adabiyot")
@@ -225,13 +225,13 @@ class MonumentSubmission(models.Model):
     author_name        = models.CharField(max_length=200, verbose_name="Ismingiz")
     author_email       = models.EmailField(verbose_name="Elektron pochta")
     author_institution = models.CharField(max_length=300, blank=True, verbose_name="Tashkilot / universitet")
-    author_bio         = models.TextField(blank=True, verbose_name="O'zingiz haqingizda")
+    author_bio         = models.TextField(blank=True, verbose_name="Oʻzingiz haqingizda")
 
     # Holat
     status        = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pending', verbose_name="Holat")
     reviewer_note = models.TextField(blank=True, verbose_name="Admin izohi")
     submitted_at  = models.DateTimeField(auto_now_add=True, verbose_name="Yuborilgan vaqt")
-    reviewed_at   = models.DateTimeField(null=True, blank=True, verbose_name="Ko'rib chiqilgan vaqt")
+    reviewed_at   = models.DateTimeField(null=True, blank=True, verbose_name="Koʻrib chiqilgan vaqt")
 
     # Tasdiqlangandan keyin yaratilgan yodgorlik
     monument = models.OneToOneField(
@@ -264,7 +264,7 @@ class LoginActivity(models.Model):
         'auth.User', null=True, blank=True, on_delete=models.SET_NULL,
         related_name='login_activities', verbose_name="Foydalanuvchi",
     )
-    # Muvaffaqiyatsiz urinishlarda user bo'lmaydi — kiritilgan login shu yerda qoladi
+    # Muvaffaqiyatsiz urinishlarda user boʻlmaydi — kiritilgan login shu yerda qoladi
     username = models.CharField("Kiritilgan login", max_length=150, blank=True)
     event = models.CharField("Hodisa", max_length=10, choices=EVENT_CHOICES)
     via = models.CharField("Qayerdan", max_length=10, choices=VIA_CHOICES, default='admin')
@@ -322,7 +322,7 @@ class PageView(models.Model):
 
 class SiteSettings(models.Model):
     site_title = models.CharField(max_length=255, default="Turkiy Yozma Yodgorliklar Korpusi")
-    site_subtitle = models.CharField(max_length=500, default="VII–XI asrlardagi turkiy yozma merosning elektron to'plami")
+    site_subtitle = models.CharField(max_length=500, default="VII–XI asrlardagi turkiy yozma merosning elektron toʻplami")
     about_text = models.TextField(blank=True)
     contact_email = models.EmailField(blank=True)
     updated_at = models.DateTimeField(auto_now=True)

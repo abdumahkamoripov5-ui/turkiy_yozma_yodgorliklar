@@ -105,7 +105,7 @@ class AnalyticsReportsTests(TestCase):
         self.assertEqual(report['selected']['members'], 1)
         self.assertEqual(len(report['daily']), 30)
         self.assertEqual(sum(row['views'] for row in report['daily']), 4)
-        self.assertEqual(report['popular'][0]['label'], 'Lug‘at')
+        self.assertEqual(report['popular'][0]['label'], 'Lugʻat')
         self.assertEqual(report['popular'][0]['views'], 3)
 
     def test_midnight_is_in_tashkent_and_visitors_are_distinct(self):

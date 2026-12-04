@@ -28,7 +28,7 @@ from .throttling import ScopedRateThrottle, SearchRateThrottle, ExportRateThrott
 from .signals import content_version
 from .word_tr import WORD_TR
 
-# Kesh muddati (soniya). Yodgorlik o'zgarganda content_version oshadi va kesh eskiradi.
+# Kesh muddati (soniya). Yodgorlik oʻzgarganda content_version oshadi va kesh eskiradi.
 SEARCH_CACHE_TIMEOUT = 600
 WORDFREQ_CACHE_TIMEOUT = 3600
 
@@ -54,7 +54,7 @@ class MonumentFilter(FilterSet):
         fields = ['script', 'category', 'language', 'location', 'featured', 'year_min', 'year_max']
 
 
-# ── Custom JWT — username ni javobga qo'shish ─────────────────────────────────
+# ── Custom JWT — username ni javobga qoʻshish ─────────────────────────────────
 
 class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
     def validate(self, attrs):
@@ -62,14 +62,14 @@ class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
         data['username'] = self.user.username
         data['is_staff']  = self.user.is_staff
         # Sayt orqali muvaffaqiyatli kirishni tarixga yozish
-        # (muvaffaqiyatsizlari user_login_failed signali orqali o'zi yoziladi)
+        # (muvaffaqiyatsizlari user_login_failed signali orqali oʻzi yoziladi)
         from .signals import record
         record(self.context.get('request'), 'login', user=self.user)
         return data
 
 class CustomTokenObtainPairView(TokenObtainPairView):
     serializer_class = CustomTokenObtainPairSerializer
-    # Parol tanlab ko'rishdan himoya — IP bo'yicha qattiq cheklov (settings: 'login')
+    # Parol tanlab koʻrishdan himoya — IP boʻyicha qattiq cheklov (settings: 'login')
     throttle_classes = [ScopedRateThrottle]
     throttle_scope = 'login'
 
@@ -91,7 +91,7 @@ class MonumentViewSet(viewsets.ModelViewSet):
 
     def get_queryset(self):
         # Qoralamalar faqat admin uchun, ?include_drafts=1 bilan. Oddiy foydalanuvchi
-        # va saytning o'zi faqat chop etilgan yodgorliklarni ko'radi.
+        # va saytning oʻzi faqat chop etilgan yodgorliklarni koʻradi.
         qs = Monument.objects.all().order_by('year')
         user = self.request.user
         if (self.request.query_params.get('include_drafts') == '1'
@@ -107,10 +107,10 @@ class MonumentViewSet(viewsets.ModelViewSet):
 
     def retrieve(self, request, *args, **kwargs):
         instance = self.get_object()
-        # ?noview=1 — frontend shu sessiyada bu yodgorlikni allaqachon ko'rgan,
-        # ko'rishlar soni qayta oshirilmaydi
+        # ?noview=1 — frontend shu sessiyada bu yodgorlikni allaqachon koʻrgan,
+        # koʻrishlar soni qayta oshirilmaydi
         if request.query_params.get('noview') != '1':
-            # F() — bir vaqtdagi so'rovlarda ko'rishlar yo'qolmasligi uchun (bazada atomar oshiriladi)
+            # F() — bir vaqtdagi soʻrovlarda koʻrishlar yoʻqolmasligi uchun (bazada atomar oshiriladi)
             Monument.objects.filter(pk=instance.pk).update(views=F('views') + 1)
             instance.refresh_from_db()
         serializer = self.get_serializer(instance)
@@ -183,8 +183,8 @@ class MonumentViewSet(viewsets.ModelViewSet):
     def _concordance(self, q):
         max_results = 200
         results = []
-        # re.IGNORECASE — moslik o'rinlari asl matnda hisoblanadi. text.lower() ba'zi
-        # harflarda (masalan 'İ' → 'i̇') qator uzunligini o'zgartirib, o'rinlarni siljitardi.
+        # re.IGNORECASE — moslik oʻrinlari asl matnda hisoblanadi. text.lower() ba'zi
+        # harflarda (masalan 'İ' → 'i̇') qator uzunligini oʻzgartirib, oʻrinlarni siljitardi.
         pattern = re.compile(re.escape(q), re.IGNORECASE)
         from .corpus_scope import apply_scope
         qs = apply_scope(Monument.objects.filter(status='Chop etilgan'), self.request.query_params)
@@ -213,11 +213,11 @@ class MonumentViewSet(viewsets.ModelViewSet):
     @action(detail=False, methods=['get'], url_path='word-frequency',
             throttle_classes=[SearchRateThrottle])
     def word_frequency(self, request):
-        """Korpus matnlarida (transliteratsiya) ko'p uchraydigan so'zlar chastotasi."""
+        """Korpus matnlarida (transliteratsiya) koʻp uchraydigan soʻzlar chastotasi."""
         try:
             limit = int(request.query_params.get('limit', 100))
         except (TypeError, ValueError):
-            return Response({'error': "limit butun son bo'lishi kerak"}, status=400)
+            return Response({'error': "limit butun son boʻlishi kerak"}, status=400)
         limit = max(1, min(limit, 300))
 
         cache_key = f'word-frequency:{content_version()}:{request.query_params.get("scope", "")}'
@@ -258,7 +258,7 @@ class SubmissionCreateView(APIView):
             first_error = next(iter(serializer.errors.values()))[0]
             return Response({'error': str(first_error)}, status=400)
 
-        # Bitta emailga qisqa vaqtda ko'p xat yuborilmasin (forma spam-quroli bo'lmasin)
+        # Bitta emailga qisqa vaqtda koʻp xat yuborilmasin (forma spam-quroli boʻlmasin)
         email = serializer.validated_data['author_email']
         recent = MonumentSubmission.objects.filter(
             author_email__iexact=email,
@@ -266,7 +266,7 @@ class SubmissionCreateView(APIView):
         ).count()
         if recent >= 3:
             return Response(
-                {'error': "Bu email orqali so'nggi bir soatda juda ko'p taklif yuborildi. Keyinroq urinib ko'ring."},
+                {'error': "Bu email orqali soʻnggi bir soatda juda koʻp taklif yuborildi. Keyinroq urinib koʻring."},
                 status=429,
             )
 
@@ -293,12 +293,12 @@ class SubmissionCreateView(APIView):
                 fail_silently=True,
             )
         # Muallifga tasdiqlash xati yuborilmaydi: aks holda forma ixtiyoriy manzilga
-        # xat yuboradigan "relay" bo'lib qolardi. Javob sahifada darhol ko'rsatiladi.
+        # xat yuboradigan "relay" boʻlib qolardi. Javob sahifada darhol koʻrsatiladi.
 
         return Response({
             'success': True,
             'id': submission.id,
-            'message': "Yodgorlik muvaffaqiyatli yuborildi. Admin ko'rib chiqqandan so'ng saytda ko'rinadi.",
+            'message': "Yodgorlik muvaffaqiyatli yuborildi. Admin koʻrib chiqqandan soʻng saytda koʻrinadi.",
         }, status=201)
 
 
@@ -307,9 +307,9 @@ class SubmissionCreateView(APIView):
 class SubmissionImageView(APIView):
     """Tasdiqlangan taklifning yuklangan rasmiga doimiy havola.
 
-    Monument.image ga xotiraning to'g'ridan-to'g'ri URL'i yozilmaydi: S3/R2'da ochiq
-    domen bo'lmasa u 1 soatda eskiradigan imzolangan havola bo'lardi. Bu manzil
-    har safar yangi URL'ga yo'naltiradi.
+    Monument.image ga xotiraning toʻg'ridan-toʻg'ri URL'i yozilmaydi: S3/R2'da ochiq
+    domen boʻlmasa u 1 soatda eskiradigan imzolangan havola boʻlardi. Bu manzil
+    har safar yangi URL'ga yoʻnaltiradi.
     """
     permission_classes = [permissions.AllowAny]
 
@@ -350,7 +350,7 @@ class ExportView(APIView):
             response['Content-Disposition'] = 'attachment; filename="yodgorliklar.csv"'
             response.write('﻿')
             w = csv.writer(response)
-            w.writerow(['ID', 'Nomi', 'Yil', 'Joy', 'Yozuv', 'Kategoriya', 'Til', "So'zlar", 'Ko\'rishlar'])
+            w.writerow(['ID', 'Nomi', 'Yil', 'Joy', 'Yozuv', 'Kategoriya', 'Til', "Soʻzlar", 'Ko\'rishlar'])
             for m in qs:
                 w.writerow([safe_cell(v) for v in [m.id, m.title, m.year, m.location, m.script,
                                                    m.category, m.language, m.word_count, m.views]])

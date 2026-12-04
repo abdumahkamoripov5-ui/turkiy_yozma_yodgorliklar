@@ -37,7 +37,7 @@ export function useSaved() {
   return { saved, toggle, loading, error }
 }
 
-export function errorMessage(error, fallback = 'Amal bajarilmadi. Qayta urinib ko‘ring.') {
+export function errorMessage(error, fallback = 'Amal bajarilmadi. Qayta urinib koʻring.') {
   const data = error.response?.data
   if (typeof data?.detail === 'string') return data.detail
   if (data && typeof data === 'object') return Object.values(data).flat().join(' ')

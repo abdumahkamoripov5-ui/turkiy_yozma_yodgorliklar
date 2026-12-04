@@ -19,12 +19,12 @@ from .throttling import ScopedRateThrottle
 
 PAGES = {
     'home': 'Bosh sahifa', 'register': 'Hisob ochish', 'login': 'Kirish',
-    'explore': 'Meros sayohati', 'monuments': 'Yodgorliklar', 'words': 'Lug‘at',
+    'explore': 'Meros sayohati', 'monuments': 'Yodgorliklar', 'words': 'Lugʻat',
     'tools': 'Tadqiqot vositalari', 'polls': 'Ovoz berish', 'saved': 'Saqlanganlar',
-    'sources': 'Manbalar', 'timeline': 'Vaqt chizig‘i', 'map': 'Xarita',
+    'sources': 'Manbalar', 'timeline': 'Vaqt chizigʻi', 'map': 'Xarita',
     'scripts': 'Yozuvlar', 'stats': 'Korpus statistikasi', 'concordance': 'Konkordans',
     'compare': 'Matnlarni solishtirish', 'bibliography': 'Bibliografiya', 'glossary': 'Glossariy',
-    'recommended-words': 'Tavsiya so‘zlar', 'frequent-words': 'Ko‘p uchraydigan so‘zlar',
+    'recommended-words': 'Tavsiya soʻzlar', 'frequent-words': 'Koʻp uchraydigan soʻzlar',
     'submit': 'Taklif yuborish', 'about': 'Loyiha haqida',
 }
 PUBLIC_PAGES = {'home', 'register', 'login'}
@@ -133,7 +133,7 @@ def usage_report(request):
     recent = actions.filter(timestamp__gte=selected['start'])
     for label, condition in [
         ('Konkordans qidiruvi', Q(path__startswith='/api/v2/monuments/concordance/')),
-        ('Lug‘atdan aniq izlash', Q(path__startswith='/api/v2/words/lookup/')),
+        ('Lugʻatdan aniq izlash', Q(path__startswith='/api/v2/words/lookup/')),
         ('Eksport / yuklab olish', Q(path__startswith='/api/v2/export/')),
         ('Ovoz berish', Q(method='POST', path__regex=r'^/api/v2/polls/\d+/vote/$')),
         ('Taklif yuborish', Q(method='POST', path='/api/v2/submit/')),

@@ -29,10 +29,10 @@ class ResearchTests(TestCase):
         self.api.force_authenticate(self.user)
         self.monument = Monument.objects.create(title='Kultegin fixture', year=732, location='Orkhon',
             script='koktürk', category='bitiglar', language='Old Turkic', description='Fixture',
-            transliteration='BİLGÄ el o‘g‘il el\nbodun el\nNext text',
+            transliteration='BİLGÄ el oʻg‘il el\nbodun el\nNext text',
             bibliography=['Edition A, p. 12'])
         self.second = Monument.objects.create(title='Other fixture', year=900, year_end=950,
-            location='Turfan', script="uyg'ur", category='diniy', description='Fixture',
+            location='Turfan', script="uygʻur", category='diniy', description='Fixture',
             transliteration='bilgäler bodun')
         self.draft = Monument.objects.create(title='Private title', year=732, location='Orkhon',
             script='koktürk', category='bitiglar', description='Private', status='Qoralama',
@@ -57,14 +57,14 @@ class ResearchTests(TestCase):
         self.assertEqual(found['match'], 'BİLGÄ')
         self.assertEqual(found['left'], '')
         self.assertTrue(found['right'].startswith(' el'))
-        self.assertEqual(self.search(q="O'G'IL").data['results'][0]['match'], 'o‘g‘il')
-        self.assertEqual(self.search(q="o'g'il", normalize='0').data['count'], 0)
+        self.assertEqual(self.search(q="OʻG'IL").data['results'][0]['match'], 'oʻg‘il')
+        self.assertEqual(self.search(q="oʻg'il", normalize='0').data['count'], 0)
         self.assertEqual(self.search(q='EL', case_sensitive='1').data['count'], 0)
         self.assertGreater(self.search(q='bod', mode='substring').data['count'], self.search(q='bod').data['count'])
-        self.assertEqual(self.search(q="g'il").data['count'], 0)
+        self.assertEqual(self.search(q="gʻil").data['count'], 0)
 
     def test_filters_compose_and_periods_overlap(self):
-        data = self.search(q='bodun', script="uyg'ur", location='Turfan', year_min=940, year_max=960).data
+        data = self.search(q='bodun', script="uygʻur", location='Turfan', year_min=940, year_max=960).data
         self.assertEqual([row['monumentId'] for row in data['results']], [self.second.pk])
         self.assertEqual(self.search(monuments=str(self.second.pk)).data['count'], 0)
         self.assertEqual(self.search(language='Old Turkic').data['document_count'], 1)

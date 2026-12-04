@@ -20,8 +20,8 @@ export default function Navbar() {
     ['/tools', ({ tr: 'Araştırma', tg: 'Таҳқиқот', ky: 'Изилдөө', kk: 'Зерттеу' })[lang] || c('Tadqiqot', 'Исследования', 'Research')],
   ]
   return <>
-    <a href="#main-content" className="skip-link">{c('Asosiy mazmunga o‘tish', 'Перейти к содержимому', 'Skip to content')}</a>
-    <div className="scholar-topline"><div className="container"><span><span className="status-dot" />{c('VII–VIII ASRLARDAGI TURKIY YOZMA YODGORLIKLAR', 'ТЮРКСКИЕ ПИСЬМЕННЫЕ ПАМЯТНИКИ VII–VIII ВЕКОВ', 'TURKIC WRITTEN MONUMENTS OF THE 7TH–8TH CENTURIES')}</span><Link to="/guide">{c('Foydalanish qo‘llanmasi', 'Руководство', 'Corpus guide')} <ArrowUpRight size={12} /></Link></div></div>
+    <a href="#main-content" className="skip-link">{c('Asosiy mazmunga oʻtish', 'Перейти к содержимому', 'Skip to content')}</a>
+    <div className="scholar-topline"><div className="container"><span><span className="status-dot" />{c('VII–VIII ASRLARDAGI TURKIY YOZMA YODGORLIKLAR', 'ТЮРКСКИЕ ПИСЬМЕННЫЕ ПАМЯТНИКИ VII–VIII ВЕКОВ', 'TURKIC WRITTEN MONUMENTS OF THE 7TH–8TH CENTURIES')}</span><Link to="/guide">{c('Foydalanish qoʻllanmasi', 'Руководство', 'Corpus guide')} <ArrowUpRight size={12} /></Link></div></div>
     <header className="scholar-header"><div className="container scholar-nav">
       <Link to="/" className="scholar-brand" aria-label="Turkiy Meros"><span className="scholar-mark" aria-hidden="true">𐱅</span><span>Turkiy Meros<small>{c('TURKIY YOZMA YODGORLIKLAR KORPUSI', 'КОРПУС ТЮРКСКИХ ПАМЯТНИКОВ', 'CORPUS OF TURKIC WRITTEN MONUMENTS')}</small></span></Link>
       <nav className="scholar-desktop" aria-label={c('Asosiy menyu', 'Главное меню', 'Main navigation')}>{links.map(([to, label]) => <NavLink key={to} to={to}>{label}</NavLink>)}</nav>

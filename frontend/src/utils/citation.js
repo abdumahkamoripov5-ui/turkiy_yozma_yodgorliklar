@@ -3,7 +3,7 @@
 
 const SITE_NAME = 'Turkiy Yozma Yodgorliklar Korpusi'
 
-// researchers JSONField — matnlar ro'yxati yoki {name} obyektlari bo'lishi mumkin.
+// researchers JSONField — matnlar roʻyxati yoki {name} obyektlari boʻlishi mumkin.
 function authorsFrom(researchers) {
   if (!researchers) return []
   const arr = Array.isArray(researchers) ? researchers : [researchers]
@@ -14,7 +14,7 @@ function authorsFrom(researchers) {
 }
 
 function yearStr(year) {
-  if (year == null || year === '') return 'sana yo‘q'
+  if (year == null || year === '') return 'sana yoʻq'
   return year < 0 ? `${Math.abs(year)} m.a.` : String(year) // m.a. = miloddan avvalgi
 }
 
@@ -42,7 +42,7 @@ export function buildCitations(m, url) {
   // MLA 9
   const mla = `${authorsStr}"${title}." ${SITE_NAME}, ${y}, ${link}. Murojaat: ${t.dmy}.`
 
-  // GOST (o'zbek/rus ilmiy standart)
+  // GOST (oʻzbek/rus ilmiy standart)
   const gost = `${authorsStr}${title} [Elektron resurs] // ${SITE_NAME}${m.location ? '. — ' + m.location : ''}, ${y}. — URL: ${link} (murojaat sanasi: ${t.dmy}).`
 
   return [

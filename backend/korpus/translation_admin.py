@@ -70,14 +70,14 @@ class InterfaceTranslationAdmin(admin.ModelAdmin):
             if not items or len(items) > 30 or any(not item['key'] or len(item['key']) > 512 or not item['source_text'].strip() or len(item['source_text']) > 2000 for item in items) or total_chars > 5000:
                 messages.error(request, '1–30 qator kiriting; manba matnlar jami 5 000 belgidan va har biri 2 000 belgidan oshmasin.')
             elif duplicate_keys:
-                messages.error(request, 'Bir to‘plam ichida takroriy kalit bo‘lmasin.')
+                messages.error(request, 'Bir toʻplam ichida takroriy kalit boʻlmasin.')
             elif not languages or len(set(languages)) != len(languages) or any(lang not in dict(InterfaceTranslation.LANGUAGE_CHOICES) for lang in languages):
-                messages.error(request, 'Kamida bitta to‘g‘ri nishon tilini tanlang.')
+                messages.error(request, 'Kamida bitta toʻg‘ri nishon tilini tanlang.')
             else:
                 try:
                     _, results = generate_interface_translation_batch(items, languages, request.user)
                     created = sum(item['status'] == 'draft' for item in results)
-                    messages.success(request, f'{created} ta qoralama yaratildi. Ular ekspert nashr etmaguncha saytda ko‘rinmaydi.')
+                    messages.success(request, f'{created} ta qoralama yaratildi. Ular ekspert nashr etmaguncha saytda koʻrinmaydi.')
                     return redirect(reverse('admin:korpus_interfacetranslation_changelist'))
                 except TranslationNotConfigured:
                     messages.error(request, 'Google Cloud sozlanmagan. GOOGLE_TRANSLATE_PROJECT_ID va GOOGLE_TRANSLATE_CREDENTIALS_JSON ni serverga kiriting.')

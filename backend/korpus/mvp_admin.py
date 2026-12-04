@@ -27,10 +27,10 @@ class WordAdmin(ScientificReviewMixin, admin.ModelAdmin):
     form = WordAdminForm
     change_list_template = 'admin/korpus/wordentry/change_list.html'
     fieldsets = (
-        ('So‘z haqida', {'fields': ('word', 'pronunciation', 'meaning', 'example', 'source', 'monument')}),
+        ('Soʻz haqida', {'fields': ('word', 'pronunciation', 'meaning', 'example', 'source', 'monument')}),
         ('Boshqa turkiy tillarda', {'fields': ('equivalents',)}),
         ('Talaffuz audiosi', {'fields': ('audio', 'audio_preview', 'audio_kind', 'audio_credit', 'audio_approved'),
-                             'description': 'MP3, WAV yoki OGG, 10 MB gacha. Yangi audio avval tasdiqsiz saqlanadi. Keyin uni tinglab, tekshirildi belgisini qo‘ying va qayta saqlang.'}),
+                             'description': 'MP3, WAV yoki OGG, 10 MB gacha. Yangi audio avval tasdiqsiz saqlanadi. Keyin uni tinglab, tekshirildi belgisini qoʻying va qayta saqlang.'}),
         ('Nashr qilish', {'fields': ('status', 'published', 'provenance')}),
         ('Tekshiruv tarixi', {'fields': ('campaign', 'reviewed_by', 'reviewed_at'), 'classes': ('collapse',)}),
     )
@@ -68,7 +68,7 @@ class WordAdmin(ScientificReviewMixin, admin.ModelAdmin):
         class UploadForm(forms.Form):
             file = forms.FileField(label='Excel fayl', widget=forms.ClearableFileInput(attrs={'accept': '.xlsx'}))
 
-        context = {**self.admin_site.each_context(request), 'title': 'Excel orqali so‘z yuklash',
+        context = {**self.admin_site.each_context(request), 'title': 'Excel orqali soʻz yuklash',
                    'opts': self.model._meta, 'form': UploadForm()}
         if request.method == 'POST':
             try:
@@ -86,7 +86,7 @@ class WordAdmin(ScientificReviewMixin, admin.ModelAdmin):
                             obj.full_clean()
                             obj.save()
                             self.log_addition(request, obj, 'Excel orqali qoralama import qilindi.')
-                    self.message_user(request, f'{len(entries)} ta so‘z qoralama saqlandi. {skipped} ta takror o‘tkazildi.', messages.SUCCESS)
+                    self.message_user(request, f'{len(entries)} ta soʻz qoralama saqlandi. {skipped} ta takror oʻtkazildi.', messages.SUCCESS)
                     return redirect('admin:korpus_wordentry_changelist')
                 form = UploadForm(request.POST, request.FILES)
                 context['form'] = form
@@ -133,13 +133,13 @@ class PollAdmin(admin.ModelAdmin):
     inlines = [OptionInline]
     readonly_fields = ['approved_by', 'approved_at']
 
-    @admin.action(description='Yakunlangan kampaniya g‘olibini lug‘atga qo‘shish')
+    @admin.action(description='Yakunlangan kampaniya gʻolibini lugʻatga qoʻshish')
     def approve(self, request, queryset):
         for poll in queryset:
             try:
                 entry = poll.approve_winner(request.user)
-                self.log_change(request, poll, f'G‘olib lug‘atga qo‘shildi: {entry.word}')
-                self.message_user(request, f'{entry.word} lug‘atga qo‘shildi.')
+                self.log_change(request, poll, f'Gʻolib lugʻatga qoʻshildi: {entry.word}')
+                self.message_user(request, f'{entry.word} lugʻatga qoʻshildi.')
             except ValidationError as exc:
                 self.message_user(request, f'{poll.title}: {"; ".join(exc.messages)}', messages.ERROR)
 
@@ -151,10 +151,10 @@ class PollAdmin(admin.ModelAdmin):
         for poll in queryset.prefetch_related('options').order_by('starts_at', 'pk'):
             options = '\n'.join(f'{index}. {option.word} — {option.explanation}\nManba: {option.source}'
                                 for index, option in enumerate(poll.options.all(), 1))
-            blocks.append(f'TURKIY MEROS · SO‘ZNING ERTASI SIZ BILAN\n\n{poll.title}\n{poll.context}\n\n'
+            blocks.append(f'TURKIY MEROS · SOʻZNING ERTASI SIZ BILAN\n\n{poll.title}\n{poll.context}\n\n'
                           f'{options}\n\nOvoz bering: {settings.FRONTEND_URL.rstrip("/")}/polls\n'
                           f'Muddat: {poll.ends_at:%d.%m.%Y}\n'
-                          'Jamoatchilik tanlovi. Lug‘atga kiritishdan oldin ekspert tekshiradi.\n'
+                          'Jamoatchilik tanlovi. Lugʻatga kiritishdan oldin ekspert tekshiradi.\n'
                           '#TurkiyMeros #SozningErtasi')
         response = HttpResponse('\n\n──────────\n\n'.join(blocks), content_type='text/plain; charset=utf-8')
         response['Content-Disposition'] = 'attachment; filename="turkiy-meros-postlar.txt"'

@@ -6,16 +6,16 @@ const TRANSLATIONS = {
     // Nav
     nav_home: "Bosh sahifa",
     nav_monuments: "Yodgorliklar",
-    nav_timeline: "Vaqt o'qi",
+    nav_timeline: "Vaqt oʻqi",
     nav_scripts: "Yozuvlar",
     nav_stats: "Statistika",
     nav_map: "Xarita",
     nav_concordance: "Konkordans",
     nav_compare: "Taqqoslash",
     nav_bibliography: "Bibliografiya",
-    nav_glossary: "Lug'at",
+    nav_glossary: "Lugʻat",
     nav_recommended: "Davlat tavsiyasi",
-    nav_frequent: "Ko'p uchraydigan so'zlar",
+    nav_frequent: "Koʻp uchraydigan soʻzlar",
     nav_submit: "Taklif yuborish",
     nav_about: "Loyiha haqida",
     nav_login: "Kirish",
@@ -24,7 +24,7 @@ const TRANSLATIONS = {
     // Home
     hero_title: "Turkiy Yozma Yodgorliklar",
     hero_subtitle: "Elektron Korpusi",
-    hero_desc: "O'rta asrlar turkiy yozma merosini o'rganish uchun ilmiy platforma",
+    hero_desc: "Oʻrta asrlar turkiy yozma merosini oʻrganish uchun ilmiy platforma",
     hero_explore: "Tadqiq etish",
     hero_submit: "Taklif yuborish",
 
@@ -33,10 +33,10 @@ const TRANSLATIONS = {
     filter_all: "Barchasi",
     filter_script: "Yozuv turi",
     filter_category: "Kategoriya",
-    filter_year: "Yil oralig'i",
-    sort_year: "Yil bo'yicha",
-    sort_title: "Nom bo'yicha",
-    sort_views: "Ko'rishlar bo'yicha",
+    filter_year: "Yil oraligʻi",
+    sort_year: "Yil boʻyicha",
+    sort_title: "Nom boʻyicha",
+    sort_views: "Koʻrishlar boʻyicha",
     no_results: "Natija topilmadi",
     loading: "Yuklanmoqda...",
     error_load: "Ma'lumotlarni yuklashda xatolik",
@@ -46,8 +46,8 @@ const TRANSLATIONS = {
     card_year: "Yil",
     card_script: "Yozuv",
     card_category: "Kategoriya",
-    card_words: "so'z",
-    card_views: "ko'rish",
+    card_words: "soʻz",
+    card_views: "koʻrish",
     card_read_more: "Batafsil",
 
     // Monument detail modal
@@ -61,36 +61,36 @@ const TRANSLATIONS = {
     modal_location: "Joy",
     modal_script: "Yozuv",
     modal_language: "Til",
-    modal_words: "So'zlar soni",
+    modal_words: "Soʻzlar soni",
     modal_lines: "Satrlar soni",
     modal_researchers: "Tadqiqotchilar",
 
     // Stats
     stats_title: "Statistika",
     stats_total: "Jami yodgorliklar",
-    stats_words: "Jami so'zlar",
-    stats_views: "Jami ko'rishlar",
-    stats_by_script: "Yozuv bo'yicha",
-    stats_by_century: "Asr bo'yicha",
-    stats_by_category: "Kategoriya bo'yicha",
+    stats_words: "Jami soʻzlar",
+    stats_views: "Jami koʻrishlar",
+    stats_by_script: "Yozuv boʻyicha",
+    stats_by_century: "Asr boʻyicha",
+    stats_by_category: "Kategoriya boʻyicha",
 
     // Timeline
-    timeline_title: "Vaqt o'qi",
+    timeline_title: "Vaqt oʻqi",
 
     // Scripts
     scripts_title: "Yozuv turlari",
 
     // Concordance
     concordance_title: "Konkordans",
-    concordance_search: "So'z qidirish",
-    concordance_placeholder: "Qidiruv so'zini kiriting...",
+    concordance_search: "Soʻz qidirish",
+    concordance_placeholder: "Qidiruv soʻzini kiriting...",
     concordance_results: "natija",
     concordance_no_results: "Hech narsa topilmadi",
 
     // Compare
     compare_title: "Yodgorliklarni taqqoslash",
     compare_select: "Taqqoslash uchun tanlang",
-    compare_add: "Qo'shish",
+    compare_add: "Qoʻshish",
     compare_clear: "Tozalash",
 
     // Submit form
@@ -102,7 +102,7 @@ const TRANSLATIONS = {
     submit_category: "Kategoriya",
     submit_language: "Til",
     submit_description: "Tavsif",
-    submit_full_text: "To'liq matn",
+    submit_full_text: "Toʻliq matn",
     submit_transliteration: "Transliteratsiya",
     submit_translation: "Tarjima",
     submit_source_info: "Manba ma'lumoti",
@@ -124,21 +124,21 @@ const TRANSLATIONS = {
     login_username: "Foydalanuvchi nomi",
     login_password: "Parol",
     login_submit: "Kirish",
-    login_error: "Noto'g'ri foydalanuvchi nomi yoki parol",
+    login_error: "Notoʻg'ri foydalanuvchi nomi yoki parol",
 
     // Glossary
-    glossary_title: "Lug'at",
-    glossary_search: "Lug'atda qidirish...",
+    glossary_title: "Lugʻat",
+    glossary_search: "Lugʻatda qidirish...",
 
     // Recommended words
-    recommended_title: "Davlat tavsiya etgan so'zlar",
-    recommended_desc: "O'zbek tili qoida va me'yorlari asosida shakllantirilgan hamda rasmiy muomalaga kiritilayotgan, chet tillaridan o'zlashgan so'z va atamalarga taklif etilayotgan o'zbekcha muqobillar ro'yxati.",
-    recommended_search: "So'z qidirish...",
+    recommended_title: "Davlat tavsiya etgan soʻzlar",
+    recommended_desc: "Oʻzbek tili qoida va me'yorlari asosida shakllantirilgan hamda rasmiy muomalaga kiritilayotgan, chet tillaridan oʻzlashgan soʻz va atamalarga taklif etilayotgan oʻzbekcha muqobillar roʻyxati.",
+    recommended_search: "Soʻz qidirish...",
 
     // Frequent words
-    frequent_title: "Ko'p uchraydigan so'zlar",
-    frequent_desc: "Korpusdagi yodgorliklar matnlarining transliteratsiyasi bo'yicha aniqlangan eng ko'p qo'llanilgan so'zlar chastotasi.",
-    frequent_search: "So'z qidirish...",
+    frequent_title: "Koʻp uchraydigan soʻzlar",
+    frequent_desc: "Korpusdagi yodgorliklar matnlarining transliteratsiyasi boʻyicha aniqlangan eng koʻp qoʻllanilgan soʻzlar chastotasi.",
+    frequent_search: "Soʻz qidirish...",
     frequent_times: "marta",
     frequent_tr_label: "Turkcha muqobili",
 
@@ -155,7 +155,7 @@ const TRANSLATIONS = {
 
     era_bce: "m.a.",
     century_label: "{n}-asr",
-    map_desc: "Yodgorliklar topilgan joylar bo'yicha xaritada. Belgini bosing — batafsil ma'lumot.",
+    map_desc: "Yodgorliklar topilgan joylar boʻyicha xaritada. Belgini bosing — batafsil ma'lumot.",
     map_placed: "({n} ta joylashtirildi)",
     year_from: "Yildan",
     year_to: "Yilgacha",
@@ -163,7 +163,7 @@ const TRANSLATIONS = {
     submit_section_text: "Matn",
     submit_section_files: "Fayllar",
     submit_section_author: "Muallif",
-    submit_success_note: "Admin ko'rib chiqqandan so'ng saytda ko'rinadi.",
+    submit_success_note: "Admin koʻrib chiqqandan soʻng saytda koʻrinadi.",
     submit_again: "Yana yuborish",
     submit_image_too_big: "Rasm hajmi {n} MB dan oshmasligi kerak.",
     submit_doc_too_big: "Hujjat hajmi {n} MB dan oshmasligi kerak.",
@@ -666,7 +666,7 @@ export function setLang(lang) {
   localStorage.setItem('lang', currentLang)
 }
 
-// vars — matndagi {nom} o'rinlarini to'ldiradi: t('scripts_count', { n: 5 })
+// vars — matndagi {nom} oʻrinlarini toʻldiradi: t('scripts_count', { n: 5 })
 export function t(key, vars, lang = currentLang) {
   const text = publishedTranslations[lang]?.[key] ?? TRANSLATIONS[lang]?.[key] ?? TRANSLATIONS.uz[key] ?? key
   if (!vars) return text

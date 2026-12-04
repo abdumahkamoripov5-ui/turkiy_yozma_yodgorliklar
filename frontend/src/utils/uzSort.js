@@ -1,6 +1,6 @@
-// O'zbek lotin alifbosi (2021) bo'yicha tartiblash.
+// Oʻzbek lotin alifbosi (2021) boʻyicha tartiblash.
 // Harflar tartibi: a b d e f g gʻ h i j k l m n o oʻ p q r s sh t u v x y z ch
-// Ko'p belgili harflar (gʻ, oʻ, sh, ch) bitta harf sifatida hisoblanadi.
+// Koʻp belgili harflar (gʻ, oʻ, sh, ch) bitta harf sifatida hisoblanadi.
 const ORDER = [
   'a', 'b', 'd', 'e', 'f', 'g', 'gʻ', 'h', 'i', 'j', 'k', 'l', 'm', 'n',
   'o', 'oʻ', 'p', 'q', 'r', 's', 'sh', 't', 'u', 'v', 'x', 'y', 'z', 'ch',
@@ -8,7 +8,7 @@ const ORDER = [
 const RANK = new Map(ORDER.map((letter, index) => [letter, index]))
 const MULTI = ORDER.filter(letter => letter.length > 1).sort((a, b) => b.length - a.length)
 
-// Turli apostrof belgilarini bitta ko'rinishga keltirish (' ʻ ʼ ‘ ’ `)
+// Turli apostrof belgilarini bitta koʻrinishga keltirish (' ʻ ʼ ‘ ’ `)
 const normalize = text => text.toLowerCase().replace(/['‘’ʻʼ`]/g, 'ʻ')
 
 function letters(word) {
@@ -36,7 +36,7 @@ export function compareUz(a, b) {
   return left.length - right.length
 }
 
-// Tilga qarab tartiblash: o'zbekcha bo'lsa o'zbek alifbosi, aks holda mahalliy qoida.
+// Tilga qarab tartiblash: oʻzbekcha boʻlsa oʻzbek alifbosi, aks holda mahalliy qoida.
 export function compareByLang(lang) {
   if (lang === 'uz') return compareUz
   const collator = new Intl.Collator(lang === 'ru' ? 'ru' : lang === 'en' ? 'en' : lang)

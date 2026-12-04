@@ -111,11 +111,11 @@ export default function StoneJourney({ monuments, onSelect }) {
   return <section id="stone-journey" ref={section} className={`stone-journey${reduced ? ' journey-reduced' : ''}`} aria-labelledby="journey-title">
     <div className="journey-stage" ref={stage}>
       <div className="journey-sky" aria-hidden="true" /><div className="journey-mountains" aria-hidden="true" />
-      <div className="journey-topbar container"><span><span className="journey-compass" aria-hidden="true">✳</span>{' '}{tr("TURKIY MEROS / RAQAMLI MUZEY")}</span><a href="#discover">{tr("Bo‘limlarga o‘tish")}{' '}<span aria-hidden="true">↘</span></a></div>
+      <div className="journey-topbar container"><span><span className="journey-compass" aria-hidden="true">✳</span>{' '}{tr("TURKIY MEROS / RAQAMLI MUZEY")}</span><a href="#discover">{tr("Boʻlimlarga oʻtish")}{' '}<span aria-hidden="true">↘</span></a></div>
       <span className="journey-side-label" aria-hidden="true">{tr("TOSHGA BITILGAN XOTIRA")}</span>
-      <div className="journey-intro"><span className="journey-edition"><i />{' '}{tr("O‘TMISHGA OCHILGAN ESHIK")}</span><h1 id="journey-title">{tr("Ming yillik meros.")}<br /><em>{tr("Bir qadam yaqinroq.")}</em></h1><p>{tr("Bitiktoshlar orasidan yuring. So‘zlar ortidagi tarixni kashf eting.")}</p>
+      <div className="journey-intro"><span className="journey-edition"><i />{' '}{tr("OʻTMISHGA OCHILGAN ESHIK")}</span><h1 id="journey-title">{tr("Ming yillik meros.")}<br /><em>{tr("Bir qadam yaqinroq.")}</em></h1><p>{tr("Bitiktoshlar orasidan yuring. Soʻzlar ortidagi tarixni kashf eting.")}</p>
         <form className="journey-search" onSubmit={event => { event.preventDefault(); navigate(`/monuments?search=${encodeURIComponent(query)}`) }}><span aria-hidden="true">⌕</span><input aria-label={tr("Yodgorliklarni qidirish")} placeholder={tr("Qaysi bitikni izlayapsiz?")} value={query} onChange={event => setQuery(event.target.value)} /><button type="submit">{tr("Izlash")}{' '}<span aria-hidden="true">↗</span></button></form>
-        <div className="journey-entry-links"><Link to="/monuments">{tr("Yodgorliklar")}{' '}<span aria-hidden="true">↗</span></Link><span aria-hidden="true">/</span><Link to="/words">{tr("So‘zlar xazinasi")}{' '}<span aria-hidden="true">↗</span></Link></div>
+        <div className="journey-entry-links"><Link to="/monuments">{tr("Yodgorliklar")}{' '}<span aria-hidden="true">↗</span></Link><span aria-hidden="true">/</span><Link to="/words">{tr("Soʻzlar xazinasi")}{' '}<span aria-hidden="true">↗</span></Link></div>
         {!reduced && <div className="journey-scroll-prompt"><span className="journey-scroll-mark" aria-hidden="true">↓</span><span>{tr("SCROLL QILING. SAYOHAT BOSHLANADI.")}</span></div>}
       </div>
       <div className="journey-atmosphere" aria-hidden="true" />
@@ -132,7 +132,7 @@ export default function StoneJourney({ monuments, onSelect }) {
         </div>)}
       </div></div>}
       {!reduced && <div className="journey-end"><span>{tr("BU — FAQAT BOSHLANISHI")}</span><h3>{tr("Har bir bitikda")}<br />{tr("yangi bir olam.")}</h3><Link to="/monuments">{tr("Korpusni ochish")}{' '}<span aria-hidden="true">↗</span></Link></div>}
-      {reduced && <div className="journey-static-list">{stones.map(monument => <button type="button" key={monument.id} onClick={() => onSelect(monument)}><span aria-hidden="true">𐰃</span><strong>{monument.title}</strong><span>{tr("O‘qish ↗")}</span></button>)}</div>}
+      {reduced && <div className="journey-static-list">{stones.map(monument => <button type="button" key={monument.id} onClick={() => onSelect(monument)}><span aria-hidden="true">𐰃</span><strong>{monument.title}</strong><span>{tr("Oʻqish ↗")}</span></button>)}</div>}
       <div className="journey-bottom container"><div className="journey-current"><span>{tr("YAQINROQ TANISHING")}</span>{active ? <button type="button" onClick={() => onSelect(active)}>{active.title} <span aria-hidden="true">↗</span></button> : <Link to="/monuments">{tr("Yodgorliklar korpusi ↗")}</Link>}</div><div className="journey-distance"><span>{stones.length ? `${String(current + 1).padStart(2, '0')} / ${String(stones.length).padStart(2, '0')}` : tr("SAYOHAT")}<small>{tr("Badiiy 3D sayohat")}</small></span><div><span ref={progressBar} /></div></div></div>
     </div>
   </section>

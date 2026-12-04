@@ -1,8 +1,8 @@
 """Mijozning haqiqiy IP manzilini aniqlash.
 
-X-Forwarded-For sarlavhasini mijozning o'zi yuborishi (soxtalashtirishi) mumkin,
-shuning uchun unga ko'r-ko'rona ishonilmaydi. IP faqat settings.CLIENT_IP_HEADER da
-ko'rsatilgan, ishonchli proksi qo'yadigan sarlavhadan olinadi:
+X-Forwarded-For sarlavhasini mijozning oʻzi yuborishi (soxtalashtirishi) mumkin,
+shuning uchun unga koʻr-koʻrona ishonilmaydi. IP faqat settings.CLIENT_IP_HEADER da
+koʻrsatilgan, ishonchli proksi qoʻyadigan sarlavhadan olinadi:
 
   * Render (Cloudflare ortida) — HTTP_TRUE_CLIENT_IP (Cloudflare uni doim qayta yozadi)
   * boshqa proksi — muhitdan CLIENT_IP_HEADER, masalan HTTP_X_REAL_IP

@@ -2,7 +2,7 @@
 
 Excel/LibreOffice qiymat '=', '+', '-', '@' yoki Tab/CR bilan boshlansa, uni formula
 sifatida bajaradi. Yodgorlik matnlari foydalanuvchi takliflaridan kelgani uchun
-(is_user_submission), eksport qilinganda shunday qiymatlar oldiga apostrof qo'yiladi.
+(is_user_submission), eksport qilinganda shunday qiymatlar oldiga apostrof qoʻyiladi.
 """
 
 _DANGEROUS_PREFIXES = ('=', '+', '-', '@', '\t', '\r')

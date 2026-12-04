@@ -9,7 +9,7 @@ export default function WordAudio({ word }) {
     <audio key={word.audio} controls preload="none" src={word.audio}
       style={{ maxWidth: '100%' }} onError={() => setFailed(true)}
       aria-label={c(`${word.word} talaffuzini tinglash`, `Произношение: ${word.word}`, `Listen to ${word.word}`)} />
-    {failed && <p role="status">{c('Audio yuklanmadi. Keyinroq qayta urinib ko‘ring.', 'Не удалось загрузить аудио. Попробуйте позже.', 'Audio could not load. Please try again later.')}</p>}
+    {failed && <p role="status">{c('Audio yuklanmadi. Keyinroq qayta urinib koʻring.', 'Не удалось загрузить аудио. Попробуйте позже.', 'Audio could not load. Please try again later.')}</p>}
     <p><small>{word.audio_demo
       ? c('AI yaratgan sinov audiosi. Tarixiy talaffuz mutaxassis tomonidan tekshirilmagan.', 'Пробное аудио ИИ. Историческое произношение не проверено специалистом.', 'AI audio demo. Historical pronunciation has not been reviewed by an expert.')
       : word.audio_kind === 'ai'

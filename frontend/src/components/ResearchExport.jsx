@@ -18,7 +18,7 @@ export default function ResearchExport({ endpoint, params, formats = ['csv', 'xl
       setTimeout(() => URL.revokeObjectURL(url), 1000)
       if (response.headers['x-results-truncated'] === 'true') setError(c('Eksport chegarasiga yetildi. Natijalarni filtr bilan toraytiring.', 'Достигнут лимит экспорта. Уточните фильтры.', 'Export limit reached. Narrow the filters.'))
     } catch (failure) {
-      let message = c('Yuklab bo‘lmadi. Qayta urinib ko‘ring.', 'Не удалось скачать. Повторите попытку.', 'Download failed. Try again.')
+      let message = c('Yuklab boʻlmadi. Qayta urinib koʻring.', 'Не удалось скачать. Повторите попытку.', 'Download failed. Try again.')
       try { const data = JSON.parse(await failure.response.data.text()); message = typeof data.detail === 'string' ? data.detail : Object.values(data).flat().join(' ') } catch { /* Keep the readable fallback. */ }
       setError(message)
     } finally { setBusy(false) }

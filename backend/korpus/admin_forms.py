@@ -20,8 +20,8 @@ class LinesField(forms.Field):
 
 class EquivalentsWidget(forms.Widget):
     template_name = 'admin/widgets/equivalents.html'
-    languages = [('uz', 'O‘zbekcha'), ('tr', 'Turkcha'), ('kk', 'Qozoqcha'), ('ky', 'Qirg‘izcha'),
-                 ('az', 'Ozarbayjoncha'), ('tk', 'Turkmancha'), ('tt', 'Tatarcha'), ('ug', 'Uyg‘urcha'),
+    languages = [('uz', 'Oʻzbekcha'), ('tr', 'Turkcha'), ('kk', 'Qozoqcha'), ('ky', 'Qirgʻizcha'),
+                 ('az', 'Ozarbayjoncha'), ('tk', 'Turkmancha'), ('tt', 'Tatarcha'), ('ug', 'Uygʻurcha'),
                  ('ba', 'Boshqirdcha'), ('cv', 'Chuvashcha'), ('gag', 'Gagauzcha'),
                  ('crh', 'Qrim-tatarcha'), ('sah', 'Yoqutcha'), ('alt', 'Oltoycha')]
 
@@ -69,7 +69,7 @@ class EquivalentsField(forms.Field):
             if not language and not word:
                 continue
             if not language or not word:
-                raise forms.ValidationError('Har bir qatorda tilni tanlang va muqobil so‘zni yozing.')
+                raise forms.ValidationError('Har bir qatorda tilni tanlang va muqobil soʻzni yozing.')
             if language in result:
                 raise forms.ValidationError('Har bir tilni faqat bir marta tanlang.')
             result[language] = word
@@ -81,8 +81,8 @@ class MonumentAdminForm(forms.ModelForm):
                             help_text='Har bir tadqiqotchi ismini alohida qatorga yozing.')
     bibliography = LinesField(label='Adabiyotlar va manbalar', required=False,
                              help_text='Har bir manbani alohida qatorga yozing.')
-    tags = LinesField(label='Kalit so‘zlar', required=False,
-                      help_text='Har bir kalit so‘zni alohida qatorga yozing.')
+    tags = LinesField(label='Kalit soʻzlar', required=False,
+                      help_text='Har bir kalit soʻzni alohida qatorga yozing.')
 
     class Meta:
         model = Monument
@@ -91,7 +91,7 @@ class MonumentAdminForm(forms.ModelForm):
 
 class WordAdminForm(forms.ModelForm):
     equivalents = EquivalentsField(label='Turkiy tillardagi muqobillar', required=False,
-                                  help_text='Tilni tanlang va shu tildagi muqobil so‘zni yozing.')
+                                  help_text='Tilni tanlang va shu tildagi muqobil soʻzni yozing.')
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -108,4 +108,4 @@ class WordAdminForm(forms.ModelForm):
     class Meta:
         model = WordEntry
         fields = '__all__'
-        labels = {'monument': 'Manba yodgorlik', 'status': 'So‘z turi', 'published': 'Saytda ko‘rsatish'}
+        labels = {'monument': 'Manba yodgorlik', 'status': 'Soʻz turi', 'published': 'Saytda koʻrsatish'}
