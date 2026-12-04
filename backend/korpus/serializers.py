@@ -19,7 +19,7 @@ class MonumentListSerializer(serializers.ModelSerializer):
         fields = [
             'id', 'title', 'title_original', 'year', 'year_end', 'century',
             'location', 'script', 'script_display', 'category', 'category_display',
-            'language', 'image', 'description', 'word_count', 'line_count',
+            'language', 'image', 'image_credit', 'description', 'word_count', 'line_count',
             'importance', 'views', 'featured', 'status',
             'researchers', 'bibliography', 'quality',
             'author_name', 'author_institution', 'is_user_submission',

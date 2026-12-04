@@ -36,6 +36,9 @@ export default function MonumentCard({ monument, onClick }) {
         </div>
       )}
 
+      {monument.image_credit && image && failedImage !== image && (
+        <p className="image-credit">{monument.image_credit}</p>
+      )}
       <div>
         <EditorialNotice quality={monument.quality} compact />
         <div style={{ fontSize:'0.75rem', color:'var(--text2)', marginBottom:'0.3rem' }}>
