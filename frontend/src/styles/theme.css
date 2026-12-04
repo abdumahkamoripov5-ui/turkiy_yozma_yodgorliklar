@@ -599,3 +599,15 @@ tr:last-child td { border-bottom: 0; }
 
 /* Rasm muallifi va litsenziyasi */
 .image-credit { margin: -0.4rem 0 0; font-size: 0.7rem; color: var(--text2); line-height: 1.4; }
+
+/* Mobil ko'rinish — matn zichligi va bo'shliqlar */
+@media (max-width: 640px) {
+  .container { padding-inline: 18px; }
+  .meros-eyebrow, .corpus-kicker, .editorial-badge, .corpus-period-notice {
+    font-size: 0.66rem; letter-spacing: 0.08em; line-height: 1.5; text-wrap: balance;
+  }
+  h1 { font-size: 1.9rem; }
+  h2 { font-size: 1.4rem; }
+  .corpus-guide-section { margin-bottom: 2rem; }
+  .corpus-guide-nav { gap: 8px 16px; }
+}
