@@ -64,13 +64,13 @@ export default function MapView() {
                   <Popup>
                     <div style={{ minWidth:'160px' }}>
                       <strong>{m.title}</strong>
-                      <div style={{ fontSize:'0.8rem', color:'#666', margin:'0.3rem 0' }}>
+                      <div style={{ fontSize:'0.8rem', color:'var(--text2)', margin:'0.3rem 0' }}>
                         {formatYear(m.year, t)} · {m.location}
                       </div>
                       <button
                         onClick={() => setSelected(m)}
                         style={{
-                          border:'none', background:'var(--accent)', color:'#ffffff',
+                          border:'none', background:'var(--accent)', color:'var(--button-text)',
                           padding:'0.3rem 0.7rem', borderRadius:'6px', cursor:'pointer',
                           fontSize:'0.8rem', fontWeight:600,
                         }}>

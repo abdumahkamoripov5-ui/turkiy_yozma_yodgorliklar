@@ -104,7 +104,7 @@ blockquote {
 .container { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 24px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .skip-link {
-  position: fixed; left: 16px; top: -60px; z-index: 200; padding: 10px 16px; border-radius: 999px;
+  position: fixed; left: 16px; top: -60px; z-index: 200; padding: 10px 16px; border-radius: 4px;
   background: var(--accent); color: var(--button-text); font-weight: 600;
 }
 .skip-link:focus { top: 12px; color: var(--button-text); }
@@ -138,7 +138,7 @@ blockquote {
 /* Forms */
 input[type="text"], input[type="search"], input[type="password"], input[type="email"], input[type="number"],
 input:not([type]), select, textarea {
-  width: 100%; min-height: 46px; padding: 10px 14px; border-radius: 12px;
+  width: 100%; min-height: 46px; padding: 10px 14px; border-radius: var(--radius-lg);
   border: 1px solid var(--border-strong); background: var(--bg2); color: var(--text);
   font: inherit; transition: border-color var(--transition), box-shadow var(--transition);
 }
@@ -155,7 +155,7 @@ label { color: var(--text); font-weight: 500; font-size: 0.92rem; }
   background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
 }
 .card-click { cursor: pointer; transition: transform var(--transition), box-shadow var(--transition); }
-.card-click:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.card-click:hover { box-shadow: var(--shadow-lg); }
 .card-click img { transition: transform 0.5s ease; }
 .card-click:hover img { transform: scale(1.04); }
 
@@ -177,7 +177,7 @@ figure.member-home-image, .cave-photograph, .inscription-photo { animation: mero
 .grid, .grid-3 { display: grid; gap: 18px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .grid-2 { display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .badge, .badge-accent {
-  display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 4px;
   font-size: 0.76rem; font-weight: 600; background: rgba(var(--accent-rgb), 0.12); color: var(--accent);
 }
 .reviewed, .meros-status { color: var(--accent); }
@@ -202,19 +202,19 @@ figure.member-home-image, .cave-photograph, .inscription-photo { animation: mero
 .scholar-brand > span:last-child { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; letter-spacing: -0.01em; }
 .scholar-brand small { font-family: var(--font-body); font-size: 0.6rem; font-weight: 600; letter-spacing: 0.16em; color: var(--text2); margin-top: 4px; text-transform: uppercase; }
 .scholar-mark {
-  width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; flex-shrink: 0;
+  width: 44px; height: 44px; border-radius: var(--radius-lg); display: grid; place-items: center; flex-shrink: 0;
   background: var(--accent-grad); color: var(--button-text); font-family: var(--font-inscription); font-size: 1.4rem; box-shadow: var(--shadow);
 }
 .scholar-desktop { display: flex; align-items: center; gap: 4px; }
 .scholar-desktop a {
-  position: relative; padding: 9px 14px; border-radius: 999px; color: var(--text2); font-size: 0.93rem; font-weight: 500;
+  position: relative; padding: 9px 14px; border-radius: 4px; color: var(--text2); font-size: 0.93rem; font-weight: 500;
   transition: color var(--transition), background var(--transition);
 }
 .scholar-desktop a:hover { color: var(--text); background: rgba(var(--accent-rgb), 0.07); }
 .scholar-desktop a.active { color: var(--accent); background: rgba(var(--accent-rgb), 0.1); }
 .scholar-controls { display: flex; align-items: center; gap: 10px; }
 .scholar-language {
-  display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; min-height: 40px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; min-height: 40px; border-radius: 4px;
   border: 1px solid var(--border-strong); color: var(--text2); font-size: 0.85rem;
 }
 .scholar-language select { width: auto; min-height: 36px; border: 0; background: transparent; padding: 0 4px; box-shadow: none; font-size: 0.85rem; }
@@ -270,7 +270,7 @@ figure.member-home-image, .cave-photograph, .inscription-photo { animation: mero
 .corpus-image-label strong { font-family: var(--font-display); font-size: 1.9rem; font-weight: 600; line-height: 1.1; color: #fffdf8; }
 .corpus-image-label > span:last-child { display: inline-flex; align-items: center; gap: 6px; font-size: 0.92rem; color: rgba(255, 253, 248, 0.92); }
 .corpus-image-label b { font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; margin-left: 8px; }
-.corpus-photo-credit { position: absolute; right: 16px; top: 14px; z-index: 2; font-size: 0.7rem; color: rgba(255, 253, 248, 0.85); background: rgba(10, 18, 20, 0.45); padding: 4px 10px; border-radius: 999px; }
+.corpus-photo-credit { position: absolute; right: 16px; top: 14px; z-index: 2; font-size: 0.7rem; color: rgba(255, 253, 248, 0.85); background: rgba(10, 18, 20, 0.45); padding: 4px 10px; border-radius: 4px; }
 .corpus-photo-credit:hover { color: #fffdf8; }
 .corpus-period { display: inline-flex; font-size: 0.75rem; }
 
@@ -279,16 +279,16 @@ figure.member-home-image, .cave-photograph, .inscription-photo { animation: mero
 .corpus-search-section { padding: 0 0 8px; }
 .corpus-home-search {
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 8px 8px 8px 20px; margin: 0;
-  background: var(--bg2); border: 1px solid var(--border-strong); border-radius: 20px; box-shadow: var(--shadow-lg);
+  background: var(--bg2); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
 }
 .corpus-home-search > svg { color: var(--accent); flex-shrink: 0; }
 .corpus-home-search > input { flex: 1 1 260px; min-width: 0; border: 0; box-shadow: none; min-height: 52px; font-size: 1.02rem; background: transparent; padding-inline: 4px; }
 .corpus-home-search > input:focus { box-shadow: none; }
-.corpus-home-search > select { width: auto; min-width: 200px; min-height: 52px; border-radius: 14px; background: var(--bg3); }
+.corpus-home-search > select { width: auto; min-width: 200px; min-height: 52px; border-radius: var(--radius-lg); background: var(--bg3); }
 .corpus-home-search > .btn { min-height: 52px; padding-inline: 28px; }
 .corpus-search-examples { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.86rem; color: var(--text2); }
 .corpus-search-examples a {
-  padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg2); color: var(--text); font-size: 0.86rem;
+  padding: 5px 12px; border-radius: 4px; border: 1px solid var(--border); background: var(--bg2); color: var(--text); font-size: 0.86rem;
 }
 .corpus-search-examples a:hover { border-color: var(--accent); color: var(--accent); }
 
@@ -312,7 +312,7 @@ figure.member-home-image, .cave-photograph, .inscription-photo { animation: mero
 
 .corpus-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
 .corpus-tabs button {
-  min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--border-strong);
+  min-height: 40px; padding: 0 16px; border-radius: 4px; border: 1px solid var(--border-strong);
   background: transparent; color: var(--text2); font: 500 0.9rem var(--font-body); cursor: pointer; transition: all var(--transition);
 }
 .corpus-tabs button[aria-selected="true"], .corpus-tabs button.active { background: var(--accent); border-color: var(--accent); color: var(--button-text); }
@@ -323,7 +323,7 @@ figure.member-home-image, .cave-photograph, .inscription-photo { animation: mero
   background: var(--bg2); border: 1px solid var(--border); box-shadow: var(--shadow); color: var(--text);
   transition: transform var(--transition), box-shadow var(--transition);
 }
-.corpus-collection:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); color: var(--text); }
+.corpus-collection:hover { box-shadow: var(--shadow-lg); color: var(--text); }
 .corpus-collection-image { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg3); display: grid; place-items: center; }
 .corpus-collection-image:not(:has(img)) { background: radial-gradient(120% 90% at 30% 20%, #3d6496, #1d3a66 70%); }
 .corpus-collection-image:not(:has(img)) .corpus-mini-runes { position: static; color: rgba(255, 253, 248, 0.92); font-size: 2.4rem; letter-spacing: 0.3em; text-align: center; }
@@ -348,7 +348,7 @@ figure.member-home-image, .cave-photograph, .inscription-photo { animation: mero
   display: flex; flex-direction: column; gap: 12px; padding: 26px 24px; border-radius: var(--radius-lg);
   background: var(--bg2); border: 1px solid var(--border); color: var(--text); transition: transform var(--transition), border-color var(--transition);
 }
-.corpus-tool:hover { transform: translateY(-3px); border-color: var(--accent); color: var(--text); }
+.corpus-tool:hover { border-color: var(--accent); color: var(--text); }
 .corpus-tool-top { display: flex; align-items: center; justify-content: space-between; color: var(--accent); margin-bottom: 8px; }
 .corpus-tool-top > span { font-size: 0.8rem; color: var(--text2); }
 .corpus-tool h3 { font-size: 1.1rem; }
@@ -367,7 +367,7 @@ figure.member-home-image, .cave-photograph, .inscription-photo { animation: mero
   background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow);
 }
 .corpus-invite-symbol {
-  width: 72px; height: 72px; border-radius: 22px; display: grid; place-items: center; flex-shrink: 0;
+  width: 72px; height: 72px; border-radius: var(--radius-lg); display: grid; place-items: center; flex-shrink: 0;
   background: rgba(var(--accent-rgb), 0.1); color: var(--accent);
 }
 .corpus-research-invite > div:nth-child(2) { flex: 1; min-width: 240px; display: grid; gap: 8px; }
@@ -377,7 +377,7 @@ figure.member-home-image, .cave-photograph, .inscription-photo { animation: mero
 
 /* Dictionary */
 .dictionary-page { padding-top: 56px; padding-bottom: 80px; }
-.dictionary-search { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px 8px 8px 20px; background: var(--bg2); border: 1px solid var(--border-strong); border-radius: 999px; box-shadow: var(--shadow); margin: 28px 0 16px; }
+.dictionary-search { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px 8px 8px 20px; background: var(--bg2); border: 1px solid var(--border-strong); border-radius: 4px; box-shadow: var(--shadow); margin: 28px 0 16px; }
 .dictionary-search input { border: 0; box-shadow: none; background: transparent; min-height: 48px; }
 .dictionary-search input:focus { box-shadow: none; }
 .dictionary-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; color: var(--text2); font-size: 0.92rem; }
@@ -399,7 +399,7 @@ figure.member-home-image, .cave-photograph, .inscription-photo { animation: mero
 .dictionary-aside h2, .dictionary-aside h3 { font-size: 1.2rem; }
 .dictionary-aside a { font-weight: 600; }
 .dictionary-aside svg { color: var(--accent); }
-.dictionary-guest-note { padding: 14px 18px; border-radius: 12px; background: var(--scholar-panel); }
+.dictionary-guest-note { padding: 14px 18px; border-radius: var(--radius-lg); background: var(--scholar-panel); }
 
 /* Shared member and content components (meros-*) */
 .meros-page { padding-top: 56px; padding-bottom: 80px; display: grid; gap: 24px; }
@@ -411,7 +411,7 @@ figure.member-home-image, .cave-photograph, .inscription-photo { animation: mero
 .meros-empty { display: grid; justify-items: center; gap: 12px; text-align: center; padding: 56px 24px; border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); background: var(--bg2); color: var(--text2); }
 .meros-empty h2 { font-size: 1.5rem; }
 .meros-notice, .meros-note, .meros-consent, .preview-notice, .editorial-notice, .meros-feature-banner, .meros-research-banner {
-  display: flex; gap: 14px; align-items: flex-start; padding: 16px 20px; border-radius: 16px;
+  display: flex; gap: 14px; align-items: flex-start; padding: 16px 20px; border-radius: var(--radius-lg);
   background: rgba(var(--accent-rgb), 0.08); border: 1px solid rgba(var(--accent-rgb), 0.22); color: var(--text); font-size: 0.93rem;
 }
 .meros-learning-note { font-size: 0.9rem; color: var(--text2); }
@@ -421,7 +421,7 @@ figure.member-home-image, .cave-photograph, .inscription-photo { animation: mero
 
 /* Kirish / ro'yxatdan o'tish kartasi */
 .login-page { padding-block: 3.5rem; }
-.login-card { padding: 2.25rem 2rem 1.75rem; border-radius: 16px; border-top: 4px solid var(--accent); }
+.login-card { padding: 2.25rem 2rem 1.75rem; border-radius: var(--radius-lg); border-top: 4px solid var(--accent); }
 [data-theme="light"] .login-card { background: #ffffff; border: 1px solid #c9d3e2; border-top: 4px solid #1d3a66; box-shadow: 0 18px 40px rgba(29, 58, 102, 0.12); }
 [data-theme="dark"] .login-card { background: #111a2b; border: 1px solid #2a3a56; border-top: 4px solid #8fb3e8; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5); }
 .login-switch { display: block; width: 100%; margin-top: 1.25rem; padding: 0.5rem; background: none; border: 0; color: var(--accent); font: inherit; font-weight: 600; text-align: center; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
@@ -429,12 +429,12 @@ figure.member-home-image, .cave-photograph, .inscription-photo { animation: mero
 .meros-stat-number, .stat-number { font-family: var(--font-display); font-size: 2rem; font-weight: 600; color: var(--text); }
 .meros-saved-list { display: grid; gap: 14px; }
 .meros-saved-list article { padding: 20px 22px; }
-.meros-word-chip { display: inline-flex; padding: 6px 12px; border-radius: 999px; background: var(--bg3); color: var(--text); font-size: 0.9rem; }
+.meros-word-chip { display: inline-flex; padding: 6px 12px; border-radius: 4px; background: var(--bg3); color: var(--text); font-size: 0.9rem; }
 .meros-quiz, .meros-poll { padding: 24px; display: grid; gap: 14px; }
 .meros-poll-option, .poll-option, .option {
-  display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg2);
+  display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--bg2);
 }
-.poll-bar { height: 8px; border-radius: 999px; background: var(--bg3); overflow: hidden; }
+.poll-bar { height: 8px; border-radius: 4px; background: var(--bg3); overflow: hidden; }
 .poll-bar > i, .poll-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--accent-grad); }
 .meros-poll-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .table-wrap, .quality-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg2); }
@@ -528,7 +528,7 @@ tr:last-child td { border-bottom: 0; }
   .corpus-research-invite { padding: 26px; margin-inline: 0; }
   .corpus-research-invite > .btn { margin-left: 0; width: 100%; }
   .corpus-search-section form, .corpus-home-search > form { grid-template-columns: 1fr; }
-  .dictionary-search { grid-template-columns: minmax(0, 1fr); padding: 10px 12px; border-radius: 20px; }
+  .dictionary-search { grid-template-columns: minmax(0, 1fr); padding: 10px 12px; border-radius: var(--radius-lg); }
   .dictionary-toolbar select { min-width: 0; width: 100%; }
   .dictionary-entry { padding: 20px; }
   .meros-reader-paper { padding: 26px 22px; }
@@ -542,7 +542,7 @@ tr:last-child td { border-bottom: 0; }
   /* Header: keep brand, language, theme, account and menu on one line */
   .scholar-nav { gap: 8px; }
   .scholar-brand { gap: 9px; min-width: 0; }
-  .scholar-mark { width: 38px; height: 38px; border-radius: 11px; font-size: 1.2rem; }
+  .scholar-mark { width: 38px; height: 38px; border-radius: var(--radius-lg); font-size: 1.2rem; }
   .scholar-brand { min-width: 0; flex: 0 1 auto; }
   .scholar-brand > span:last-child { font-size: 0.98rem; line-height: 1.05; white-space: normal; }
   .scholar-controls { gap: 6px; flex-shrink: 0; }
@@ -574,7 +574,7 @@ tr:last-child td { border-bottom: 0; }
 .skeleton {
   display: block;
   min-height: 1em;
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: linear-gradient(90deg, var(--bg2) 0%, var(--scholar-panel) 50%, var(--bg2) 100%);
   background-size: 200% 100%;
   animation: skeleton-shimmer 1.4s ease-in-out infinite;
@@ -589,3 +589,10 @@ tr:last-child td { border-bottom: 0; }
 
 /* Nav links stay on one line */
 .scholar-desktop a { white-space: nowrap; }
+
+/* Qo'llanma mazmuni — bo'limlar havolalari */
+.corpus-guide-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 1.5rem 0 2.5rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--border); }
+.corpus-guide-nav a { font-size: 0.92rem; font-weight: 600; color: var(--accent); }
+.corpus-guide-nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.corpus-guide-section { margin-bottom: 2.6rem; scroll-margin-top: 100px; }
+.corpus-guide-section h2 { margin-bottom: 0.8rem; }

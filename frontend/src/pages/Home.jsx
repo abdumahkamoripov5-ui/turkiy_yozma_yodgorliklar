@@ -97,7 +97,7 @@ export default function Home() {
       {/* Featured monuments */}
       {featured.length > 0 && (
         <section className="container" style={{ paddingBottom:'3rem', paddingLeft:'1rem', paddingRight:'1rem' }}>
-          <h2 className="page-title">★ {t('nav_monuments')}</h2>
+          <h2 className="page-title">{t('nav_monuments')}</h2>
           <div className="grid grid-2">
             {featured.map(m => (
               <MonumentCard key={m.id} monument={m} onClick={setSelected} />
