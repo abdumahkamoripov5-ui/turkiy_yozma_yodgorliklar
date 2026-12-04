@@ -36,7 +36,7 @@ export function SaveButton({ item }) {
     setBusy(true); setFailed(false)
     try { await toggle(item) } catch { setFailed(true) } finally { setBusy(false) }
   }}>
-    {active ? tr("✓ Saqlandi") : tr("＋ Saqlash")}
+    {active ? tr("Saqlandi") : tr("Saqlash")}
   </button>{failed && <small role="alert">{c('Saqlanmadi. Qayta urinib ko‘ring.', 'Не сохранено. Повторите попытку.', 'Not saved. Try again.')}</small>}</span>
 }
 

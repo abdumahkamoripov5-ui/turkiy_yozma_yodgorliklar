@@ -44,12 +44,12 @@ export default function Stats() {
         {/* Summary cards */}
         <div className="grid grid-3" style={{ marginBottom:'2rem' }}>
           {[
-            { label: t('stats_total'), value: stats.total, icon: '📜' },
-            { label: t('stats_words'), value: stats.totalWords?.toLocaleString(), icon: '📝' },
-            { label: t('stats_views'), value: stats.totalViews?.toLocaleString(), icon: '👁' },
-          ].map(({ label, value, icon }) => (
+            { label: t('stats_total'), value: stats.total },
+            { label: t('stats_words'), value: stats.totalWords?.toLocaleString() },
+            { label: t('stats_views'), value: stats.totalViews?.toLocaleString() },
+          ].map(({ label, value }) => (
             <div key={label} className="card" style={{ textAlign:'center' }}>
-              <div style={{ fontSize:'2rem', marginBottom:'0.5rem' }}>{icon}</div>
+              
               <div style={{ fontSize:'2rem', fontWeight:700, color:'var(--accent)' }}>{value || 0}</div>
               <div style={{ fontSize:'0.85rem', color:'var(--text2)' }}>{label}</div>
             </div>
@@ -70,7 +70,7 @@ export default function Stats() {
             <h3 style={{ marginBottom:'1rem', color:'var(--accent)' }}>{t('stats_by_category')}</h3>
             {stats.byCategory?.map(c => (
               <Bar key={c.category} label={c.label || c.category || 'Boshqa'} count={c.count} max={maxCategory}
-                color='#7c9bbf' />
+                color='var(--accent3)' />
             ))}
           </div>
 

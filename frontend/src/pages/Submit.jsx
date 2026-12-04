@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { submit } from '../api'
 import { useApp } from '../context/AppContext'
+import { useCopy } from '../mvp/copy'
 
 // [qiymat (backend kaliti), ko'rinadigan nom] — backend/korpus/models.py bilan mos
 const SCRIPTS = [
@@ -28,7 +29,7 @@ function Field({ label, required, children }) {
     // <label> maydonni o'rab oladi — yozuv bosilganda maydon fokuslanadi, ekran o'quvchi nomini o'qiydi
     <label style={{ display:'block', marginBottom:'1rem' }}>
       <span style={{ display:'block', marginBottom:'0.35rem', fontSize:'0.85rem', fontWeight:500, color:'var(--text2)' }}>
-        {label}{required && <span style={{ color:'#e57373' }}> *</span>}
+        {label}{required && <span style={{ color:'var(--danger)' }}> *</span>}
       </span>
       {children}
     </label>
@@ -43,6 +44,7 @@ const EMPTY_FORM = {
 
 export default function Submit() {
   const { t } = useApp()
+  const c = useCopy()
   const [form, setForm] = useState(EMPTY_FORM)
   const [imageFile, setImageFile] = useState(null)
   const [docFile, setDocFile] = useState(null)
@@ -87,7 +89,7 @@ export default function Submit() {
     return (
       <div className="page">
         <div className="container" style={{ maxWidth:'600px', textAlign:'center', paddingTop:'4rem' }}>
-          <div style={{ fontSize:'3rem', marginBottom:'1rem' }}>✅</div>
+          <div style={{ fontSize:'0.9rem', fontWeight:600, color:'var(--accent)', marginBottom:'1rem', textTransform:'uppercase', letterSpacing:'0.12em' }}>{c('Qabul qilindi', 'Принято', 'Received')}</div>
           <h2 style={{ color:'var(--accent)', marginBottom:'1rem' }}>{t('submit_success')}</h2>
           <p style={{ color:'var(--text2)' }}>{t('submit_success_note')}</p>
           <button onClick={() => setSuccess(false)} className="btn btn-outline" style={{ marginTop:'1.5rem' }}>
@@ -197,8 +199,8 @@ export default function Submit() {
           </div>
 
           {error && (
-            <div role="alert" style={{ color:'#e57373', padding:'0.75rem 1rem', background:'rgba(229,115,115,0.1)',
-              border:'1px solid rgba(229,115,115,0.3)', borderRadius:'var(--radius)', marginBottom:'1rem' }}>
+            <div role="alert" style={{ color:'var(--danger)', padding:'0.75rem 1rem', background:'var(--bg3)',
+              border:'1px solid var(--danger)', borderRadius:'var(--radius)', marginBottom:'1rem' }}>
               {error}
             </div>
           )}

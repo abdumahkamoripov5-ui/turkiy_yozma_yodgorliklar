@@ -81,7 +81,7 @@ export default function RecommendedWords() {
                 <span style={{ color: 'var(--text2)' }}>→</span>
                 <span style={{
                   fontWeight: 700, color: 'var(--accent)', fontSize: '1rem',
-                  background: 'rgba(var(--accent-rgb),0.1)', padding: '0.1rem 0.6rem', borderRadius: '100px',
+                  background: 'var(--bg3)', padding: '0.1rem 0.6rem', borderRadius: '4px',
                 }}>
                   {w.recommended}
                 </span>

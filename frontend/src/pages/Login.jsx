@@ -63,7 +63,7 @@ export default function Login() {
               style={{ width:'100%' }} />
           </div>
           {error && (
-            <div role="alert" style={{ color:'#e57373', fontSize:'0.85rem', textAlign:'center' }}>{error}</div>
+            <div role="alert" style={{ color:'var(--danger)', fontSize:'0.85rem', textAlign:'center' }}>{error}</div>
           )}
           <button type="submit" className="btn btn-primary" disabled={loading}
             style={{ width:'100%', justifyContent:'center', fontSize:'1rem' }}>

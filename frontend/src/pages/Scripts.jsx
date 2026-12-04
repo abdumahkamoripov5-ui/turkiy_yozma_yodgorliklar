@@ -69,7 +69,7 @@ export default function Scripts() {
                   style={{
                     textAlign:'left', cursor:'pointer',
                     border: activeScript === script ? '1px solid var(--accent)' : '1px solid var(--border)',
-                    background: activeScript === script ? 'rgba(var(--accent-rgb),0.1)' : 'var(--bg2)',
+                    background: activeScript === script ? 'var(--bg3)' : 'var(--bg2)',
                     color:'var(--text)',
                   }}>
                   <div style={{ fontWeight:600, fontSize:'0.95rem' }}>{script}</div>
@@ -88,7 +88,7 @@ export default function Scripts() {
               {activeScript && (
                 <>
                   {SCRIPT_INFO[activeScript] && (
-                    <div className="card" style={{ marginBottom:'1rem', background:'rgba(var(--accent-rgb),0.05)', borderColor:'var(--accent)' }}>
+                    <div className="card" style={{ marginBottom:'1rem', background:'var(--bg2)', borderColor:'var(--accent)' }}>
                       <p style={{ color:'var(--text2)' }}>{SCRIPT_INFO[activeScript].desc}</p>
                     </div>
                   )}

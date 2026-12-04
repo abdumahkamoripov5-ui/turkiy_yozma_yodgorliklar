@@ -64,7 +64,7 @@ export default function MonumentCard({ monument, onClick }) {
         {monument.word_count > 0 && (
           <span className="badge">{monument.word_count} {t('card_words')}</span>
         )}
-        {monument.featured && <span className="badge badge-accent">★</span>}
+        {monument.featured && <span className="badge badge-accent">{'Tanlangan'}</span>}
       </div>
     </div>
   )
