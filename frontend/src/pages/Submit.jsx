@@ -3,17 +3,17 @@ import { submit } from '../api'
 import { useApp } from '../context/AppContext'
 import { useCopy } from '../mvp/copy'
 
-// [qiymat (backend kaliti), ko'rinadigan nom] — backend/korpus/models.py bilan mos
+// [qiymat (backend kaliti), koʻrinadigan nom] — backend/korpus/models.py bilan mos
 const SCRIPTS = [
-  ['koktürk', "Ko'ktürk (Orxun-Enasoy)"],
-  ["uyg'ur", "Uyg'ur"],
+  ['koktürk', "Koʻktürk (Orxun-Enasoy)"],
+  ["uygʻur", "Uygʻur"],
   ['arab', 'Arab'],
-  ['sogd', "So'g'd"],
+  ['sogd', "Soʻg'd"],
   ['boshqa', 'Boshqa'],
 ]
 const CATEGORIES = [
   ['bitiglar', 'Bitik toshlar'],
-  ['qollanmalar', "Qo'llanmalar"],
+  ['qollanmalar', "Qoʻllanmalar"],
   ['diniy', 'Diniy matnlar'],
   ['adabiy', 'Adabiy asarlar'],
   ['boshqa', 'Boshqa'],
@@ -26,7 +26,7 @@ const DOC_ACCEPT = '.pdf,.doc,.docx,.odt,.txt,.rtf,.xls,.xlsx,.ods,.ppt,.pptx'
 
 function Field({ label, required, children }) {
   return (
-    // <label> maydonni o'rab oladi — yozuv bosilganda maydon fokuslanadi, ekran o'quvchi nomini o'qiydi
+    // <label> maydonni oʻrab oladi — yozuv bosilganda maydon fokuslanadi, ekran oʻquvchi nomini oʻqiydi
     <label style={{ display:'block', marginBottom:'1rem' }}>
       <span style={{ display:'block', marginBottom:'0.35rem', fontSize:'0.85rem', fontWeight:500, color:'var(--text2)' }}>
         {label}{required && <span style={{ color:'var(--danger)' }}> *</span>}
@@ -132,7 +132,7 @@ export default function Submit() {
                 </select>
               </Field>
               <Field label={t('submit_language')}>
-                <input type="text" value={form.language} onChange={set('language')} placeholder="Ko'hna turkiy" style={{ width:'100%' }} />
+                <input type="text" value={form.language} onChange={set('language')} placeholder="Koʻhna turkiy" style={{ width:'100%' }} />
               </Field>
             </div>
             <Field label={t('submit_description')} required>

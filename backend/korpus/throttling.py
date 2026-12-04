@@ -1,7 +1,7 @@
-"""DRF throttle'lari — anonim foydalanuvchini ishonchli IP bo'yicha aniqlaydi.
+"""DRF throttle'lari — anonim foydalanuvchini ishonchli IP boʻyicha aniqlaydi.
 
 DRF standart holatda (NUM_PROXIES berilmasa) butun X-Forwarded-For qatorini
-identifikator qiladi — sarlavhani o'zgartirib cheklovni chetlab o'tish mumkin edi.
+identifikator qiladi — sarlavhani oʻzgartirib cheklovni chetlab oʻtish mumkin edi.
 """
 from rest_framework import throttling
 
@@ -26,7 +26,7 @@ class ScopedRateThrottle(ClientIPMixin, throttling.ScopedRateThrottle):
 
 
 class _FixedScopeThrottle(ClientIPMixin, throttling.SimpleRateThrottle):
-    """Tayinlangan scope bo'yicha cheklov. Scope'ni view emas, klassning o'zi belgilaydi."""
+    """Tayinlangan scope boʻyicha cheklov. Scope'ni view emas, klassning oʻzi belgilaydi."""
     scope = None
 
     def get_cache_key(self, request, view):
@@ -36,7 +36,7 @@ class _FixedScopeThrottle(ClientIPMixin, throttling.SimpleRateThrottle):
 
 
 class SearchRateThrottle(_FixedScopeThrottle):
-    """Og'ir qidiruv (konkordans, so'z chastotasi) — settings: 'search'."""
+    """Ogʻir qidiruv (konkordans, soʻz chastotasi) — settings: 'search'."""
     scope = 'search'
 
 

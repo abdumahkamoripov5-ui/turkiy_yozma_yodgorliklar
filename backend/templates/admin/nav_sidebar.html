@@ -1,11 +1,11 @@
 {% load admin_extras %}
 {% studio_navigation as navigation %}
-<button class="sticky toggle-nav-sidebar" id="toggle-nav-sidebar" aria-label="Bo‘limlar menyusi" aria-controls="nav-sidebar"></button>
-<nav class="sticky studio-sidebar" id="nav-sidebar" aria-label="Boshqaruv bo‘limlari">
+<button class="sticky toggle-nav-sidebar" id="toggle-nav-sidebar" aria-label="Boʻlimlar menyusi" aria-controls="nav-sidebar"></button>
+<nav class="sticky studio-sidebar" id="nav-sidebar" aria-label="Boshqaruv boʻlimlari">
   <span class="studio-nav-kicker">ISH MAYDONI</span>
-  <a class="studio-overview-link {% if request.path == '/django-admin/' %}is-active{% endif %}" href="{% url 'admin:index' %}"><span aria-hidden="true">◫</span> Umumiy ko‘rinish <span aria-hidden="true">↗</span></a>
+  <a class="studio-overview-link {% if request.path == '/django-admin/' %}is-active{% endif %}" href="{% url 'admin:index' %}"><span aria-hidden="true">◫</span> Umumiy koʻrinish <span aria-hidden="true">↗</span></a>
   {% if perms.korpus.view_useractivity %}<a class="studio-overview-link" href="{% url 'admin:korpus_useractivity_report' %}"><span aria-hidden="true">▥</span> Statistika va hisobotlar <span aria-hidden="true">↗</span></a>{% endif %}
-  <label class="studio-nav-search"><span class="visually-hidden">Bo‘limni qidirish</span><input type="search" id="nav-filter" placeholder="Bo‘limni qidirish…" aria-label="Bo‘limni qidirish"></label>
+  <label class="studio-nav-search"><span class="visually-hidden">Boʻlimni qidirish</span><input type="search" id="nav-filter" placeholder="Boʻlimni qidirish…" aria-label="Boʻlimni qidirish"></label>
   {% include "admin/studio_model_links.html" with models=navigation.core %}
   {% if navigation.extra %}<details class="studio-extra-nav"{% if navigation.extra_open %} open{% endif %}><summary>Sozlamalar va tarix</summary>{% include "admin/studio_model_links.html" with models=navigation.extra %}</details>{% endif %}
 </nav>

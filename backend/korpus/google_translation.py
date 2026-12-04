@@ -120,7 +120,7 @@ def generate_interface_translation_batch(items, target_languages, user):
                 pending.append((existing, item['key'], item['source_text'], language))
 
     if pending and recent_batches >= 5:
-        raise TranslationRateLimited('Bir foydalanuvchi uchun soatiga 5 ta Google tarjima to‘plami ruxsat etiladi.')
+        raise TranslationRateLimited('Bir foydalanuvchi uchun soatiga 5 ta Google tarjima toʻplami ruxsat etiladi.')
     translated = []
     for language in target_languages:
         group = [row for row in pending if row[3] == language]

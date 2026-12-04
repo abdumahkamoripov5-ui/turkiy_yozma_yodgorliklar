@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 // Production'da (Vercel) Render API manzili VITE_API_URL orqali beriladi.
-// Lokal dev'da bo'sh qoladi — vite proxy /api'ni 127.0.0.1:8000 ga yo'naltiradi.
+// Lokal dev'da boʻsh qoladi — vite proxy /api'ni 127.0.0.1:8000 ga yoʻnaltiradi.
 const API_ROOT = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
 const BASE = `${API_ROOT}/api/v2`
 
@@ -55,10 +55,10 @@ api.interceptors.response.use(
       }
     }
 
-    // Render'ning bepul tarifida server uyquda bo'lsa, birinchi so'rov
+    // Render'ning bepul tarifida server uyquda boʻlsa, birinchi soʻrov
     // ulanish xatosi bilan tugaydi — qisqa kutib avtomatik qayta uriniladi.
     // Faqat GET (idempotent): POST (taklif yuborish) qayta yuborilsa, server
-    // so'rovni aslida qabul qilgan bo'lsa, dublikat yozuv yaratilardi.
+    // soʻrovni aslida qabul qilgan boʻlsa, dublikat yozuv yaratilardi.
     const isNetworkError = !err.response
     orig._retryCount = orig._retryCount || 0
     if (isNetworkError && orig.method === 'get' && orig._retryCount < 2) {
@@ -87,7 +87,7 @@ export const monuments = {
     return { data: items }
   },
   list: params => api.get('/monuments/', { params }),
-  // countView=false — ko'rishlar soni oshirilmaydi (?noview=1)
+  // countView=false — koʻrishlar soni oshirilmaydi (?noview=1)
   get: (id, { countView = true } = {}) =>
     api.get(`/monuments/${id}/`, { params: countView ? undefined : { noview: 1 } }),
   featured: () => api.get('/monuments/featured/'),

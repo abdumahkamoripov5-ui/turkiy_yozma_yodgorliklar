@@ -29,10 +29,10 @@ def remove_featured(modeladmin, request, queryset):
     updated = queryset.update(featured=False)
     modeladmin.message_user(request, f"{updated} ta yodgorlikdan 'Tanlangan' belgisi olindi.")
 
-@admin.action(description="🔄 Ko'rishlar sonini nolga qaytarish")
+@admin.action(description="🔄 Koʻrishlar sonini nolga qaytarish")
 def reset_views(modeladmin, request, queryset):
     updated = queryset.update(views=0)
-    modeladmin.message_user(request, f"{updated} ta yodgorlikning ko'rishlar soni nolga qaytarildi.")
+    modeladmin.message_user(request, f"{updated} ta yodgorlikning koʻrishlar soni nolga qaytarildi.")
 
 @admin.action(description="📥 CSV formatda eksport qilish")
 def export_csv(modeladmin, request, queryset):
@@ -41,7 +41,7 @@ def export_csv(modeladmin, request, queryset):
     response.write('﻿')  # BOM for Excel UTF-8
     writer = csv.writer(response)
     writer.writerow(['ID', 'Nomi', 'Yil', 'Joy', 'Yozuv', 'Kategoriya',
-                     'Til', "So'zlar", 'Qatorlar', 'Ko\'rishlar', 'Tanlangan'])
+                     'Til', "Soʻzlar", 'Qatorlar', 'Ko\'rishlar', 'Tanlangan'])
     for m in queryset:
         writer.writerow([safe_cell(v) for v in [m.id, m.title, m.year, m.location, m.script,
                                                 m.category, m.language, m.word_count,
@@ -68,8 +68,8 @@ class EditorialQualityFilter(admin.SimpleListFilter):
     parameter_name = 'editorial_quality'
 
     def lookups(self, request, model_admin):
-        return [('source', 'Manbasi yetishmaydi'), ('text', 'Transliteratsiyasi yo‘q'),
-                ('translation', 'Tarjimasi yo‘q'), ('image', 'Surati yo‘q'), ('pending', 'Tekshirilmagan satrlari bor')]
+        return [('source', 'Manbasi yetishmaydi'), ('text', 'Transliteratsiyasi yoʻq'),
+                ('translation', 'Tarjimasi yoʻq'), ('image', 'Surati yoʻq'), ('pending', 'Tekshirilmagan satrlari bor')]
 
     def queryset(self, request, queryset):
         if self.value() in ('source', 'text', 'translation'):
@@ -170,7 +170,7 @@ class MonumentAdmin(admin.ModelAdmin):
         colors = {
             'koktürk': '#d4a944',
             'sogd':    '#388bfd',
-            "uyg'ur":  '#3fb950',
+            "uygʻur":  '#3fb950',
             'arab':    '#f85149',
             'boshqa':  '#8b949e',
         }
@@ -181,7 +181,7 @@ class MonumentAdmin(admin.ModelAdmin):
             color, color, color, obj.get_script_display()
         )
 
-    @admin.display(description="Ko'rishlar", ordering='views')
+    @admin.display(description="Koʻrishlar", ordering='views')
     def views_count(self, obj):
         if obj.views > 200:
             color = '#3fb950'
@@ -251,7 +251,7 @@ class SiteSettingsAdmin(admin.ModelAdmin):
 
 # ── MonumentSubmission Admin ───────────────────────────────────────────────────
 
-@admin.action(description="✅ Tasdiqlash va yodgorlik sifatida qo'shish")
+@admin.action(description="✅ Tasdiqlash va yodgorlik sifatida qoʻshish")
 def approve_submissions(modeladmin, request, queryset):
     count = 0
     site_url = request.build_absolute_uri(django_settings.FRONTEND_URL.rstrip('/') + '/monuments')
@@ -259,7 +259,7 @@ def approve_submissions(modeladmin, request, queryset):
         # Rasm: yuklangan fayl ustunlik qiladi, aks holda URL ishlatiladi.
         # Fayl uchun xotira URL'i emas, doimiy API manzili yoziladi — S3/R2'ning
         # imzolangan havolasi 1 soatda eskirardi (SubmissionImageView).
-        # Frontend boshqa domenda (Vercel) — to'liq URL kerak.
+        # Frontend boshqa domenda (Vercel) — toʻliq URL kerak.
         image_url = sub.image
         if sub.image_file:
             image_url = request.build_absolute_uri(
@@ -303,7 +303,7 @@ def approve_submissions(modeladmin, request, queryset):
             fail_silently=True,
         )
         count += 1
-    modeladmin.message_user(request, f"{count} ta taklif tasdiqlandi va yodgorlik sifatida qo'shildi.")
+    modeladmin.message_user(request, f"{count} ta taklif tasdiqlandi va yodgorlik sifatida qoʻshildi.")
 
 @admin.action(description="❌ Rad etish")
 def reject_submissions(modeladmin, request, queryset):
@@ -312,7 +312,7 @@ def reject_submissions(modeladmin, request, queryset):
         sub.status = 'rejected'
         sub.reviewed_at = timezone.now()
         sub.save()
-        reject_reason = sub.reviewer_note or "Qo'shimcha ma'lumot yetarli emas"
+        reject_reason = sub.reviewer_note or "Qoʻshimcha ma'lumot yetarli emas"
         send_mail(
             subject='Taklifingiz ko\'rib chiqildi — Turkiy Korpus',
             message=(
@@ -434,7 +434,7 @@ class LoginActivityAdmin(admin.ModelAdmin):
     ordering       = ['-timestamp']
     list_per_page  = 30
 
-    # Tarix faqat o'qish uchun — qo'lda yozib/o'zgartirib bo'lmaydi
+    # Tarix faqat oʻqish uchun — qoʻlda yozib/oʻzgartirib boʻlmaydi
     def has_add_permission(self, request):
         return False
 

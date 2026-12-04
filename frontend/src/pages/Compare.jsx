@@ -8,7 +8,7 @@ import { useCopy } from '../mvp/copy'
 import ResearchExport from '../components/ResearchExport'
 import '../pages/research.css'
 
-// Yorliq → yodgorlik maydoni (ro'yxat API'si matnlarni bermaydi — ular to'liq
+// Yorliq → yodgorlik maydoni (roʻyxat API'si matnlarni bermaydi — ular toʻliq
 // ma'lumotdan olinadi)
 const TEXT_FIELDS = { text: 'full_text', transliteration: 'transliteration', translation: 'translation' }
 
@@ -37,7 +37,7 @@ export default function Compare() {
     }).catch(() => setError(t('error_load')))
   }, [t])
 
-  // Tanlangan yodgorliklarning to'liq matnini yuklash (ko'rishlar soni oshirilmaydi)
+  // Tanlangan yodgorliklarning toʻliq matnini yuklash (koʻrishlar soni oshirilmaydi)
   const requested = useRef(new Set())
   useEffect(() => {
     selected.filter(m => !requested.current.has(m.id)).forEach(m => {
@@ -46,7 +46,7 @@ export default function Compare() {
       api.get(m.id, { countView: false })
         .then(r => setDetails(d => ({ ...d, [m.id]: r.data })))
         .catch(() => {
-          requested.current.delete(m.id)  // keyingi tanlashda qayta urinib ko'riladi
+          requested.current.delete(m.id)  // keyingi tanlashda qayta urinib koʻriladi
           setDetailErrors(d => ({ ...d, [m.id]: true }))
         })
     })
@@ -63,7 +63,7 @@ export default function Compare() {
 
   const tabs = ['text', 'transliteration', 'translation', 'info', 'lexical']
   const tabLabel = { text: t('modal_text'), transliteration: t('modal_transliteration'),
-    translation: t('modal_translation'), info: t('modal_info'), lexical: c('So‘z shakllarini solishtirish', 'Сравнить словоформы', 'Compare word forms') }
+    translation: t('modal_translation'), info: t('modal_info'), lexical: c('Soʻz shakllarini solishtirish', 'Сравнить словоформы', 'Compare word forms') }
   const vocabulary = selected.map(item => {
     const detail = details[item.id]
     const text = detail?.reading?.lines.length ? detail.reading.lines.map(line => line.transliteration).join('\n') : detail?.transliteration || ''
@@ -136,8 +136,8 @@ export default function Compare() {
               ))}
             </div>
 
-            <div className="research-actions"><Link to={`/corpus?monuments=${selected.map(item => item.id).join(',')}`}>{c('Tanlangan matnlardan izlash', 'Поиск в выбранных текстах', 'Search selected texts')} ↗</Link><Link to={`/frequent-words?monuments=${selected.map(item => item.id).join(',')}`}>{c('Chastotalarni ko‘rish', 'Посмотреть частоты', 'View frequencies')} ↗</Link></div>
-            {tab === 'lexical' && allReady && <section className="compare-vocabulary"><label>{c('Shaklni filtrlash', 'Фильтр словоформ', 'Filter word forms')}<input value={wordFilter} onChange={event => setWordFilter(event.target.value)} /></label><h3>{c('Barcha tanlangan matnlarda uchragan', 'Встречаются во всех выбранных текстах', 'Present in all selected texts')} · {common.length}</h3><p>{common.filter(word => word.includes(wordFilter.toLowerCase())).sort(compareByLang(lang)).slice(0, 200).map(word => <Link key={word} to={`/corpus?q=${encodeURIComponent(word)}&monuments=${selected.map(item => item.id).join(',')}`}>{word} </Link>)}</p><p className="meros-meta">{c('Shakllar transliteratsiyadan olinadi. Ro‘yxat 200 tagacha ko‘rsatiladi; so‘z bilan toraytirishingiz mumkin.', 'Формы извлекаются из транслитерации. Показано до 200; уточните фильтр.', 'Forms come from transliteration. Up to 200 are displayed; use the word filter to narrow them.')}</p></section>}
+            <div className="research-actions"><Link to={`/corpus?monuments=${selected.map(item => item.id).join(',')}`}>{c('Tanlangan matnlardan izlash', 'Поиск в выбранных текстах', 'Search selected texts')} ↗</Link><Link to={`/frequent-words?monuments=${selected.map(item => item.id).join(',')}`}>{c('Chastotalarni koʻrish', 'Посмотреть частоты', 'View frequencies')} ↗</Link></div>
+            {tab === 'lexical' && allReady && <section className="compare-vocabulary"><label>{c('Shaklni filtrlash', 'Фильтр словоформ', 'Filter word forms')}<input value={wordFilter} onChange={event => setWordFilter(event.target.value)} /></label><h3>{c('Barcha tanlangan matnlarda uchragan', 'Встречаются во всех выбранных текстах', 'Present in all selected texts')} · {common.length}</h3><p>{common.filter(word => word.includes(wordFilter.toLowerCase())).sort(compareByLang(lang)).slice(0, 200).map(word => <Link key={word} to={`/corpus?q=${encodeURIComponent(word)}&monuments=${selected.map(item => item.id).join(',')}`}>{word} </Link>)}</p><p className="meros-meta">{c('Shakllar transliteratsiyadan olinadi. Roʻyxat 200 tagacha koʻrsatiladi; soʻz bilan toraytirishingiz mumkin.', 'Формы извлекаются из транслитерации. Показано до 200; уточните фильтр.', 'Forms come from transliteration. Up to 200 are displayed; use the word filter to narrow them.')}</p></section>}
 
             {/* Side-by-side content */}
             <div className="compare-grid" style={{ display:'grid', gridTemplateColumns:`repeat(${selected.length}, minmax(0, 1fr))`, gap:'1rem' }}>

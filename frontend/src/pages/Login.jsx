@@ -30,7 +30,7 @@ export default function Login() {
       const safeNext = next.startsWith('/') && !next.startsWith('//') && !/[\\\u0000-\u001f]/.test(next) ? next : '/'
       navigate(safeNext, { replace: true })
     } catch (err) {
-      // 429 — juda ko'p urinish (backend cheklovi); boshqa hollarda — login/parol xato
+      // 429 — juda koʻp urinish (backend cheklovi); boshqa hollarda — login/parol xato
       setError(register ? errorMessage(err) : err.response?.status === 429
         ? (err.response.data?.detail || t('login_error'))
         : t('login_error'))
@@ -70,8 +70,8 @@ export default function Login() {
             {loading ? t('loading') : register ? c('Hisob yaratish →', 'Создать аккаунт →', 'Create account →') : t('login_submit')}
           </button>
         </form>
-        {register && <p style={{ fontSize: '.85rem', marginTop: '1rem', color: 'var(--text2)' }}>{c('Kamida 8 belgili, oddiy bo‘lmagan parol tanlang. Kirish va foydalanish hodisalari hisobingiz bilan qayd etiladi.', 'Выберите сложный пароль от 8 символов. События входа и использования записываются с вашим аккаунтом.', 'Choose a strong password of at least 8 characters. Sign-in and usage events are recorded with your account.')}</p>}
-        <button className="login-switch" onClick={() => { const next = new URLSearchParams(params); if (register) next.delete('mode'); else next.set('mode', 'register'); setParams(next, { replace: true }); setError(null) }}>{register ? c('Akkauntingiz bormi? Kirish', 'Уже есть аккаунт? Войти', 'Already a member? Sign in') : c('Bepul ro‘yxatdan o‘tish', 'Бесплатная регистрация', 'Register for free')}</button>
+        {register && <p style={{ fontSize: '.85rem', marginTop: '1rem', color: 'var(--text2)' }}>{c('Kamida 8 belgili, oddiy boʻlmagan parol tanlang. Kirish va foydalanish hodisalari hisobingiz bilan qayd etiladi.', 'Выберите сложный пароль от 8 символов. События входа и использования записываются с вашим аккаунтом.', 'Choose a strong password of at least 8 characters. Sign-in and usage events are recorded with your account.')}</p>}
+        <button className="login-switch" onClick={() => { const next = new URLSearchParams(params); if (register) next.delete('mode'); else next.set('mode', 'register'); setParams(next, { replace: true }); setError(null) }}>{register ? c('Akkauntingiz bormi? Kirish', 'Уже есть аккаунт? Войти', 'Already a member? Sign in') : c('Bepul roʻyxatdan oʻtish', 'Бесплатная регистрация', 'Register for free')}</button>
       </div>
     </div>
   )

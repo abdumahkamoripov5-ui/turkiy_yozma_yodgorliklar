@@ -19,21 +19,21 @@ MAX_ROWS = 1000
 def template_bytes():
     book = Workbook()
     sheet = book.active
-    sheet.title = 'So‘zlar'
+    sheet.title = 'Soʻzlar'
     sheet.append(HEADERS)
     sheet.freeze_panes = 'A2'
     for column in sheet.columns:
         sheet.column_dimensions[column[0].column_letter].width = 24
-    instructions = book.create_sheet('Yo‘riqnoma')
+    instructions = book.create_sheet('Yoʻriqnoma')
     for line in [
-        'Birinchi varaqda har qatorga bitta so‘z yozing. Sarlavhalarni o‘zgartirmang.',
-        'word — so‘z, meaning — ma’nosi, source — manba: majburiy.',
+        'Birinchi varaqda har qatorga bitta soʻz yozing. Sarlavhalarni oʻzgartirmang.',
+        'word — soʻz, meaning — ma’nosi, source — manba: majburiy.',
         'pronunciation — talaffuz, example — misol: ixtiyoriy.',
-        'status: historical yoki community; bo‘sh bo‘lsa historical.',
-        'uz, tr, kk va boshqa til ustunlariga shu tildagi muqobil so‘zni yozing.',
+        'status: historical yoki community; boʻsh boʻlsa historical.',
+        'uz, tr, kk va boshqa til ustunlariga shu tildagi muqobil soʻzni yozing.',
         '1000 qatorgacha, 5 MB gacha. Faqat .xlsx. Formulalardan foydalanmang.',
-        'So‘z va manbasi mos kelgan mavjud qatorlar o‘tkazib yuboriladi.',
-        'Barcha yangi so‘zlar qoralama saqlanadi. Audio alohida yuklanadi.',
+        'Soʻz va manbasi mos kelgan mavjud qatorlar oʻtkazib yuboriladi.',
+        'Barcha yangi soʻzlar qoralama saqlanadi. Audio alohida yuklanadi.',
     ]:
         instructions.append([line])
     instructions.column_dimensions['A'].width = 110
@@ -48,7 +48,7 @@ def entry_key(word, source):
 
 def parse_workbook(upload):
     if not upload.name.lower().endswith('.xlsx') or upload.size > 5 * 1024 * 1024:
-        raise ValidationError('5 MB gacha bo‘lgan .xlsx fayl tanlang.')
+        raise ValidationError('5 MB gacha boʻlgan .xlsx fayl tanlang.')
     book = None
     try:
         with ZipFile(upload) as archive:
@@ -66,15 +66,15 @@ def parse_workbook(upload):
             headers.pop()
         if (not {'word', 'meaning', 'source'}.issubset(headers)
                 or len(set(headers)) != len(headers) or any(h not in HEADERS for h in headers)):
-            raise ValidationError('Ustunlar noto‘g‘ri. Namuna faylini yuklab olib to‘ldiring.')
+            raise ValidationError('Ustunlar notoʻg‘ri. Namuna faylini yuklab olib toʻldiring.')
         entries, errors, text_size = [], [], 0
         for number, cells in enumerate(iterator, 2):
             if not any(cell.value is not None for cell in cells):
                 continue
             if number > MAX_ROWS + 1:
-                raise ValidationError('Bir faylda ko‘pi bilan 1000 qator bo‘lsin.')
+                raise ValidationError('Bir faylda koʻpi bilan 1000 qator boʻlsin.')
             if any(cell.data_type == 'f' for cell in cells):
-                errors.append(f'{number}-qator: formula o‘rniga oddiy matn kiriting.')
+                errors.append(f'{number}-qator: formula oʻrniga oddiy matn kiriting.')
                 continue
             if any(cell.value is not None for cell in cells[len(headers):]):
                 errors.append(f'{number}-qator: sarlavhasiz ustunda ma’lumot bor.')
@@ -95,10 +95,10 @@ def parse_workbook(upload):
         if errors:
             raise ValidationError(errors[:30])
         if not entries:
-            raise ValidationError('Faylda import qilinadigan so‘z topilmadi.')
+            raise ValidationError('Faylda import qilinadigan soʻz topilmadi.')
         return entries
     except (BadZipFile, InvalidFileException, ValueError, KeyError, OSError, IndexError, ParseError) as exc:
-        raise ValidationError('Excel faylni o‘qib bo‘lmadi. Namuna asosida yangi .xlsx saqlang.') from exc
+        raise ValidationError('Excel faylni oʻqib boʻlmadi. Namuna asosida yangi .xlsx saqlang.') from exc
     finally:
         if book:
             book.close()

@@ -15,7 +15,7 @@ def client_agent(request):
 
 def record(request, event, user=None, username=''):
     from .models import LoginActivity
-    # /api/... orqali kelgan bo'lsa — sayt (JWT), aks holda admin panel (sessiya)
+    # /api/... orqali kelgan boʻlsa — sayt (JWT), aks holda admin panel (sessiya)
     via = 'api' if request is not None and request.path.startswith('/api/') else 'admin'
     LoginActivity.objects.create(
         user=user,
@@ -43,9 +43,9 @@ def on_login_failed(sender, credentials, request=None, **kwargs):
     record(request, 'failed', username=credentials.get('username', ''))
 
 
-# ── Yodgorliklar o'zgarganda kesh eskiradi ────────────────────────────────────
-# Kalit: content_version — har saqlash/o'chirishda oshadi, eski kesh yozuvlari
-# o'zi tashlab yuboriladi (LocMem'da ro'yxatni tozalash shart emas).
+# ── Yodgorliklar oʻzgarganda kesh eskiradi ────────────────────────────────────
+# Kalit: content_version — har saqlash/oʻchirishda oshadi, eski kesh yozuvlari
+# oʻzi tashlab yuboriladi (LocMem'da roʻyxatni tozalash shart emas).
 _VERSION_KEY = 'korpus:content_version'
 
 

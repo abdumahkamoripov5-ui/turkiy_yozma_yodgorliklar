@@ -14,7 +14,7 @@ export default function Library() {
   const remote = useRemote(`/books/?search=${encodeURIComponent(query)}&page=${page}`)
   const books = items(remote.data)
   return <div className="container meros-page">
-    <PageHeading eyebrow={tr("O‘QING. IZLANING. KASHF ETING.")} title={tr("Ochiq kitobxona")}>{tr("Turkiy yozma merosga yaqinroq bo‘ling. Kitobni oching, varaqlang va o‘qishni davom ettiring.")}</PageHeading>
+    <PageHeading eyebrow={tr("OʻQING. IZLANING. KASHF ETING.")} title={tr("Ochiq kitobxona")}>{tr("Turkiy yozma merosga yaqinroq boʻling. Kitobni oching, varaqlang va oʻqishni davom ettiring.")}</PageHeading>
     <form className="meros-search" onSubmit={event => { event.preventDefault(); setParams(input ? { q: input } : {}) }}>
       <span aria-hidden="true">⌕</span><input aria-label={tr("Kitob qidirish")} placeholder={tr("Kitob nomi yoki muallif…")} value={input} onChange={event => setInput(event.target.value)} /><button className="btn btn-primary">{tr("Qidirish →")}</button>
     </form>

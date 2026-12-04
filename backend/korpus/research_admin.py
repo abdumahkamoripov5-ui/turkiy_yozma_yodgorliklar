@@ -25,7 +25,7 @@ class WordFormAdmin(ReviewedAdmin):
     list_filter = ['reviewed', 'published', 'part_of_speech']
     autocomplete_fields = ['word']
     fieldsets = [
-        ('So‘z va tahlil', {'fields': ['form', 'lemma', 'word', 'part_of_speech', 'root', 'segmentation', 'features']}),
+        ('Soʻz va tahlil', {'fields': ['form', 'lemma', 'word', 'part_of_speech', 'root', 'segmentation', 'features']}),
         ('Manba va tekshiruv', {'fields': ['source', 'reviewed', 'published', 'reviewed_by', 'reviewed_at']}),
     ]
 
@@ -37,7 +37,7 @@ class ReadingVariantAdmin(ReviewedAdmin):
     search_fields = ['line__monument__title', 'scholar', 'source', 'reading']
     raw_id_fields = ['line']
     fieldsets = [
-        ('O‘qilish varianti', {'fields': ['line', 'scholar', 'reading', 'translation', 'certainty', 'note']}),
+        ('Oʻqilish varianti', {'fields': ['line', 'scholar', 'reading', 'translation', 'certainty', 'note']}),
         ('Manba va tekshiruv', {'fields': ['source', 'published', 'reviewed_by', 'reviewed_at']}),
     ]
 

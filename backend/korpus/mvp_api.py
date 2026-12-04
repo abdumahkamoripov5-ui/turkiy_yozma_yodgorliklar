@@ -199,7 +199,7 @@ class WordViewSet(PublicReadOnlyViewSet):
         from .models import WordForm
         query = request.query_params.get('q', '').strip()
         if not query or len(query) > 100:
-            raise ValidationError({'q': '1–100 belgili so‘z kiriting.'})
+            raise ValidationError({'q': '1–100 belgili soʻz kiriting.'})
         key = normalize_word(query)
         form_ids = {form.word_id for form in WordForm.objects.filter(published=True, reviewed=True,
             reviewed_by__isnull=False, word__published=True) if normalize_word(form.form) == key}
@@ -273,7 +273,7 @@ class ResearchSerializer(serializers.ModelSerializer):
                 and not settings.PRIVATE_UPLOADS_PERSISTENT):
             raise serializers.ValidationError('PDF uchun yopiq doimiy xotira sozlanmagan. Hozircha manba havolasini yuboring.')
         if value.size > 20 * 1024 * 1024:
-            raise serializers.ValidationError('PDF 20 MB dan katta bo‘lmasin.')
+            raise serializers.ValidationError('PDF 20 MB dan katta boʻlmasin.')
         prefix = value.read(5)
         value.seek(0)
         if prefix != b'%PDF-':

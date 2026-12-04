@@ -38,7 +38,7 @@ class SubmissionTests(TestCase):
         self.client_api.force_authenticate(User.objects.create_user('contributor'))
 
     def test_title_with_newline_does_not_crash(self):
-        # Sarlavhadagi yangi qator email subject'ni buzmasligi kerak (oldin 500 bo'lardi)
+        # Sarlavhadagi yangi qator email subject'ni buzmasligi kerak (oldin 500 boʻlardi)
         r = self.client_api.post('/api/v2/submit/',
                                  _submission_payload(title='Birinchi qator\nIkkinchi qator'))
         self.assertEqual(r.status_code, 201)
@@ -46,7 +46,7 @@ class SubmissionTests(TestCase):
         self.assertNotIn('\n', mail.outbox[0].subject)
 
     def test_no_receipt_email_sent_to_author(self):
-        # Forma ixtiyoriy manzilga xat yubormasligi kerak (email relay'ga yo'l qo'ymaslik)
+        # Forma ixtiyoriy manzilga xat yubormasligi kerak (email relay'ga yoʻl qoʻymaslik)
         self.client_api.post('/api/v2/submit/', _submission_payload())
         recipients = [addr for m in mail.outbox for addr in m.to]
         self.assertNotIn('author@example.com', recipients)
@@ -188,7 +188,7 @@ class MonumentApiTests(TestCase):
     def test_concordance_finds_and_cache_is_invalidated(self):
         r = self.api.get('/api/v2/monuments/concordance/', {'q': 'Tengri'})
         self.assertEqual(r.data['count'], 1)
-        # Matn o'zgarganda kesh eskirishi kerak (content_version)
+        # Matn oʻzgarganda kesh eskirishi kerak (content_version)
         self.published.transliteration = 'Boshqa matn'
         self.published.save()
         r = self.api.get('/api/v2/monuments/concordance/', {'q': 'Tengri'})

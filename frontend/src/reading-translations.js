@@ -1,12 +1,12 @@
 export const READING_TRANSLATIONS = {
   uz: {
-    reading_title: 'Parallel o‘qish', reading_line: 'Satr', reading_source: 'Manba',
+    reading_title: 'Parallel oʻqish', reading_line: 'Satr', reading_source: 'Manba',
     reading_editorial: 'Ushbu satrlar muharrir tomonidan moslashtirilgan. Har bir satr ostida nashr manbasi berilgan.',
-    reading_automatic: 'Satrlar matndagi qatorlar bo‘yicha avtomatik moslashtirilgan. Bu moslik hali ilmiy tekshiruvdan o‘tmagan; raqamlar asl bitikdagi satr raqamlari emas.',
-    reading_unavailable: 'Satrlar hali moslashtirilmagan. Matnlar alohida ko‘rsatilmoqda; satrlar orasida tasdiqlangan moslik yo‘q.',
-    reading_word_title: 'So‘z izohi', reading_word_hint: 'Transliteratsiya yoki tarjimadagi so‘zni bosing. Lug‘atda mavjud bo‘lsa, izohi va manbasi shu yerda ochiladi.',
-    reading_word_missing: 'Bu so‘z shakli uchun lug‘atda hali izoh yo‘q. O‘zak va qo‘shimchalar avtomatik taxmin qilinmaydi.',
-    reading_dictionary: 'Lug‘atdan qidirish',
+    reading_automatic: 'Satrlar matndagi qatorlar boʻyicha avtomatik moslashtirilgan. Bu moslik hali ilmiy tekshiruvdan oʻtmagan; raqamlar asl bitikdagi satr raqamlari emas.',
+    reading_unavailable: 'Satrlar hali moslashtirilmagan. Matnlar alohida koʻrsatilmoqda; satrlar orasida tasdiqlangan moslik yoʻq.',
+    reading_word_title: 'Soʻz izohi', reading_word_hint: 'Transliteratsiya yoki tarjimadagi soʻzni bosing. Lugʻatda mavjud boʻlsa, izohi va manbasi shu yerda ochiladi.',
+    reading_word_missing: 'Bu soʻz shakli uchun lugʻatda hali izoh yoʻq. Oʻzak va qoʻshimchalar avtomatik taxmin qilinmaydi.',
+    reading_dictionary: 'Lugʻatdan qidirish',
   },
   ru: {
     reading_title: 'Параллельное чтение', reading_line: 'Строка', reading_source: 'Источник',

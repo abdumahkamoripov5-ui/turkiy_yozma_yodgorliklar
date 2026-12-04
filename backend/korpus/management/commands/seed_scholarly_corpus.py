@@ -97,11 +97,11 @@ class Command(BaseCommand):
                     monument.save(update_fields=['full_text', 'transliteration', 'translation', 'line_count', 'word_count', 'updated_at'])
             SourceLink.objects.get_or_create(url=data['edition']['url'], defaults={
                 'title': 'Thomsen (1896) — Inscriptions de l’Orkhon déchiffrées',
-                'description': 'Manba nashri va to‘liq skan: University of Michigan / Google / Internet Archive. Korpusda tanlangan parchalar, ishchi normalizatsiya va filolog tasdiqlamagan o‘zbekcha tarjima beriladi.',
+                'description': 'Manba nashri va toʻliq skan: University of Michigan / Google / Internet Archive. Korpusda tanlangan parchalar, ishchi normalizatsiya va filolog tasdiqlamagan oʻzbekcha tarjima beriladi.',
                 'published': True})
             if options['archive_samples']:
                 samples = WordEntry.objects.filter(word__in=['bitik', 'bilim', 'el'], reviewed_by__isnull=True, published=True,
-                    source__startswith='O‘quv namunasi.', provenance={})
+                    source__startswith='Oʻquv namunasi.', provenance={})
                 stats['samples_archived'] = samples.update(published=False)
             if options['quarantine_unsourced']:
                 names = ['Tonyuquq bitigi', 'Ongin bitigi', 'Kul-chur bitigi (Ixe-Xushotu)', 'Tariat (Terxin) bitigi', 'Shine-Usu bitigi']

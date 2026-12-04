@@ -22,7 +22,7 @@ def render_poll_card(poll):
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{SIZE}" height="{SIZE}" viewBox="0 0 {SIZE} {SIZE}">',
         '<rect width="100%" height="100%" fill="#f7f3ea"/>',
         '<rect x="60" y="60" width="960" height="960" fill="none" stroke="#8a6d3b" stroke-width="4"/>',
-        '<text x="100" y="130" font-family="sans-serif" font-size="30" fill="#8a6d3b">TURKIY MEROS · SO‘ZNING ERTASI SIZ BILAN</text>',
+        '<text x="100" y="130" font-family="sans-serif" font-size="30" fill="#8a6d3b">TURKIY MEROS · SOʻZNING ERTASI SIZ BILAN</text>',
     ]
     y = 200
     for line in _lines(poll.title, 26, limit=2):

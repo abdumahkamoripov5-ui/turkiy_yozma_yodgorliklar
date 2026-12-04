@@ -44,10 +44,10 @@ export default function RelicScene() {
       </div></div>
       <div className="relic-pedestal" /><div className="relic-ground-shadow" />
       <div className="relic-floating-note note-script"><span>𐱅</span><div>Asl bitik<small>Har bir belgi — xotira.</small></div></div>
-      <div className="relic-floating-note note-meaning"><span>↗</span><div>Yangi ma’no<small>O‘tmishdan kelajakka.</small></div></div>
+      <div className="relic-floating-note note-meaning"><span>↗</span><div>Yangi ma’no<small>Oʻtmishdan kelajakka.</small></div></div>
     </div>
     <div className="exhibit-bottom"><div><span>YOZMA MEROS TIMSOLI</span><p>Tarixga boshqa tomondan qarang.</p></div>
-      {!reduced && <button type="button" className="relic-control" onClick={() => { reset(); setSpinning(value => !value) }} aria-pressed={spinning} aria-label={spinning ? '3D bitik aylanishini to‘xtatish' : '3D bitikni aylantirish'}><span aria-hidden="true">{spinning ? 'Ⅱ' : '⟳'}</span>{spinning ? 'To‘xtatish' : 'Aylantirish'}</button>}
+      {!reduced && <button type="button" className="relic-control" onClick={() => { reset(); setSpinning(value => !value) }} aria-pressed={spinning} aria-label={spinning ? '3D bitik aylanishini toʻxtatish' : '3D bitikni aylantirish'}><span aria-hidden="true">{spinning ? 'Ⅱ' : '⟳'}</span>{spinning ? 'Toʻxtatish' : 'Aylantirish'}</button>}
     </div>
   </div>
 }

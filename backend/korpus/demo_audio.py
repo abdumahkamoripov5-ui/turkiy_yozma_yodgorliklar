@@ -2,7 +2,7 @@
 from django.templatetags.static import static
 
 DEMO_WORDS = frozenset(['bilim', 'bitik', 'el'])
-SAMPLE_SOURCE = 'O‘quv namunasi. Ilmiy nashrga bog‘lash uchun ekspert tekshiruvi zarur.'
+SAMPLE_SOURCE = 'Oʻquv namunasi. Ilmiy nashrga bogʻlash uchun ekspert tekshiruvi zarur.'
 
 
 def demo_audio_url(entry):

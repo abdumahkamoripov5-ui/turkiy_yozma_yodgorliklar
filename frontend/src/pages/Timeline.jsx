@@ -19,8 +19,8 @@ export default function Timeline() {
     }).catch(() => setError(t('error_load'))).finally(() => setLoading(false))
   }, [t])
 
-  // Asrlar bo'yicha guruhlash. Kalit — sonli (miloddan avvalgilar manfiy),
-  // shuning uchun tartib to'g'ri: ... 2 m.a., 1 m.a., 1, 2, ... 10, 11
+  // Asrlar boʻyicha guruhlash. Kalit — sonli (miloddan avvalgilar manfiy),
+  // shuning uchun tartib toʻg'ri: ... 2 m.a., 1 m.a., 1, 2, ... 10, 11
   const groups = new Map()
   data.forEach(m => {
     if (m.year == null) return
