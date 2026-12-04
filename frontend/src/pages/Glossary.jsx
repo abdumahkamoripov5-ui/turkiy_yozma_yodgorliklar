@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useApp } from '../context/AppContext'
+import { compareByLang } from '../utils/uzSort'
 
 const GLOSSARY_DATA = [
   { term: 'Epigrafiya', def: 'Tosh, metall va boshqa qattiq materiallarga o\'yib yozilgan yozuvlarni o\'rganuvchi fan.' },
@@ -17,13 +18,13 @@ const GLOSSARY_DATA = [
 ]
 
 export default function Glossary() {
-  const { t } = useApp()
+  const { t, lang } = useApp()
   const [search, setSearch] = useState('')
 
   const filtered = GLOSSARY_DATA.filter(g => {
     const q = search.toLowerCase()
     return !q || g.term.toLowerCase().includes(q) || g.def.toLowerCase().includes(q)
-  }).sort((a, b) => a.term.localeCompare(b.term))
+  }).sort((a, b) => compareByLang(lang)(a.term, b.term))
 
   return (
     <div className="page">
