@@ -156,6 +156,24 @@ label { color: var(--text); font-weight: 500; font-size: 0.92rem; }
 }
 .card-click { cursor: pointer; transition: transform var(--transition), box-shadow var(--transition); }
 .card-click:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.card-click img { transition: transform 0.5s ease; }
+.card-click:hover img { transform: scale(1.04); }
+
+/* Yengil kirish animatsiyasi — kartalar va rasmlar yumshoq paydo bo'ladi */
+@keyframes meros-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes meros-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.card { animation: meros-rise 0.55s ease backwards; }
+figure.member-home-image, .cave-photograph, .inscription-photo { animation: meros-fade 0.8s ease backwards; }
+@media (prefers-reduced-motion: reduce) {
+  .card, .card-click img, figure.member-home-image, .cave-photograph, .inscription-photo { animation: none; transition: none; }
+  .card-click:hover img { transform: none; }
+}
 .grid, .grid-3 { display: grid; gap: 18px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .grid-2 { display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .badge, .badge-accent {
@@ -400,6 +418,13 @@ label { color: var(--text); font-weight: 500; font-size: 0.92rem; }
 .meros-pagination { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 28px; color: var(--text2); font-size: 0.92rem; }
 .meros-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
 .meros-text-link { color: var(--accent); font-weight: 600; }
+
+/* Kirish / ro'yxatdan o'tish kartasi */
+.login-page { padding-block: 3.5rem; }
+.login-card { padding: 2.25rem 2rem 1.75rem; border-radius: 16px; border-top: 4px solid var(--accent); }
+[data-theme="light"] .login-card { background: #ffffff; border: 1px solid #c9d3e2; border-top: 4px solid #1d3a66; box-shadow: 0 18px 40px rgba(29, 58, 102, 0.12); }
+[data-theme="dark"] .login-card { background: #111a2b; border: 1px solid #2a3a56; border-top: 4px solid #8fb3e8; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5); }
+.login-switch { display: block; width: 100%; margin-top: 1.25rem; padding: 0.5rem; background: none; border: 0; color: var(--accent); font: inherit; font-weight: 600; text-align: center; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .meros-stats-strip, .meros-stat { display: grid; gap: 4px; }
 .meros-stat-number, .stat-number { font-family: var(--font-display); font-size: 2rem; font-weight: 600; color: var(--text); }
 .meros-saved-list { display: grid; gap: 14px; }

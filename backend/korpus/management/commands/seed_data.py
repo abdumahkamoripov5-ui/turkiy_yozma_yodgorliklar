@@ -132,7 +132,7 @@ MONUMENTS = [
         "full_text": "𐰲𐰈𐰢𐰔 𐰯𐰢𐰔 𐰖𐰢𐰃 𐰴𐰍𐰣 𐱃𐰈𐰼𐱅 𐰉𐰆𐰞𐰭𐰍 𐰶𐰃𐰽𐰢𐰾 𐰖𐰃𐰍𐰢𐰾 𐰖𐰖𐰢𐰾 𐰉𐰽𐰢𐰾",
         "transliteration": "Ečümiz apamïz Yamï qaγan tört buluŋuγ qïsmïş, yïγmïş, yaymïş, basmïş.",
         "translation": "Ota-bobomiz Yami xoqon to'rt tarafni siqib (bo'ysundirib), yig'ib, yoyib, bosib olgan.",
-        "image": "",
+        "image": IMG + "Ongi2.jpg?width=800",
         "researchers": ["G. Klouson", "V.V. Radlov", "E. Trijarski"],
         "bibliography": [
             "Clauson G. (1957). The Ongin Inscription. JRAS.",
@@ -159,7 +159,7 @@ MONUMENTS = [
         "full_text": "𐱃𐰺𐰑𐰆𐰾 𐰉𐰆𐰑𐰣𐰍 𐰃𐱅𐰃 𐰚𐰇𐰠 𐰲𐰆𐰺",
         "transliteration": "Tarduš bodunïγ eti Kül čor…",
         "translation": "Kul-chur Tardush xalqini (boshqarib) tartibga soldi…",
-        "image": "",
+        "image": IMG + "Kuli%20Chur%20inscription.jpg?width=800",
         "researchers": ["V. Kotvich", "A.N. Samoylovich"],
         "bibliography": [
             "Kotwicz W., Samoïlovitch A. (1928). Le monument turc d'Ikhe-khuchotu en Mongolie centrale.",
@@ -239,7 +239,7 @@ MONUMENTS = [
         "full_text": "𐱅𐰭𐰼𐰃𐰓𐰀 𐰉𐰆𐰞𐰢𐰾 𐰃𐰠 𐰃𐱅𐰢𐰾 𐰋𐰃𐰠𐰏𐰀 𐰴𐰍𐰣",
         "transliteration": "Täŋridä bolmïş El etmiş Bilgä qaγan…",
         "translation": "Osmonda bo'lgan, el (davlat) tuzgan Dono xoqon…",
-        "image": "",
+        "image": IMG + "Tamgha%20on%20the%20monument%20of%20Shine%20Usus%20-%20southern%20side%20below.png?width=800",
         "researchers": ["G.J. Ramstedt", "T. Moriyasu", "A. Ochir"],
         "bibliography": [
             "Ramstedt G.J. (1913). Zwei uigurische Runeninschriften in der Nord-Mongolei.",
@@ -302,7 +302,7 @@ MONUMENTS = [
         "full_text": "𐰸𐰆𐰖𐰑𐰀 𐰸𐰆𐰨𐰆𐰖𐰢𐰴𐰀 𐰇𐰔𐰓𐰀 𐰆𐰍𐰞𐰢𐰴𐰀 𐰋𐰇𐰚𐰢𐰓𐰢",
         "transliteration": "Quyda qunčuyïmqa, özdä oγlïmqa bökmädim.",
         "translation": "Uydagi malikamga (xotinimga), vodiydagi o'g'limga to'ymay (ayrilib) ketdim.",
-        "image": "",
+        "image": IMG + "Minusinsk%20stele.png?width=800",
         "researchers": ["V.V. Radlov", "S.Ye. Malov", "D.D. Vasilyev"],
         "bibliography": [
             "Малов С.Е. (1952). Енисейская письменность тюрков.",
