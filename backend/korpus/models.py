@@ -61,6 +61,7 @@ class Monument(models.Model):
     transliteration = models.TextField(blank=True, verbose_name="Transliteratsiya")
     translation = models.TextField(blank=True, verbose_name="Tarjima")
     image = models.URLField(blank=True, verbose_name="Rasm URL")
+    image_credit = models.CharField(max_length=300, blank=True, verbose_name="Rasm muallifi va litsenziyasi")
     researchers = models.JSONField(default=list, verbose_name="Tadqiqotchilar")
     bibliography = models.JSONField(default=list, verbose_name="Bibliografiya")
     tags = models.JSONField(default=list, verbose_name="Teglar")
