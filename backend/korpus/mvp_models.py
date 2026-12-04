@@ -95,7 +95,7 @@ class WordEntry(models.Model):
                                   choices=[('human', 'Inson ovozi'), ('ai', 'Sun’iy intellekt')])
     audio_credit = models.CharField('Ovoz muallifi / xizmat va foydalanish huquqi', max_length=500, blank=True)
     audio_approved = models.BooleanField('Talaffuz audiosi tekshirildi', default=False,
-                                         help_text='Audioni eshitib, talaffuz toʻg‘riligini tekshirgach belgilang.')
+                                         help_text='Audioni eshitib, talaffuz toʻgʻriligini tekshirgach belgilang.')
     equivalents = models.JSONField('Turkiy muqobillar (til: soʻz)', default=dict, blank=True)
     reviewed_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True,
                                     on_delete=models.SET_NULL, related_name='reviewed_words')

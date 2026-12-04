@@ -26,7 +26,7 @@ export default function StonePreview() {
       credit: 'Surat: Betta27 · Public domain',
       title: c('Tosh va uning tarixi', 'Камень и его история', 'The stone and its history'),
       text: c(
-        'Kultegin bitiktoshi 732-yilda Moʻg‘ulistonda oʻrnatilgan. Undagi koʻk-turk runik yozuvi shahzoda Kultegin xotirasiga bagʻishlangan.',
+        'Kultegin bitiktoshi 732-yilda Moʻgʻulistonda oʻrnatilgan. Undagi koʻk-turk runik yozuvi shahzoda Kultegin xotirasiga bagʻishlangan.',
         'Стела Кюль-тегина установлена в 732 году в Монголии. Надпись на древнетюркском руническом письме посвящена памяти царевича Кюль-тегина.',
         'The Kül Tigin stele was erected in 732 in Mongolia. Its Old Turkic runic inscription commemorates Prince Kül Tigin.'
       ),
@@ -78,7 +78,7 @@ export default function StonePreview() {
         <figure className="kultegin-hero-figure">
           <img src={kultegin} alt={c('Kül Tigin bitiktoshi', 'Стела Кюль-тегина', 'The Kül Tigin stele')} width="640" height="1120" />
           <figcaption>
-            <span>{c('Moʻg‘uliston · 732', 'Монголия · 732', 'Mongolia · 732')}</span>
+            <span>{c('Moʻgʻuliston · 732', 'Монголия · 732', 'Mongolia · 732')}</span>
             <span className="kultegin-credit">Surat: Betta27 · Public domain</span>
           </figcaption>
         </figure>

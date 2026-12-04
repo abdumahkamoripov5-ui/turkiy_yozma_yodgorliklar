@@ -8,7 +8,7 @@ const SCRIPTS = [
   ['koktürk', "Koʻktürk (Orxun-Enasoy)"],
   ["uygʻur", "Uygʻur"],
   ['arab', 'Arab'],
-  ['sogd', "Soʻg'd"],
+  ['sogd', "Soʻgʻd"],
   ['boshqa', 'Boshqa'],
 ]
 const CATEGORIES = [

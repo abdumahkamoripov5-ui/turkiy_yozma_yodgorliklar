@@ -20,7 +20,7 @@ export default function Timeline() {
   }, [t])
 
   // Asrlar boʻyicha guruhlash. Kalit — sonli (miloddan avvalgilar manfiy),
-  // shuning uchun tartib toʻg'ri: ... 2 m.a., 1 m.a., 1, 2, ... 10, 11
+  // shuning uchun tartib toʻgʻri: ... 2 m.a., 1 m.a., 1, 2, ... 10, 11
   const groups = new Map()
   data.forEach(m => {
     if (m.year == null) return

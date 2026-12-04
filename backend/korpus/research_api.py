@@ -205,7 +205,7 @@ class WorkspaceSerializer(serializers.ModelSerializer):
         if self.instance and value != self.instance.key:
             raise serializers.ValidationError('Saqlangan yozuv kalitini oʻzgartirib boʻlmaydi.')
         if not re.fullmatch(r'[A-Za-z0-9:_-]{1,180}', value):
-            raise serializers.ValidationError('Yozuv kaliti notoʻg‘ri.')
+            raise serializers.ValidationError('Yozuv kaliti notoʻgʻri.')
         return value
 
     def validate_target(self, value):
@@ -253,7 +253,7 @@ class WorkspaceViewSet(viewsets.ModelViewSet):
     def by_key(self, request):
         key = request.data.get('key', '')
         if not isinstance(key, str) or not re.fullmatch(r'[A-Za-z0-9:_-]{1,180}', key):
-            raise ValidationError({'key': 'Yozuv kaliti notoʻg‘ri.'})
+            raise ValidationError({'key': 'Yozuv kaliti notoʻgʻri.'})
         if request.method == 'DELETE':
             ResearchItem.objects.filter(user=request.user, key=key).delete()
             return Response(status=204)

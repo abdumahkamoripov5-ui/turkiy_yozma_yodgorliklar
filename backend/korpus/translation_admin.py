@@ -72,7 +72,7 @@ class InterfaceTranslationAdmin(admin.ModelAdmin):
             elif duplicate_keys:
                 messages.error(request, 'Bir toʻplam ichida takroriy kalit boʻlmasin.')
             elif not languages or len(set(languages)) != len(languages) or any(lang not in dict(InterfaceTranslation.LANGUAGE_CHOICES) for lang in languages):
-                messages.error(request, 'Kamida bitta toʻg‘ri nishon tilini tanlang.')
+                messages.error(request, 'Kamida bitta toʻgʻri nishon tilini tanlang.')
             else:
                 try:
                     _, results = generate_interface_translation_batch(items, languages, request.user)

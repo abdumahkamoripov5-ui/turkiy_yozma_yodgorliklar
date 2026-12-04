@@ -99,7 +99,7 @@ def query_options(params, required=True):
         raise ValidationError({'field': 'Asl matn, transliteratsiya yoki tarjimani tanlang.'})
     mode = params.get('mode', 'word')
     if mode not in ('word', 'substring', 'phrase', 'lemma'):
-        raise ValidationError({'mode': 'Qidiruv usuli notoʻg‘ri.'})
+        raise ValidationError({'mode': 'Qidiruv usuli notoʻgʻri.'})
     normalize = params.get('normalize', '1') != '0'
     case_sensitive = params.get('case_sensitive', '0') == '1'
     forms = [query]
@@ -156,7 +156,7 @@ def search_corpus(params):
     page_size = integer(params, 'page_size', 25, 1, 100)
     ordering = params.get('sort', 'source')
     if ordering not in ('source', 'left', 'right', 'match', 'title'):
-        raise ValidationError({'sort': 'Saralash usuli notoʻg‘ri.'})
+        raise ValidationError({'sort': 'Saralash usuli notoʻgʻri.'})
     results = []
     qs = filtered_monuments(params)
     document_count = qs.count()
