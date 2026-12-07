@@ -145,6 +145,9 @@ class MvpTests(TestCase):
         self.assertIn('access', response.data)
         self.assertFalse(get_user_model().objects.get(username='newreader').is_staff)
         self.assertEqual(self.api.post('/api/v2/auth/register/', {'username': 'weak', 'password': '123'}, format='json').status_code, 400)
+        similar = self.api.post('/api/v2/auth/register/', {'username': 'similarname', 'password': 'similarname-2024'}, format='json')
+        self.assertEqual(similar.status_code, 400)
+        self.assertEqual(similar.data['password'], ["Parol foydalanuvchi nomiga juda o'xshash."])
 
     def test_admin_lists_and_content_forms_render(self):
         self.user.is_staff = True

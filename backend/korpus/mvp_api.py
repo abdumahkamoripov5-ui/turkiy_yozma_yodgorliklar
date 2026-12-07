@@ -357,7 +357,15 @@ class RegisterSerializer(serializers.ModelSerializer):
         try:
             validate_password(data['password'], user)
         except DjangoValidationError as exc:
-            raise serializers.ValidationError({'password': list(exc.messages)})
+            # Django's Uzbek catalogue lacks some password messages; map them by error code.
+            uz_messages = {
+                'password_too_similar': "Parol foydalanuvchi nomiga juda o'xshash.",
+                'password_too_short': "Parol kamida 8 belgidan iborat bo'lishi kerak.",
+                'password_too_common': "Bu parol juda oddiy. Boshqa parol tanlang.",
+                'password_entirely_numeric': "Parol faqat raqamlardan iborat bo'lmasligi kerak.",
+            }
+            messages = [uz_messages.get(error.code, text) for error, text in zip(exc.error_list, exc.messages)]
+            raise serializers.ValidationError({'password': messages})
         return data
 
 
