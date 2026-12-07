@@ -9,14 +9,14 @@ const SCRIPT_INFO = {
     desc: "Qadimgi turkiy runik (Oʻrxun-Enasoy) yozuvi. VII–X asrlarda qoʻllanilgan.",
     sample: '𐰴𐰃𐰔 𐱃𐰇𐰼𐰚 𐰉𐰆𐰑𐰣',
   },
-  "Soʻg'd": {
+  "Soʻgʻd": {
     desc: "Birinchi Koʻktürk xoqonligi davrida diplomatiya va rasmiy hujjatlarda qoʻllanilgan yozuv.",
     sample: '',
   },
   "Uygʻur": {
-    desc: "Soʻg'd yozuvi asosida shakllangan koʻhna uygʻur yozuvi. VIII–XVIII asrlarda qoʻllanilgan.",
+    desc: "Soʻgʻd yozuvi asosida shakllangan koʻhna uygʻur yozuvi. VIII–XVIII asrlarda qoʻllanilgan.",
     // Eski uygʻur yozuvining Unicode bloki (U+10F70) koʻp shriftlarda yoʻq,
-    // moʻg'ul harflari esa boshqa yozuv — namuna koʻrsatilmaydi
+    // moʻgʻul harflari esa boshqa yozuv — namuna koʻrsatilmaydi
     sample: '',
   },
   'Arab': {

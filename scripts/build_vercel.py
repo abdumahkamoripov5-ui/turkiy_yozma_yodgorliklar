@@ -16,6 +16,8 @@ for command in ([npm, 'ci'], [npm, 'run', 'build']):
 if os.environ.get('VERCEL_RUN_MIGRATIONS') == '1':
     import sys
     subprocess.run([sys.executable, 'manage.py', 'migrate', '--noinput'], cwd=root, check=True)
+    # The DB-backed cache (CACHES on Vercel) needs its table; migrations do not create it.
+    subprocess.run([sys.executable, 'manage.py', 'createcachetable'], cwd=root, check=True)
 
 # Explicit one-off initialization only; ordinary builds never modify the database.
 if os.environ.get('VERCEL_INITIALIZE_DATABASE') == '1':

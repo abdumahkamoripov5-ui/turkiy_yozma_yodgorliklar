@@ -107,7 +107,7 @@ export const TURKISH_UI = {
   'Tashqi manbalarni admin qoʻshadi. Bu boʻlimdagi havola avtomatik API importi ulanganini anglatmaydi.': 'Dış kaynakları yönetici ekler. Bir bağlantının bulunması, otomatik API aktarımının bağlı olduğu anlamına gelmez.',
   'Tekshirilmoqda…': 'Kontrol ediliyor…', 'Tekshiruvga yuborish →': 'İncelemeye gönder →',
   'Til / Language': 'Dil / Language', 'Tilimizni birga boyitamiz.': 'Dilimizi birlikte zenginleştirelim.',
-  'Tomosha qilish': 'İzle', 'Toʻg‘ri topdingiz!': 'Doğru yanıt!', 'Turkiy Meros — bosh sahifa': 'Turkiy Meros — ana sayfa',
+  'Tomosha qilish': 'İzle', 'Toʻgʻri topdingiz!': 'Doğru yanıt!', 'Turkiy Meros — bosh sahifa': 'Turkiy Meros — ana sayfa',
   'Turkiy yozma merosga aloqador kutubxonalar, lugʻatlar va ilmiy manbalar.': 'Türk yazılı mirasıyla ilgili kütüphaneler, sözlükler ve akademik kaynaklar.',
   'Turkiy yozma merosga yaqinroq boʻling. Kitobni oching, varaqlang va oʻqishni davom ettiring.': 'Türk yazılı mirasına yaklaşın. Bir kitap açın, sayfalarını çevirin ve okumaya devam edin.',
   'Vaqt chizigʻi': 'Zaman çizelgesi', 'Varaqlanadigan kitob': 'Sayfalı kitap',

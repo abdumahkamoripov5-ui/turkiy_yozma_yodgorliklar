@@ -307,7 +307,7 @@ class SubmissionCreateView(APIView):
 class SubmissionImageView(APIView):
     """Tasdiqlangan taklifning yuklangan rasmiga doimiy havola.
 
-    Monument.image ga xotiraning toʻg'ridan-toʻg'ri URL'i yozilmaydi: S3/R2'da ochiq
+    Monument.image ga xotiraning toʻgʻridan-toʻgʻri URL'i yozilmaydi: S3/R2'da ochiq
     domen boʻlmasa u 1 soatda eskiradigan imzolangan havola boʻlardi. Bu manzil
     har safar yangi URL'ga yoʻnaltiradi.
     """

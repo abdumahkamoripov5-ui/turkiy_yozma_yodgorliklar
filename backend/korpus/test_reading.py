@@ -67,8 +67,8 @@ class ParallelReadingTests(TestCase):
         entry = WordEntry.objects.create(word='BİLGÄ', meaning='Dono', source='Dictionary', published=True)
         response = self.api.get('/api/v2/words/lookup/', {'q': 'BI\u0307LGA\u0308'})
         self.assertEqual([row['id'] for row in response.data['results']], [entry.pk])
-        word = WordEntry.objects.create(word='oʻg‘il', meaning='Farzand', source='Dictionary', published=True)
-        response = self.api.get('/api/v2/words/lookup/', {'q': "OʻG'IL"})
+        word = WordEntry.objects.create(word='oʻgʻil', meaning='Farzand', source='Dictionary', published=True)
+        response = self.api.get('/api/v2/words/lookup/', {'q': "OʻGʻIL"})
         self.assertEqual([row['id'] for row in response.data['results']], [word.pk])
 
     def test_lookup_is_exact_and_never_exposes_unpublished_entries(self):

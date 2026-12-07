@@ -16,7 +16,7 @@ from korpus.models import Monument, SiteSettings
 from korpus.mvp_models import WordEntry
 from korpus.translation_models import InterfaceTranslation
 
-PAT = re.compile(r"\b([A-Za-z]*?)([OoGg])['‘’`ʼʻ](?=[A-Za-z])")
+PAT = re.compile(r"(?<![A-Za-z])([A-Za-z]*?)([OoGg])['‘’`ʼʻ](?=[A-Za-z])")
 
 TARGETS = [
     (Monument, ['title', 'location', 'language', 'description', 'significance', 'image_credit'], None),

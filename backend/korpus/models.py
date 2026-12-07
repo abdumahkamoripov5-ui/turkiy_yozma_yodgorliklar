@@ -33,7 +33,7 @@ def submission_document_path(instance, filename):
 class Monument(models.Model):
     SCRIPT_CHOICES = [
         ('koktürk', "Koʻktürk"),
-        ('sogd', "Soʻg'd"),
+        ('sogd', "Soʻgʻd"),
         ('uyg\'ur', "Uygʻur"),
         ('arab', "Arab"),
         ('boshqa', "Boshqa"),
