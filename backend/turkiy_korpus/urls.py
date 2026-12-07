@@ -68,9 +68,10 @@ urlpatterns = [
             {'document_root': settings.REACT_BUILD_DIR / 'assets'}),
     path('app/vite.svg', serve_file, {'document_root': settings.REACT_BUILD_DIR, 'path': 'vite.svg'}),
     path('app/meros.svg', serve_file, {'document_root': settings.REACT_BUILD_DIR, 'path': 'meros.svg'}),
-    # Ovozli qoʻllanma: statik sahifa va audio fayllar (React emas, toʻgʻridan-toʻgʻri build'dan)
-    path('app/qollanma/', serve_file, {'document_root': settings.REACT_BUILD_DIR, 'path': 'qollanma/index.html'}),
-    re_path(r'^app/qollanma/(?P<path>.+)$', serve_file, {'document_root': settings.REACT_BUILD_DIR}),
+    # Ovozli qoʻllanma: statik sahifa va audio. Fayllar backend/templates/qollanma da —
+    # vercel.json funksiya paketiga aynan shu papkani kiritadi (frontend/dist emas).
+    path('app/qollanma/', serve_file, {'document_root': settings.BASE_DIR / 'templates' / 'qollanma', 'path': 'index.html'}),
+    re_path(r'^app/qollanma/(?P<path>.+)$', serve_file, {'document_root': settings.BASE_DIR / 'templates' / 'qollanma'}),
     re_path(r'^app/(?!assets/).*$', react_index),
 
     # ── Bosh sahifa: saytga yo'naltirish (lokalda /app/, prodda Vercel) ───────
