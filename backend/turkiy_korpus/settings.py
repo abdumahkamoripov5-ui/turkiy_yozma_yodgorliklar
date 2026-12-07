@@ -259,7 +259,7 @@ REST_FRAMEWORK = {
         # SPA bir sahifada bir necha so'rov yuboradi — 100/hour oddiy foydalanuvchiga ham yetmasdi
         'anon':   '1000/hour',
         'user':   '5000/hour',
-        'submit': '5/hour',    # taklif yuborish (SubmissionCreateView)
+        'submit': '30/hour',   # taklif yuborish va ro'yxatdan o'tish (tadqiqotchilar uchun yetarli, spamdan himoya)
         'search': '300/hour',  # Shaxsiy tadqiqot: qidiruv, so'z izohi va morfologiya
         'export': '30/hour',   # butun korpusni eksport qilish
         'login':  '10/minute', # parol tanlab ko'rishdan himoya (token olish)
