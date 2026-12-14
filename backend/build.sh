@@ -25,6 +25,7 @@ python manage.py migrate
 #   python manage.py seed_data --refresh-demo
 python manage.py seed_data
 python manage.py seed_mvp
+python manage.py seed_military_terms
 python manage.py seed_scholarly_corpus --archive-samples --quarantine-unsourced
 
 # Yodgorlik rasmlari muallifi va litsenziyasi; bo'sh rasmlarga Commons rasmi (idempotent)

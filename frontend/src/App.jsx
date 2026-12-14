@@ -8,6 +8,7 @@ import Home from './pages/CorpusHome'
 import ErrorBoundary from './components/ErrorBoundary'
 import MotionEffects from './components/MotionEffects'
 import UsageTracker from './components/UsageTracker'
+import RouteMeta from './components/RouteMeta'
 
 // Sahifalar lazy yuklanadi — leaflet (xarita) va boshqa ogʻir kodlar faqat kerak boʻlganda olinadi.
 const Monuments = lazy(() => import('./pages/Monuments'))
@@ -35,6 +36,12 @@ const ResearchTools = lazy(() => import('./pages/ResearchTools'))
 const CorpusGuide = lazy(() => import('./pages/CorpusGuide'))
 const CorpusQuality = lazy(() => import('./pages/CorpusQuality'))
 const StonePreview = lazy(() => import('./pages/StonePreview'))
+const Library = lazy(() => import('./pages/Library'))
+const Reader = lazy(() => import('./pages/Reader'))
+const Learn = lazy(() => import('./pages/Learn'))
+const Lesson = lazy(() => import('./pages/Lesson'))
+const Research = lazy(() => import('./pages/Research'))
+const SearchResults = lazy(() => import('./pages/SearchResults'))
 
 function RouteScroll() {
   const { pathname, hash } = useLocation()
@@ -49,6 +56,11 @@ function RouteScroll() {
   return null
 }
 
+function PageFrame({ children }) {
+  const { pathname } = useLocation()
+  return <div className="xp-page" key={pathname}>{children}</div>
+}
+
 function Layout() {
   const { theme, lang } = useApp()
 
@@ -58,34 +70,33 @@ function Layout() {
 
   useEffect(() => {
     document.documentElement.lang = lang
-    const titles = { uz: 'Turkiy Meros — VII–VIII asrlardagi turkiy yozma yodgorliklar', ru: 'Turkiy Meros — Тюркские письменные памятники VII–VIII веков', en: 'Turkiy Meros — Turkic written monuments of the 7th–8th centuries' }
-    Object.assign(titles, { tr: 'Turkiy Meros — VII–VIII. yüzyıl Türk yazıtları', tg: 'Turkiy Meros — ёдгориҳои хаттии туркии асрҳои VII–VIII', ky: 'Turkiy Meros — VII–VIII кылымдардагы түрк жазма эстеликтери', kk: 'Turkiy Meros — VII–VIII ғасырлардағы түркі жазба ескерткіштері' })
-    document.title = titles[lang] || titles.uz
-    const descriptions = { uz: 'VII–VIII asrlar turkiy yozma yodgorliklari: asl bitiklar, parallel oʻqish, tarixiy lugʻat, konkordans va ilmiy manbalar.', ru: 'Тюркские письменные памятники VII–VIII веков: оригиналы, параллельное чтение, словарь, конкорданс и научные источники.', en: 'Turkic written monuments of the 7th–8th centuries: original inscriptions, parallel reading, historical dictionary, concordance and scholarly sources.' }
-    Object.assign(descriptions, { tr: 'VII–VIII. yüzyıl Türk yazıtları: özgün metinler, paralel okuma, tarihî sözlük, konkordans ve bilimsel kaynaklar.', tg: 'Ёдгориҳои хаттии туркии асрҳои VII–VIII: матнҳои аслӣ, хониши мувозӣ, фарҳанг, конкорданс ва сарчашмаҳои илмӣ.', ky: 'VII–VIII кылымдардагы түрк жазма эстеликтери: түп нускалар, катар окуу, тарыхый сөздүк, конкорданс жана илимий булактар.', kk: 'VII–VIII ғасырлардағы түркі жазба ескерткіштері: түпнұсқа мәтіндер, қатар оқу, тарихи сөздік, конкорданс және ғылыми дереккөздер.' })
-    document.querySelector('meta[name="description"]')?.setAttribute('content', descriptions[lang] || descriptions.uz)
   }, [lang])
 
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || '/'}>
       <RouteScroll />
+      <RouteMeta />
       <UsageTracker />
       <MotionEffects />
       <Navbar />
       <main id="main-content" tabIndex={-1}>
         <ErrorBoundary key={lang}>
+        <PageFrame>
         <Suspense fallback={<div className="page" style={{ textAlign:'center' }}>…</div>}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/guide" element={<CorpusGuide />} />
           <Route path="/stone-preview" element={<StonePreview />} />
-          <Route element={<RequireAuth />}>
-          <Route path="/quality" element={<CorpusQuality />} />
+          <Route path="/search" element={<SearchResults />} />
           <Route path="/explore" element={<Explore />} />
           <Route path="/monuments" element={<Monuments />} />
           <Route path="/words" element={<Words />} />
           <Route path="/words/:id" element={<WordArticle />} />
-          <Route path="/saved" element={<PersonalLibrary />} />
+          <Route path="/library" element={<Library />} />
+          <Route path="/library/:id" element={<Reader />} />
+          <Route path="/learn" element={<Learn />} />
+          <Route path="/learn/:id" element={<Lesson />} />
+          <Route path="/research" element={<Research />} />
           <Route path="/polls" element={<Polls />} />
           <Route path="/sources" element={<Sources />} />
           <Route path="/tools" element={<ResearchTools />} />
@@ -93,21 +104,25 @@ function Layout() {
           <Route path="/map" element={<MapView />} />
           <Route path="/scripts" element={<Scripts />} />
           <Route path="/stats" element={<Stats />} />
-          <Route path="/concordance" element={<Concordance />} />
-          <Route path="/corpus" element={<Concordance />} />
-          <Route path="/morphology" element={<Morphology />} />
           <Route path="/compare" element={<Compare />} />
           <Route path="/bibliography" element={<Bibliography />} />
           <Route path="/glossary" element={<Glossary />} />
           <Route path="/recommended-words" element={<RecommendedWords />} />
-          <Route path="/frequent-words" element={<FrequentWords />} />
-          <Route path="/submit" element={<Submit />} />
           <Route path="/about" element={<About />} />
+          <Route element={<RequireAuth />}>
+            <Route path="/saved" element={<PersonalLibrary />} />
+            <Route path="/submit" element={<Submit />} />
+            <Route path="/quality" element={<CorpusQuality />} />
+            <Route path="/concordance" element={<Concordance />} />
+            <Route path="/corpus" element={<Concordance />} />
+            <Route path="/morphology" element={<Morphology />} />
+            <Route path="/frequent-words" element={<FrequentWords />} />
           </Route>
           <Route path="/login" element={<Login />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         </Suspense>
+        </PageFrame>
         </ErrorBoundary>
       </main>
       <Footer />

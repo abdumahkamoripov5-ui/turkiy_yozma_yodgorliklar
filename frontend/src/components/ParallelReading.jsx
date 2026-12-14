@@ -41,14 +41,14 @@ function WordExplanation({ word }) {
 }
 
 export default function ParallelReading({ monument }) {
-  const { t } = useApp()
+  const { t, user } = useApp()
   const c = useCopy()
   const [active, setActive] = useState(null)
   const [selection, setSelection] = useState(null)
   const [copied, setCopied] = useState(null)
   const [copyError, setCopyError] = useState(false)
   const workspace = useWorkspace()
-  const variants = useRemote(`/research/variants/?monument=${monument.id}`)
+  const variants = useRemote(user ? `/research/variants/?monument=${monument.id}` : null)
   const restored = useRef(null)
   const reading = monument.reading || { alignment: 'unavailable', lines: [] }
   useEffect(() => {
@@ -107,7 +107,7 @@ export default function ParallelReading({ monument }) {
           {variants.data?.results.some(row => row.position === line.position) && <details className="reading-variants"><summary>{c('Ilmiy oʻqilish variantlari', 'Научные варианты чтения', 'Scholarly reading variants')}</summary>{variants.data.results.filter(row => row.position === line.position).map(row => <article key={row.id}><strong>{row.scholar}</strong><p dir="auto">{row.reading}</p>{row.translation && <p>{row.translation}</p>}<small>{row.source}</small>{row.note && <p>{row.note}</p>}<span className="meros-meta">{row.certainty === 'certain' ? c('Aniq', 'Уверенное', 'Certain') : row.certainty === 'restored' ? c('Tiklangan', 'Восстановлено', 'Restored') : c('Noaniq', 'Неуверенное', 'Uncertain')}</span></article>)}</details>}
           <SaveButton item={{ key: `line-${monument.id}-${line.position}`, title: `${monument.title} · ${line.label || line.position}`, to: `/monuments?monument=${monument.id}#line-${line.position}`, type: 'line' }} />
           <LineNote monument={monument} line={line} />
-          <EditorialSuggestion line={line} />
+          {user && <EditorialSuggestion line={line} />}
           <button className="btn btn-ghost" onClick={() => copyLine(line)}>{copied === line.position ? c('✓ Nusxalandi', '✓ Скопировано', '✓ Copied') : c('Satr havolasi va iqtibosni nusxalash', 'Копировать ссылку и цитату строки', 'Copy line link and citation')}</button>
         </article>) : <div className="reading-columns reading-unaligned">{columns.map(([field, label]) => <div key={field} className="reading-cell">
           <h4>{label}</h4><div dir="auto">{field === 'original' ? monument.full_text || '—'

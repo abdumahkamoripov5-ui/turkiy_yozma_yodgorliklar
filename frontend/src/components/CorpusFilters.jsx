@@ -1,13 +1,18 @@
+import { Link } from 'react-router-dom'
 import { useRemote } from '../mvp/api'
 import { useCopy } from '../mvp/copy'
+import { useApp } from '../context/AppContext'
 
 export default function CorpusFilters({ value, onChange }) {
   const c = useCopy()
-  const options = useRemote('/research/options/')
+  const { user } = useApp()
+  // Filtr roʻyxatlari tadqiqot API'sidan keladi va faqat aʼzolarga ochiq.
+  const options = useRemote(user ? '/research/options/' : null)
   const set = (key, next) => onChange({ ...value, [key]: next })
   const selected = (value.monuments || '').split(',').filter(Boolean)
   return <details className="corpus-filters">
     <summary>{c('Korpusni tanlash va filtrlar', 'Выбор корпуса и фильтры', 'Corpus selection and filters')}{selected.length ? ` · ${selected.length}` : ''}</summary>
+    {!user && <p className="corpus-filter-gate">{c('Yozuv, janr va yodgorlik roʻyxatlari hisobga kirgach yuklanadi.', 'Списки письменностей, жанров и памятников загрузятся после входа.', 'Script, genre and monument lists load after you sign in.')} <Link to="/login">{c('Kirish', 'Войти', 'Sign in')} ↗</Link></p>}
     {options.error && <p role="alert">{c('Filtrlar yuklanmadi.', 'Фильтры не загрузились.', 'Filters could not load.')} <button type="button" onClick={options.reload}>{c('Qayta urinish', 'Повторить', 'Retry')}</button></p>}
     <div className="corpus-filter-grid">
       <label>{c('Yozuv turi', 'Письменность', 'Script')}<select value={value.script || ''} onChange={e => set('script', e.target.value)}><option value="">{c('Barchasi', 'Все', 'All')}</option>{options.data?.scripts.map(row => <option key={row.value} value={row.value}>{row.label}</option>)}</select></label>

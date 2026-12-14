@@ -12,14 +12,17 @@ class MembershipTests(TestCase):
         self.api = APIClient()
         self.user = get_user_model().objects.create_user('member', password='a-strong-password-7842')
 
-    def test_anonymous_cannot_bypass_frontend_gate(self):
+    def test_guest_reads_published_content_without_account(self):
+        # TZ 2-bo'lim: ochiq o'qish va tomosha uchun akkaunt majburiy emas.
         for path in ['monuments/', 'monuments/featured/', 'words/', 'words/lookup/?q=el',
                      'monuments/stats/', 'monuments/concordance/?q=el',
-                     'polls/', 'sources/', 'export/?format=json']:
-            self.assertEqual(self.api.get('/api/v2/' + path).status_code, 401, path)
+                     'polls/', 'sources/']:
+            self.assertEqual(self.api.get('/api/v2/' + path).status_code, 200, path)
+        # Eksport va taklif yuborish esa himoyalangan qoladi.
+        self.assertEqual(self.api.get('/api/v2/export/?format=json').status_code, 401)
         self.assertEqual(self.api.post('/api/v2/submit/', {}).status_code, 401)
 
-    def test_all_content_requires_membership_even_with_queries_or_ids(self):
+    def test_guest_reads_only_published_records(self):
         monuments = []
         words = []
         for index in range(6):
@@ -28,21 +31,20 @@ class MembershipTests(TestCase):
                 status='Chop etilgan'))
             words.append(WordEntry.objects.create(word=f'word{index}', meaning='Test',
                                                    source='Edition', published=True))
+        Monument.objects.create(title='Qoralama', year=705, location='Test', script='koktürk',
+                                category='bitiglar', description='Test', status='Qoralama')
+        WordEntry.objects.create(word='yashirin', meaning='Qoralama', source='Edition', published=False)
         for resource in ['monuments', 'words']:
             response = self.api.get(f'/api/v2/{resource}/?page_size=200&ordering=-id&include_drafts=1')
-            self.assertEqual(response.status_code, 401)
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.data['count'], 6)
         for path in ['monuments/featured/', f'monuments/{monuments[0].pk}/',
                      f'monuments/{monuments[-1].pk}/', f'words/{words[-1].pk}/',
                      'words/lookup/?q=word5', 'monuments/?search=Monument%205']:
-            self.assertEqual(self.api.get('/api/v2/' + path).status_code, 401, path)
-        self.api.force_authenticate(self.user)
-        self.assertEqual(self.api.get('/api/v2/monuments/').data['count'], 6)
-        self.assertEqual(self.api.get('/api/v2/words/').data['count'], 6)
-        self.assertEqual(self.api.get(f'/api/v2/monuments/{monuments[-1].pk}/').status_code, 200)
-        self.assertEqual(self.api.get(f'/api/v2/words/{words[-1].pk}/').status_code, 200)
+            self.assertEqual(self.api.get('/api/v2/' + path).status_code, 200, path)
         self.assertEqual(len(self.api.get('/api/v2/words/lookup/?q=word5').data['results']), 1)
 
-    def test_public_occurrences_do_not_reveal_members_only_monuments(self):
+    def test_guest_public_occurrences_hide_drafts(self):
         monuments = [Monument.objects.create(title=f'Monument {index}', year=700 + index,
                     location='Test', script='koktürk', category='bitiglar', description='Test',
                     status='Chop etilgan') for index in range(4)]
@@ -51,14 +53,12 @@ class MembershipTests(TestCase):
                                         source='Edition', published=True)
         word = WordEntry.objects.create(word='el', meaning='People', source='Edition', published=True)
         url = f'/api/v2/words/{word.pk}/occurrences/'
-        self.assertEqual(self.api.get(url).status_code, 401)
-        self.api.force_authenticate(self.user)
         self.assertEqual(len(self.api.get(url).data['results']), 4)
 
-    def test_phase_two_endpoints_are_not_exposed(self):
-        self.api.force_authenticate(self.user)
+    def test_library_and_lesson_endpoints_are_public(self):
+        # TZ F04/F05: kitobxona va video darslar akkauntsiz ochiladi.
         for name in ['books', 'lessons', 'research']:
-            self.assertEqual(self.api.get(f'/api/v2/{name}/').status_code, 404)
+            self.assertEqual(self.api.get(f'/api/v2/{name}/').status_code, 200, name)
 
     def test_registration_unlocks_content_and_records_usage_without_query(self):
         response = self.api.post('/api/v2/auth/register/', {

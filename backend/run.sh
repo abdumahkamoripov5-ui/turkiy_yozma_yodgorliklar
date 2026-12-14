@@ -65,6 +65,7 @@ if [ "$COUNT" = "0" ] || [ -z "$COUNT" ]; then
 else
     echo -e "${GREEN}✓  Bazada ${COUNT} ta yodgorlik mavjud${NC}"
 fi
+"$PY" manage.py seed_military_terms 2>&1 | tail -1
 
 # ── 6. Superuser ──────────────────────────────────────────────────────────────
 # Parol: DJANGO_SUPERUSER_PASSWORD (env) yoki tasodifiy — kodda hech qachon qattiq yozilmaydi.

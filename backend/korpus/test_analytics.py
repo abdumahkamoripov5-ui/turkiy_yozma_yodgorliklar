@@ -61,6 +61,12 @@ class AnalyticsTrackingTests(TestCase):
         self.assertEqual(PageView.objects.get(page='words').user, self.member)
         self.assertFalse(UserActivity.objects.exists(), 'Tracking endpoint must not log itself as feature usage')
 
+    def test_member_research_pages_are_tracked(self):
+        self.api.force_authenticate(self.member)
+        for page in ('morphology', 'concordance', 'quality'):
+            with self.subTest(page=page):
+                self.assertEqual(self.event(page).status_code, 204)
+
     def test_staff_and_basic_bots_do_not_add_traffic(self):
         self.api.credentials(HTTP_USER_AGENT='ExampleCrawlerBot/1.0')
         self.assertEqual(self.event().status_code, 204)

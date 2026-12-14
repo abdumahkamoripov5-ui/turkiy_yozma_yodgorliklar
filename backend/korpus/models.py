@@ -337,6 +337,7 @@ class SiteSettings(models.Model):
 
 from .mvp_models import (  # noqa: E402,F401
     Book, WordEntry, MediaLesson, WordPoll, PollOption, PollVote, ResearchWork, SourceLink,
+    AccountProfile, Notification, Subscription, LearningProgress, CorpusSource,
 )
 from .research_models import EditorialSuggestion, ResearchItem, WordForm, ReadingVariant  # noqa: E402,F401
 from .translation_models import InterfaceTranslation  # noqa: E402,F401

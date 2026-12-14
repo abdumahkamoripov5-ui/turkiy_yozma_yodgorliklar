@@ -10,7 +10,7 @@ from django.template.response import TemplateResponse
 from django.urls import path
 from django.utils.html import format_html
 
-from .models import Book, WordEntry, MediaLesson, WordPoll, PollOption, PollVote, ResearchWork, SourceLink
+from .models import Book, WordEntry, MediaLesson, WordPoll, PollOption, PollVote, ResearchWork, SourceLink, CorpusSource
 from .admin_forms import WordAdminForm
 from .scientific_review import ScientificReviewMixin, approve_scientific_content
 
@@ -221,3 +221,17 @@ class ResearchAdmin(admin.ModelAdmin):
 @admin.register(SourceLink)
 class SourceAdmin(admin.ModelAdmin):
     list_display = ['title', 'url', 'published']
+
+
+@admin.register(CorpusSource)
+class CorpusSourceAdmin(admin.ModelAdmin):
+    list_display = ['name', 'organization', 'kind', 'access', 'status', 'enabled', 'entry_count', 'last_synced_at']
+    list_filter = ['kind', 'access', 'status', 'enabled']
+    search_fields = ['name', 'organization', 'slug', 'language']
+    prepopulated_fields = {'slug': ('name',)}
+    readonly_fields = ['entry_count', 'last_synced_at', 'created_at', 'updated_at']
+    fieldsets = (
+        ('Manba', {'fields': ('name', 'slug', 'organization', 'url', 'api_url')}),
+        ('Ulanish', {'fields': ('kind', 'language', 'access', 'license', 'enabled', 'status', 'notes')}),
+        ('Sinxronlash holati', {'fields': ('entry_count', 'last_synced_at', 'created_at', 'updated_at')}),
+    )

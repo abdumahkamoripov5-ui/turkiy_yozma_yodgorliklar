@@ -29,6 +29,7 @@ def prepare():
         call_command('seed_data')
         Monument.objects.all().update(views=0)
     call_command('seed_mvp')
+    call_command('seed_military_terms')
     local = ROOT / '.local'
     local.mkdir(exist_ok=True)
     User = get_user_model()

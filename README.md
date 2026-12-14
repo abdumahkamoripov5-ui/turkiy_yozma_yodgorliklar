@@ -37,6 +37,28 @@ VII–XI asrlardagi turkiy yozma yodgorliklarning elektron korpusi. Orxun, Yenis
 - Eksport: JSON · CSV · TEI-XML
 - Foydalanuvchi taklif yuborishi (rasm/hujjat bilan) va admin moderatsiyasi
 - Admin panel (`/django-admin/`) — yodgorliklar, takliflar, kirish tarixi
+- Tashqi lug'at/korpus manbalari: TDK, TÜRKSOY, Türk Akademisi, OTS, Wikidata, Vikilug'at, TNC
+- Diakritikaga sezgir bo'lmagan qidiruv: `gok` → `gök`, `kagan` → `қаған`, `tangri` → `täŋri`
+
+## Tashqi korpus manbalari
+
+Manbalar `CorpusSource` jadvalida saqlanadi va `/api/v2/corpus-sources/` orqali
+ommaviy ko'rsatiladi (`/app/sources` sahifasi). Har bir yozuv manba, litsenziya va
+`provenance` bilan saqlanadi; import qilingan yozuvlar `status='external'` bo'ladi.
+
+```bash
+cd backend
+python manage.py seed_corpus_sources          # 7 manbani ro'yxatga oladi
+python manage.py sync_tdk_lexicon kağan ordu --publish --delay 1
+python manage.py import_corpus_lexicon --source turk-akademisi --path eksport.json
+python manage.py rebuild_search_fold          # normalizatsiya qoidalari o'zgarganda
+```
+
+- TDK rasmiy ochiq API e'lon qilmagan; `sozluk.gov.tr/gts` ommaviy JSON qaytaradi,
+  shuning uchun sinxronlash so'rovlar orasida pauza saqlaydi.
+- TÜRKSOY, Türk Akademisi, OTS va TNC uchun ommaviy API yo'q — yozma ruxsat
+  asosida olingan JSON/CSV eksportlari import qilinadi (skreyping qilinmaydi).
+- Manba va litsenziyani tekshirmasdan matnlarni qayta nashr qilmang.
 
 ## Ishga tushirish (Ubuntu / Linux)
 

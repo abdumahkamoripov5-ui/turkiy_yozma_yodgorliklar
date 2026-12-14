@@ -6,7 +6,7 @@ import api from '../api'
 const recorded=new Set()
 const pages=new Set(['explore','monuments','words','tools','polls','saved','sources','timeline','map',
   'scripts','stats','concordance','compare','bibliography','glossary','recommended-words',
-  'frequent-words','submit','about','corpus','morphology'])
+  'frequent-words','submit','about','morphology','quality'])
 
 export default function UsageTracker() {
   const location=useLocation()
@@ -14,9 +14,10 @@ export default function UsageTracker() {
   useEffect(()=>{
     if(user?.is_staff)return undefined
     const route=location.pathname.split('/').filter(Boolean)[0]
+    const canonical=route==='corpus'?'concordance':route
     const page=!route?'home':route==='login'
       ? new URLSearchParams(location.search).get('mode')==='register'?'register':'login'
-      : pages.has(route)&&user?route:null
+      : pages.has(canonical)&&user?canonical:null
     if(!page)return undefined
     const key=`${location.key}:${page}:${user?.username||'guest'}`
     const send=()=>{

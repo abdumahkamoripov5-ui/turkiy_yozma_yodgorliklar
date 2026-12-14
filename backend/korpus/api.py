@@ -101,8 +101,9 @@ class MonumentViewSet(viewsets.ModelViewSet):
         return filtered_monuments(self.request.query_params)
 
     def get_permissions(self):
+        # TZ: ochiq o'qish va qidiruv uchun akkaunt majburiy emas. Faqat o'zgartirish admin uchun.
         if self.action in ('list', 'retrieve', 'featured', 'stats', 'concordance', 'word_frequency'):
-            return [permissions.IsAuthenticated()]
+            return [permissions.AllowAny()]
         return [permissions.IsAdminUser()]
 
     def retrieve(self, request, *args, **kwargs):
