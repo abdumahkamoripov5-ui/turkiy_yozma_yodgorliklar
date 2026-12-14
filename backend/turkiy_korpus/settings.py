@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     'rest_framework_simplejwt.token_blacklist',  # eski refresh tokenlarni bekor qilish
     'django_filters',
     'corsheaders',
+    'drf_spectacular',
     # Local
     'korpus',
 ]
@@ -192,6 +193,30 @@ if PRIVATE_UPLOADS_PERSISTENT:
 
 REACT_BUILD_DIR = BASE_DIR.parent / 'frontend' / 'dist'
 
+# Ochiq sayt manzili (canonical, sitemap). Bo'sh bo'lsa so'rov hostidan olinadi.
+PUBLIC_SITE_URL = os.environ.get('PUBLIC_SITE_URL', '')
+
+# OpenAPI tavsifi (TZ 5-bo'lim)
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'Turkiy Meros API',
+    'DESCRIPTION': (
+        'Turkiy yozma meros platformasi ochiq API-si. Ochiq endpointlar faqat '
+        'nashr qilingan yozuvlarni qaytaradi; shaxsiy endpointlar JWT talab qiladi.'
+    ),
+    'VERSION': '2.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,
+    'COMPONENT_SPLIT_REQUEST': True,
+    'SORT_OPERATIONS': False,
+    'TAGS': [
+        {'name': 'monuments', 'description': 'Yodgorliklar, satrlar va konkordans'},
+        {'name': 'words', 'description': 'Tarixiy lugʻat va soʻz bogʻlanishlari'},
+        {'name': 'library', 'description': 'Elektron kutubxona'},
+        {'name': 'lessons', 'description': 'Video darslar'},
+        {'name': 'research', 'description': 'Ilmiy ishlar va tadqiqot vositalari'},
+        {'name': 'auth', 'description': 'Roʻyxatdan oʻtish va tokenlar'},
+    ],
+}
+
 # Bosh sahifa (/) shu manzilga yo'naltiriladi: lokalda /app/, Render'da Vercel sayti
 FRONTEND_URL = os.environ.get('FRONTEND_URL', '/app/')
 
@@ -245,6 +270,7 @@ REST_FRAMEWORK = {
     # korpus.pagination — ?page_size= parametrini qabul qiladi (maks. 200)
     'DEFAULT_PAGINATION_CLASS': 'korpus.pagination.StandardPagination',
     'PAGE_SIZE': 20,
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
     'DEFAULT_RENDERER_CLASSES': [
         'rest_framework.renderers.JSONRenderer',
     ],

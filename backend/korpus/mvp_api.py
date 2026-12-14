@@ -1,13 +1,20 @@
 import os
+from urllib.parse import quote
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.contrib.auth.password_validation import validate_password
+from django.contrib.auth.tokens import default_token_generator
+from django.core import signing
 from django.core.exceptions import ValidationError as DjangoValidationError
+from django.core.mail import send_mail
 from django.db import IntegrityError, transaction, connection
-from django.db.models import Count
+from django.db.models import Count, Q, Case, When, IntegerField
 from django.http import FileResponse
 from django.shortcuts import get_object_or_404
+from django.utils import timezone
+from django.utils.encoding import force_bytes
+from django.utils.http import urlsafe_base64_encode, urlsafe_base64_decode
 from rest_framework import serializers, permissions, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.exceptions import ValidationError
@@ -15,7 +22,9 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from .models import Book, WordEntry, MediaLesson, WordPoll, PollOption, PollVote, ResearchWork, SourceLink
+from .models import (Book, Monument, WordEntry, MediaLesson, WordPoll, PollOption,
+                     PollVote, ResearchWork, SourceLink, AccountProfile, Notification,
+                     Subscription, LearningProgress, CorpusSource)
 from .throttling import ScopedRateThrottle
 from .demo_audio import demo_audio_url
 
@@ -110,7 +119,8 @@ class PollSerializer(serializers.ModelSerializer):
 
 
 class PublicReadOnlyViewSet(viewsets.ReadOnlyModelViewSet):
-    permission_classes = [permissions.IsAuthenticated]
+    """Ommaviy, faqat nashr qilingan kontent — akkauntsiz o'qish uchun ochiq."""
+    permission_classes = [permissions.AllowAny]
     search_fields = ['title', 'description']
 
 
@@ -130,7 +140,8 @@ class BookViewSet(PublicReadOnlyViewSet):
 class WordViewSet(PublicReadOnlyViewSet):
     queryset = WordEntry.objects.filter(published=True)
     serializer_class = WordSerializer
-    search_fields = ['word', 'meaning', 'example']
+    search_fields = ['word', 'meaning', 'example', 'search_fold']
+    filterset_fields = ['status', 'monument']
     throttle_scope = 'search'
 
     def get_queryset(self):
@@ -341,8 +352,485 @@ class SourceSerializer(serializers.ModelSerializer):
 
 
 class SourceViewSet(PublicReadOnlyViewSet):
-    queryset = SourceLink.objects.filter(published=True)
+    queryset = SourceLink.objects.filter(published=True).order_by('title')
     serializer_class = SourceSerializer
+
+
+class CorpusSourceSerializer(serializers.ModelSerializer):
+    access_label = serializers.CharField(source='get_access_display', read_only=True)
+    kind_label = serializers.CharField(source='get_kind_display', read_only=True)
+    status_label = serializers.CharField(source='get_status_display', read_only=True)
+
+    class Meta:
+        model = CorpusSource
+        fields = [
+            'id', 'slug', 'name', 'organization', 'url', 'api_url', 'kind', 'kind_label',
+            'language', 'license', 'access', 'access_label', 'enabled', 'status',
+            'status_label', 'entry_count', 'last_synced_at', 'updated_at',
+        ]
+
+
+class CorpusSourceViewSet(PublicReadOnlyViewSet):
+    """Tashqi lugʻat/korpus manbalari (TDK, TÜRKSOY, Türk Akademisi va boshqalar)."""
+    queryset = CorpusSource.objects.filter(enabled=True)
+    serializer_class = CorpusSourceSerializer
+    filterset_fields = ['access', 'kind', 'status']
+    ordering_fields = ['name', 'entry_count', 'last_synced_at']
+    search_fields = ['name', 'organization', 'language']
+
+
+APOSTROPHES = ("ʻ", "ʼ", "‘", "’", "'", "`")
+
+
+def query_variants(value):
+    """O'zbek apostrofi variantlarini tenglashtiradi: o' / oʻ / o‘ bir xil qidiriladi."""
+    value = ' '.join(value.split())[:150]
+    variants = [value]
+    for char in APOSTROPHES:
+        if char in value:
+            for alternate in APOSTROPHES:
+                if alternate != char:
+                    variants.append(value.replace(char, alternate))
+    return list(dict.fromkeys(variants))
+
+
+def search_q(variants, fields):
+    clause = Q()
+    for variant in variants:
+        for field in fields:
+            clause |= Q(**{f'{field}__icontains': variant})
+    return clause
+
+
+def snippet(text, variants, limit=190):
+    text = ' '.join((text or '').split())
+    if not text:
+        return ''
+    lowered = text.lower()
+    for variant in variants:
+        index = lowered.find(variant.lower())
+        if index > 40:
+            text = '…' + text[index - 30:]
+            break
+        if index >= 0:
+            break
+    return text[:limit] + ('…' if len(text) > limit else '')
+
+
+class UnifiedSearchView(APIView):
+    """F01 — yodgorlik, lug'at, kitob, dars va ilmiy ishlar bo'yicha yagona qidiruv.
+
+    Filtrlar URL orqali beriladi (type, year_min, year_max, language, script,
+    topic, age, sort) va natijalar serverda sahifalanadi.
+    """
+    permission_classes = [permissions.AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'search'
+
+    SCAN_LIMIT = 300
+    DEFAULT_PAGE_SIZE = 20
+    MAX_PAGE_SIZE = 100
+
+    def get(self, request):
+        raw = (request.query_params.get('q') or '').strip()
+        params = request.query_params
+        wanted = (params.get('type') or 'all').strip()
+        year_min = self._int(params.get('year_min'))
+        year_max = self._int(params.get('year_max'))
+        language = (params.get('language') or '').strip()
+        script = (params.get('script') or '').strip()
+        topic = (params.get('topic') or '').strip()
+        age = (params.get('age') or '').strip()
+        sort = (params.get('sort') or 'relevance').strip()
+        page = max(1, self._int(params.get('page')) or 1)
+        page_size = min(self.MAX_PAGE_SIZE,
+                        max(1, self._int(params.get('page_size')) or self.DEFAULT_PAGE_SIZE))
+
+        empty_groups = {kind: 0 for kind in
+                        ('monument', 'word', 'book', 'lesson', 'work')}
+        if not raw:
+            return Response({'query': '', 'count': 0, 'results': [], 'groups': empty_groups,
+                             'page': 1, 'pages': 0, 'page_size': page_size,
+                             'facets': self._facets()})
+
+        variants = query_variants(raw)
+        ordered = ('monument', 'word', 'book', 'lesson', 'work')
+        found = {kind: [] for kind in ordered}
+        totals = {kind: 0 for kind in ordered}
+
+        def allowed(kind):
+            return wanted in ('all', kind, f'{kind}s')
+
+        if allowed('monument'):
+            qs = Monument.objects.filter(status='Chop etilgan').filter(
+                search_q(variants, ['title', 'title_original', 'description', 'full_text',
+                                    'transliteration', 'translation', 'location']))
+            if year_min is not None:
+                qs = qs.filter(year__gte=year_min)
+            if year_max is not None:
+                qs = qs.filter(year__lte=year_max)
+            if language:
+                qs = qs.filter(language__icontains=language)
+            if script:
+                qs = qs.filter(script=script)
+            if topic:
+                qs = qs.filter(category=topic)
+            totals['monument'] = qs.count()
+            qs = self._order(qs, sort, {'title': 'title', 'newest': '-year',
+                                        'oldest': 'year', 'relevance': 'year'})
+            found['monument'] = [{
+                'type': 'monument', 'id': obj.pk, 'title': obj.title,
+                'snippet': snippet(obj.description or obj.translation or obj.transliteration
+                                   or obj.full_text, variants),
+                'url': f'/monuments?search={quote(obj.title)}',
+                'meta': f'{obj.year} · {obj.location}'.strip(' ·'),
+            } for obj in qs[:self.SCAN_LIMIT]]
+
+        if allowed('word'):
+            qs = WordEntry.objects.filter(published=True).filter(
+                search_q(variants, ['word', 'meaning', 'example', 'pronunciation', 'search_fold']))
+            if language:
+                qs = qs.filter(Q(word__icontains=language) | Q(meaning__icontains=language))
+            totals['word'] = qs.count()
+            # To'g'ridan-to'g'ri so'z shakli mos kelgan yozuvlar birinchi turadi.
+            head = Q()
+            for variant in variants:
+                head |= Q(word__icontains=variant)
+            qs = self._order(qs, sort, {'title': 'word', 'newest': '-id',
+                                        'oldest': 'id', 'relevance': 'word'})
+            if sort == 'relevance':
+                qs = qs.annotate(_head=Case(When(head, then=0), default=1,
+                                            output_field=IntegerField())).order_by('_head', 'word', 'pk')
+            found['word'] = [{
+                'type': 'word', 'id': obj.pk, 'title': obj.word,
+                'snippet': snippet(' — '.join(part for part in (obj.meaning, obj.example) if part), variants),
+                'url': f'/words/{obj.pk}',
+                'meta': obj.get_status_display() if hasattr(obj, 'get_status_display') else 'Lugʻat',
+            } for obj in qs[:self.SCAN_LIMIT]]
+
+        if allowed('book'):
+            qs = Book.objects.filter(published=True).filter(
+                search_q(variants, ['title', 'author', 'description', 'source']))
+            if language:
+                qs = qs.filter(language__icontains=language)
+            totals['book'] = qs.count()
+            qs = self._order(qs, sort, {'title': 'title', 'newest': '-created_at',
+                                        'oldest': 'created_at', 'relevance': '-created_at'})
+            found['book'] = [{
+                'type': 'book', 'id': obj.pk, 'title': obj.title,
+                'snippet': snippet(obj.description, variants),
+                'url': f'/library/{obj.pk}',
+                'meta': ' · '.join(part for part in (obj.author, obj.language) if part),
+            } for obj in qs[:self.SCAN_LIMIT]]
+
+        if allowed('lesson'):
+            qs = MediaLesson.objects.filter(published=True).filter(
+                search_q(variants, ['title', 'description', 'transcript', 'series']))
+            if age:
+                qs = qs.filter(audience=age)
+            totals['lesson'] = qs.count()
+            qs = self._order(qs, sort, {'title': 'title', 'newest': '-id',
+                                        'oldest': 'id', 'relevance': 'series'})
+            found['lesson'] = [{
+                'type': 'lesson', 'id': obj.pk, 'title': obj.title,
+                'snippet': snippet(obj.description or obj.transcript, variants),
+                'url': f'/learn/{obj.pk}',
+                'meta': ' · '.join(part for part in (
+                    obj.get_audience_display() if hasattr(obj, 'get_audience_display') else '',
+                    f'{obj.episode}-qism' if obj.episode else '') if part),
+            } for obj in qs[:self.SCAN_LIMIT]]
+
+        if allowed('work'):
+            qs = ResearchWork.objects.filter(status='approved').filter(
+                search_q(variants, ['title', 'abstract', 'author', 'institution']))
+            if topic:
+                qs = qs.filter(kind=topic)
+            totals['work'] = qs.count()
+            qs = self._order(qs, sort, {'title': 'title', 'newest': '-created_at',
+                                        'oldest': 'created_at', 'relevance': '-created_at'})
+            found['work'] = [{
+                'type': 'work', 'id': obj.pk, 'title': obj.title,
+                'snippet': snippet(obj.abstract, variants),
+                'url': '/research',
+                'meta': ' · '.join(part for part in (obj.author, obj.institution) if part),
+            } for obj in qs[:self.SCAN_LIMIT]]
+
+        merged = [item for kind in ordered for item in found[kind]]
+        total = sum(totals.values())
+        start = (page - 1) * page_size
+        return Response({
+            'query': raw,
+            'count': total,
+            'results': merged[start:start + page_size],
+            'groups': totals,
+            'page': page,
+            'pages': (total + page_size - 1) // page_size,
+            'page_size': page_size,
+            'facets': self._facets(),
+        })
+
+    @staticmethod
+    def _order(queryset, sort, fields):
+        field = fields.get(sort, fields['relevance'])
+        return queryset.order_by(field, 'pk')
+
+    @staticmethod
+    def _facets():
+        return {
+            'languages': sorted({value for value in
+                                 Monument.objects.filter(status='Chop etilgan')
+                                 .values_list('language', flat=True) if value}),
+            'scripts': [{'value': key, 'label': label}
+                        for key, label in Monument.SCRIPT_CHOICES],
+            'topics': [{'value': key, 'label': label}
+                       for key, label in Monument.CATEGORY_CHOICES],
+            'ages': [{'value': 'children', 'label': '7–12 yosh'},
+                     {'value': 'teens', 'label': '12–18 yosh'}],
+        }
+
+    @staticmethod
+    def _int(value):
+        try:
+            return int(value)
+        except (TypeError, ValueError):
+            return None
+
+
+def frontend_link(request, path):
+    """Frontend sahifasiga mutlaq havola (email xatlari uchun)."""
+    configured = (getattr(settings, 'PUBLIC_SITE_URL', '') or '').strip()
+    base = configured.rstrip('/') if configured else request.build_absolute_uri('/app').rstrip('/')
+    return f"{base}/{path.lstrip('/')}"
+
+
+def send_verification_email(request, user):
+    profile, _ = AccountProfile.objects.get_or_create(user=user)
+    if not user.email or profile.email_verified:
+        return False
+    token = signing.dumps({'uid': user.pk}, salt='meros-email-verify')
+    link = frontend_link(request, f'verify-email?token={quote(token)}')
+    send_mail(
+        'Turkiy Meros — pochtani tasdiqlang',
+        'Assalomu alaykum!\n\n'
+        'Turkiy Meros hisobingizni faollashtirish uchun quyidagi havolani oching:\n'
+        f'{link}\n\n'
+        'Havola 72 soat amal qiladi. Agar roʻyxatdan oʻtmagan boʻlsangiz, xatni eʼtiborsiz qoldiring.',
+        getattr(settings, 'DEFAULT_FROM_EMAIL', 'noreply@turkiy-koros.uz'),
+        [user.email],
+        fail_silently=True,
+    )
+    return True
+
+
+def send_password_reset_email(request, user):
+    uid = urlsafe_base64_encode(force_bytes(user.pk))
+    token = default_token_generator.make_token(user)
+    link = frontend_link(request, f'reset-password?uid={uid}&token={token}')
+    send_mail(
+        'Turkiy Meros — parolni tiklash',
+        'Assalomu alaykum!\n\n'
+        'Parolni tiklash uchun quyidagi havolani oching:\n'
+        f'{link}\n\n'
+        'Havola bir marta ishlaydi. Agar soʻrov sizdan boʻlmasa, xatni eʼtiborsiz qoldiring.',
+        getattr(settings, 'DEFAULT_FROM_EMAIL', 'noreply@turkiy-koros.uz'),
+        [user.email],
+        fail_silently=True,
+    )
+
+
+class AccountProfileSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = AccountProfile
+        fields = ['email_verified', 'age_group', 'interests', 'languages']
+
+
+class NotificationSerializer(serializers.ModelSerializer):
+    read = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Notification
+        fields = ['id', 'kind', 'title', 'body', 'url', 'read', 'read_at', 'created_at']
+
+    def get_read(self, obj):
+        return obj.read_at is not None
+
+
+class SubscriptionSerializer(serializers.ModelSerializer):
+    kind_label = serializers.CharField(source='get_kind_display', read_only=True)
+
+    class Meta:
+        model = Subscription
+        fields = ['id', 'kind', 'kind_label', 'value', 'created_at']
+        read_only_fields = ['id', 'created_at']
+
+
+class ProgressSerializer(serializers.ModelSerializer):
+    kind_label = serializers.CharField(source='get_kind_display', read_only=True)
+
+    class Meta:
+        model = LearningProgress
+        fields = ['id', 'kind', 'kind_label', 'target', 'position', 'completed', 'updated_at']
+        read_only_fields = ['id', 'updated_at']
+
+
+class AccountView(APIView):
+    """F08 — shaxsiy kabinet: profil, qiziqishlar va hisob holati."""
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get(self, request):
+        profile, _ = AccountProfile.objects.get_or_create(user=request.user)
+        return Response({
+            'username': request.user.get_username(),
+            'email': request.user.email,
+            'is_staff': request.user.is_staff,
+            'date_joined': request.user.date_joined,
+            'profile': AccountProfileSerializer(profile).data,
+            'notifications_unread': Notification.objects.filter(
+                user=request.user, read_at__isnull=True).count(),
+            'saved_items': request.user.research_items.count() if hasattr(request.user, 'research_items') else 0,
+            'progress_items': LearningProgress.objects.filter(user=request.user).count(),
+            'subscriptions': Subscription.objects.filter(user=request.user).count(),
+        })
+
+    def patch(self, request):
+        profile, _ = AccountProfile.objects.get_or_create(user=request.user)
+        serializer = AccountProfileSerializer(profile, data=request.data, partial=True)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(serializer.data)
+
+
+class VerifyEmailView(APIView):
+    permission_classes = [permissions.AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'submit'
+
+    def post(self, request):
+        token = (request.data.get('token') or '').strip()
+        if not token:
+            raise ValidationError({'token': 'Tasdiqlash tokeni kerak.'})
+        try:
+            payload = signing.loads(token, salt='meros-email-verify', max_age=72 * 3600)
+        except signing.BadSignature:
+            raise ValidationError({'token': 'Havola yaroqsiz yoki muddati tugagan.'})
+        user = get_user_model().objects.filter(pk=payload.get('uid')).first()
+        if not user:
+            raise ValidationError({'token': 'Foydalanuvchi topilmadi.'})
+        profile, _ = AccountProfile.objects.get_or_create(user=user)
+        profile.email_verified = True
+        profile.save(update_fields=['email_verified', 'updated_at'])
+        return Response({'verified': True, 'username': user.get_username()})
+
+
+class SendVerificationView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'submit'
+
+    def post(self, request):
+        sent = send_verification_email(request, request.user)
+        return Response({'sent': sent})
+
+
+class PasswordResetRequestView(APIView):
+    permission_classes = [permissions.AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'submit'
+
+    def post(self, request):
+        email = (request.data.get('email') or '').strip()
+        if not email:
+            raise ValidationError({'email': 'Pochta manzili kerak.'})
+        user = get_user_model().objects.filter(email__iexact=email).first()
+        if user:
+            send_password_reset_email(request, user)
+        # Xavfsizlik: pochta mavjudligini oshkor qilmaymiz.
+        return Response({'sent': True})
+
+
+class PasswordResetConfirmView(APIView):
+    permission_classes = [permissions.AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'submit'
+
+    def post(self, request):
+        uid = request.data.get('uid') or ''
+        token = request.data.get('token') or ''
+        password = request.data.get('password') or ''
+        try:
+            user_id = urlsafe_base64_decode(uid).decode()
+            user = get_user_model().objects.get(pk=user_id)
+        except (ValueError, TypeError, OverflowError, get_user_model().DoesNotExist):
+            raise ValidationError({'token': 'Havola yaroqsiz.'})
+        if not default_token_generator.check_token(user, token):
+            raise ValidationError({'token': 'Havola yaroqsiz yoki muddati tugagan.'})
+        try:
+            validate_password(password, user)
+        except DjangoValidationError as exc:
+            raise ValidationError({'password': list(exc.messages)})
+        user.set_password(password)
+        user.save(update_fields=['password'])
+        return Response({'reset': True, 'username': user.get_username()})
+
+
+class NotificationViewSet(viewsets.ReadOnlyModelViewSet):
+    serializer_class = NotificationSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get_queryset(self):
+        return Notification.objects.filter(user=self.request.user)
+
+    @action(detail=True, methods=['post'])
+    def mark_read(self, request, pk=None):
+        notification = self.get_object()
+        notification.read_at = timezone.now()
+        notification.save(update_fields=['read_at'])
+        return Response(self.get_serializer(notification).data)
+
+    @action(detail=False, methods=['post'])
+    def mark_all_read(self, request):
+        Notification.objects.filter(user=request.user, read_at__isnull=True).update(
+            read_at=timezone.now())
+        return Response({'read': True})
+
+
+class SubscriptionViewSet(viewsets.ModelViewSet):
+    serializer_class = SubscriptionSerializer
+    permission_classes = [permissions.IsAuthenticated]
+    http_method_names = ['get', 'post', 'delete', 'head', 'options']
+
+    def get_queryset(self):
+        return Subscription.objects.filter(user=self.request.user)
+
+    def perform_create(self, serializer):
+        try:
+            # Savepoint: dublikat xatosi butun so'rov tranzaksiyasini buzmasin.
+            with transaction.atomic():
+                serializer.save(user=self.request.user)
+        except IntegrityError:
+            raise ValidationError({'detail': 'Bu obuna allaqachon mavjud.'})
+
+
+class ProgressViewSet(viewsets.ModelViewSet):
+    serializer_class = ProgressSerializer
+    permission_classes = [permissions.IsAuthenticated]
+    http_method_names = ['get', 'post', 'delete', 'head', 'options']
+
+    def get_queryset(self):
+        qs = LearningProgress.objects.filter(user=self.request.user)
+        kind = self.request.query_params.get('kind')
+        return qs.filter(kind=kind) if kind else qs
+
+    def create(self, request):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        data = serializer.validated_data
+        item, _ = LearningProgress.objects.update_or_create(
+            user=request.user, kind=data['kind'], target=data['target'],
+            defaults={'position': data.get('position') or {},
+                      'completed': data.get('completed', False)},
+        )
+        return Response(self.get_serializer(item).data, status=200)
 
 
 class RegisterSerializer(serializers.ModelSerializer):

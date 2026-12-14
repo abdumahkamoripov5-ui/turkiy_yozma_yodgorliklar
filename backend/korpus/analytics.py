@@ -6,7 +6,7 @@ from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core import signing
 from django.core.cache import cache
-from django.db import transaction
+from django.db import OperationalError, transaction
 from django.db.models import Count, Min, Q
 from django.db.models.functions import TruncDate
 from django.utils import timezone
@@ -25,6 +25,7 @@ PAGES = {
     'scripts': 'Yozuvlar', 'stats': 'Korpus statistikasi', 'concordance': 'Konkordans',
     'compare': 'Matnlarni solishtirish', 'bibliography': 'Bibliografiya', 'glossary': 'Glossariy',
     'recommended-words': 'Tavsiya soʻzlar', 'frequent-words': 'Koʻp uchraydigan soʻzlar',
+    'morphology': 'Morfologik tahlil', 'quality': 'Sifat hisoboti',
     'submit': 'Taklif yuborish', 'about': 'Loyiha haqida',
 }
 PUBLIC_PAGES = {'home', 'register', 'login'}
@@ -62,20 +63,24 @@ class PageEventView(APIView):
         visitor = cookie_uuid(request, VISITOR_COOKIE, 365 * 86400) or uuid.uuid4()
         session = cookie_uuid(request, SESSION_COOKIE, 1800)
         now = timezone.now()
-        with transaction.atomic():
-            visit = SiteVisit.objects.select_for_update().filter(session_key=session, visitor_key=visitor,
-                        last_seen__gte=now-timedelta(minutes=30)).first() if session else None
-            if visit and user and visit.user_id not in (None, user.pk):
-                visit = None
-            if visit is None:
-                visit = SiteVisit.objects.create(visitor_key=visitor, user=user)
-            else:
-                visit.last_seen = now
-                if user:
-                    visit.user = user
-                visit.save(update_fields=['last_seen', 'user'])
-            PageView.objects.get_or_create(event_key=serializer.validated_data['event_id'],
-                                          defaults={'visit': visit, 'user': user, 'page': page})
+        try:
+            with transaction.atomic():
+                visit = SiteVisit.objects.select_for_update().filter(session_key=session, visitor_key=visitor,
+                            last_seen__gte=now-timedelta(minutes=30)).first() if session else None
+                if visit and user and visit.user_id not in (None, user.pk):
+                    visit = None
+                if visit is None:
+                    visit = SiteVisit.objects.create(visitor_key=visitor, user=user)
+                else:
+                    visit.last_seen = now
+                    if user:
+                        visit.user = user
+                    visit.save(update_fields=['last_seen', 'user'])
+                PageView.objects.get_or_create(event_key=serializer.validated_data['event_id'],
+                                              defaults={'visit': visit, 'user': user, 'page': page})
+        except OperationalError:
+            # SQLite band boʻlsa ham navigatsiya toʻxtamasin; keyingi tashrifda yoziladi.
+            return Response(status=204)
         response = Response(status=204)
         for name, value, age in [(VISITOR_COOKIE, visitor, 365*86400), (SESSION_COOKIE, visit.session_key, 1800)]:
             response.set_signed_cookie(name, str(value), salt='meros-analytics', max_age=age,

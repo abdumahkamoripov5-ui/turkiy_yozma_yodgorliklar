@@ -23,17 +23,21 @@ SPA_ROUTES = [
 ]
 
 # (url, anonymous_status, authenticated_status)
-# Public content answers 200 for everyone; research and member tools answer 401 without login.
+# TZ: open reading without an account. Member-only tools still answer 401.
 API_ROUTES = [
     ('/api/v2/health/', 200, 200),
     ('/api/v2/settings/', 200, 200),
     ('/api/v2/translations/uz/', 200, 200),
-    ('/api/v2/monuments/', 401, 200),
-    ('/api/v2/monuments/featured/', 401, 200),
-    ('/api/v2/monuments/stats/', 401, 200),
-    ('/api/v2/words/', 401, 200),
-    ('/api/v2/polls/', 401, 200),
-    ('/api/v2/sources/', 401, 200),
+    ('/api/v2/search/?q=a', 200, 200),
+    ('/api/v2/monuments/', 200, 200),
+    ('/api/v2/monuments/featured/', 200, 200),
+    ('/api/v2/monuments/stats/', 200, 200),
+    ('/api/v2/words/', 200, 200),
+    ('/api/v2/books/', 200, 200),
+    ('/api/v2/lessons/', 200, 200),
+    ('/api/v2/research/', 200, 200),
+    ('/api/v2/polls/', 200, 200),
+    ('/api/v2/sources/', 200, 200),
     ('/api/v2/export/?format=json', 401, 200),
     ('/api/v2/workspace/items/', 401, 200),
     ('/api/v2/research/options/', 401, 200),

@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useWorkspace } from '../context/WorkspaceContext'
+import { useApp } from '../context/AppContext'
 import { useCopy } from '../mvp/copy'
 import kulteginPhoto from '../assets/stones/kultegin.jpg'
 import bilgePhoto from '../assets/stones/bilge-khagan.jpg'
@@ -33,6 +35,7 @@ export function FacsimileViewer({ monument, line }) {
 
 export function LineNote({ monument, line }) {
   const c = useCopy()
+  const { user } = useApp()
   const workspace = useWorkspace()
   const key = `annotation-${monument.id}-${line.position}`
   const existing = workspace.items.find(item => item.key === key)
@@ -40,6 +43,7 @@ export function LineNote({ monument, line }) {
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(false)
+  if (!user) return <div className="reading-personal-note"><Link className="meros-text-link" to="/login">{c('Shaxsiy qayd uchun kiring', 'Войдите, чтобы делать заметки', 'Sign in to keep personal notes')} ↗</Link></div>
   const submit = async event => {
     event.preventDefault(); setBusy(true); setError(false)
     try {
@@ -55,16 +59,17 @@ export function LineNote({ monument, line }) {
 
 export function ReadingProgress({ monument, position }) {
   const c = useCopy()
+  const { user } = useApp()
   const { save, loading } = useWorkspace()
   const [failed, setFailed] = useState(false)
   useEffect(() => {
-    if (loading) return undefined
+    if (!user || loading) return undefined
     const timer = setTimeout(() => {
       void save({ key: `progress-${monument.id}`, kind: 'progress', title: `${monument.title}${position ? ` · ${position}` : ''}`,
         target: `/monuments?monument=${monument.id}${position ? `#line-${position}` : ''}`,
         collection: '', payload: { position: position || 0, monument: monument.id } }).then(() => setFailed(false)).catch(() => setFailed(true))
     }, 900)
     return () => clearTimeout(timer)
-  }, [monument.id, monument.title, position, loading, save])
+  }, [monument.id, monument.title, position, loading, save, user])
   return failed ? <p role="status">{c('Oʻqish joyi hisobga saqlanmadi. Aloqani tekshiring.', 'Не удалось сохранить место чтения. Проверьте соединение.', 'Reading position could not sync. Check your connection.')}</p> : null
 }

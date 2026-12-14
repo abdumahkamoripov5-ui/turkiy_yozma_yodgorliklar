@@ -7,9 +7,11 @@ from django.views.generic import RedirectView
 from django.views.static import serve as serve_file
 from rest_framework.routers import DefaultRouter
 from rest_framework_simplejwt.views import TokenRefreshView
+from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 from korpus import api as korpus_api
 from korpus import mvp_api
 from korpus import research_api
+from korpus import seo
 from korpus.analytics import PageEventView
 from korpus import translation_api
 
@@ -17,8 +19,15 @@ from korpus import translation_api
 router = DefaultRouter()
 router.register(r'monuments', korpus_api.MonumentViewSet, basename='monument')
 router.register(r'words', mvp_api.WordViewSet, basename='word')
+router.register(r'books', mvp_api.BookViewSet, basename='book')
+router.register(r'lessons', mvp_api.LessonViewSet, basename='lesson')
+router.register(r'research', mvp_api.ResearchViewSet, basename='research-work')
 router.register(r'polls', mvp_api.PollViewSet, basename='poll')
 router.register(r'sources', mvp_api.SourceViewSet, basename='source')
+router.register(r'corpus-sources', mvp_api.CorpusSourceViewSet, basename='corpus-source')
+router.register(r'notifications', mvp_api.NotificationViewSet, basename='notification')
+router.register(r'subscriptions', mvp_api.SubscriptionViewSet, basename='subscription')
+router.register(r'progress', mvp_api.ProgressViewSet, basename='progress')
 router.register(r'workspace/items', research_api.WorkspaceViewSet, basename='workspace-item')
 
 
@@ -37,10 +46,18 @@ urlpatterns = [
     path('django-admin/', admin.site.urls),
 
     # ── REST API v2 ───────────────────────────────────────────────────────────
-    path('api/v2/', include(router.urls)),
     path('api/v2/auth/token/',         korpus_api.CustomTokenObtainPairView.as_view(), name='token-obtain'),
     path('api/v2/auth/register/', mvp_api.RegisterView.as_view(), name='register'),
+    path('api/v2/auth/verify-email/', mvp_api.VerifyEmailView.as_view(), name='verify-email'),
+    path('api/v2/auth/verify-email/send/', mvp_api.SendVerificationView.as_view(), name='send-verification'),
+    path('api/v2/auth/password-reset/', mvp_api.PasswordResetRequestView.as_view(), name='password-reset'),
+    path('api/v2/auth/password-reset/confirm/', mvp_api.PasswordResetConfirmView.as_view(), name='password-reset-confirm'),
+    path('api/v2/account/', mvp_api.AccountView.as_view(), name='account'),
+    path('api/v2/search/', mvp_api.UnifiedSearchView.as_view(), name='unified-search'),
     path('api/v2/health/', mvp_api.HealthView.as_view(), name='mvp-health'),
+    # OpenAPI tavsifi (TZ 5-bo'lim)
+    path('api/schema/', SpectacularAPIView.as_view(), name='api-schema'),
+    path('api/docs/', SpectacularSwaggerView.as_view(url_name='api-schema'), name='api-docs'),
     path('api/v2/research/search/', research_api.ResearchSearchView.as_view()),
     path('api/v2/research/frequency/', research_api.ResearchFrequencyView.as_view()),
     path('api/v2/research/collocations/', research_api.ResearchCollocationsView.as_view()),
@@ -53,6 +70,9 @@ urlpatterns = [
     path('api/v2/translations/<str:language>/', translation_api.PublishedTranslationCatalogView.as_view(), name='translation-catalog'),
     path('api/v2/research/export/', research_api.ResearchCorpusExportView.as_view()),
     path('api/v2/workspace/export/', research_api.WorkspaceExportView.as_view()),
+    # Aniq /research/... yo'llari router'dan oldin turadi, aks holda detail-marshrut
+    # "search" kabi nomlarni pk sifatida ushlab qoladi.
+    path('api/v2/', include(router.urls)),
     path('api/v2/analytics/event/', PageEventView.as_view(), name='analytics-event'),
     path('api/v2/auth/token/refresh/', TokenRefreshView.as_view(),                     name='token-refresh'),
     path('api/v2/submit/',             korpus_api.SubmissionCreateView.as_view(),       name='v2-submit'),
@@ -73,6 +93,10 @@ urlpatterns = [
     path('app/qollanma/', serve_file, {'document_root': settings.BASE_DIR / 'templates' / 'qollanma', 'path': 'index.html'}),
     re_path(r'^app/qollanma/(?P<path>.+)$', serve_file, {'document_root': settings.BASE_DIR / 'templates' / 'qollanma'}),
     re_path(r'^app/(?!assets/).*$', react_index),
+
+    # ── SEO: sitemap va robots ────────────────────────────────────────────────
+    path('sitemap.xml', seo.sitemap, name='sitemap'),
+    path('robots.txt', seo.robots, name='robots'),
 
     # ── Bosh sahifa: saytga yo'naltirish (lokalda /app/, prodda Vercel) ───────
     path('', RedirectView.as_view(url=settings.FRONTEND_URL, permanent=False)),
