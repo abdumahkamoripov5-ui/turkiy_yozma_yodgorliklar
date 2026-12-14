@@ -24,6 +24,16 @@ class Command(BaseCommand):
             self.stdout.write('No transfer fixture; schema and cache are ready.')
         call_command('seed_scholarly_corpus', archive_samples=True, quarantine_unsourced=True)
         call_command('seed_military_terms')
+        # Tashqi manbalar registri va diakritikaga sezgir bo'lmagan qidiruv kalitlari
+        call_command('seed_corpus_sources')
+        call_command('rebuild_search_fold')
+        # Ixtiyoriy: bir martalik TDK sinxronizatsiyasi (probelli so'zlar ro'yxati)
+        tdk_terms = os.environ.get('VERCEL_SYNC_TDK_WORDS', '').split()
+        if tdk_terms:
+            try:
+                call_command('sync_tdk_lexicon', *tdk_terms, publish=True, delay=1.0)
+            except Exception as exc:  # tarmoq xatosi deploy'ni to'xtatmasin
+                self.stderr.write(f'TDK sinxronizatsiyasi bajarilmadi: {exc}')
         from django.contrib.auth import get_user_model
         User = get_user_model()
         password = os.environ.get('DJANGO_SUPERUSER_PASSWORD')
