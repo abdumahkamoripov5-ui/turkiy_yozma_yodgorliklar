@@ -1,7 +1,7 @@
 from django.db.models import F, Q
 
 START_YEAR = 601
-END_YEAR = 800
+END_YEAR = 1100  # VII–XI asr oxiri (XI asr 1100 da tugaydi)
 
 
 def core_monuments(queryset):

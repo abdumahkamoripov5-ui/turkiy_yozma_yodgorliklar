@@ -17,8 +17,8 @@ class CoreCorpusTests(TestCase):
         self.api = APIClient()
         self.api.force_authenticate(self.user)
         self.core = self.make_monument('Core', 732)
-        self.later = self.make_monument('Later', 930)
-        self.wide = self.make_monument('Wide range', 700, 900)
+        self.later = self.make_monument('Later', 1200)
+        self.wide = self.make_monument('Wide range', 1050, 1200)
         self.make_monument('Invalid range', 750, 730)
         self.make_monument('Draft', 735, status='Qoralama')
 
@@ -33,7 +33,7 @@ class CoreCorpusTests(TestCase):
 
     def test_core_period_is_inclusive_and_rejects_broad_or_invalid_ranges(self):
         first = self.make_monument('Start boundary', 601)
-        last = self.make_monument('End boundary', 800)
+        last = self.make_monument('End boundary', 1100)
         self.make_monument('Too early', 600)
         self.assertEqual(set(core_monuments(Monument.objects.filter(status='Chop etilgan')).values_list('pk', flat=True)),
                          {self.core.pk, first.pk, last.pk})

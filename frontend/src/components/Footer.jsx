@@ -14,7 +14,7 @@ export default function Footer() {
               <span className="brand-mark" aria-hidden="true">𐰋</span>
               <span className="brand-text">
                 Turkiy Meros
-                <small>VII–VIII · Digital Humanities</small>
+                <small>VII–XI · Digital Humanities</small>
               </span>
             </Link>
             <p>

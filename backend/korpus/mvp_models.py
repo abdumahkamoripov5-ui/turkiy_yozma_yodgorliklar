@@ -51,17 +51,40 @@ def validate_pages(value):
         raise ValidationError('Sahifalar [{"title": "...", "text": "..."}] shaklida boʻlsin.')
 
 
+QUIZ_TYPES = ('choice', 'fill', 'context', 'listen', 'match')
+
+
 def validate_quiz(value):
+    """Topshiriq turlari: choice (variantli), fill (dialogni toʻldirish), context (kontekstdan ma’no),
+    listen (eshitib topish, audio URL bilan), match (rasm–soʻz yoki juftliklarni moslashtirish)."""
     if not value:
         return
-    if (not isinstance(value, dict) or not isinstance(value.get('question'), str)
-            or not isinstance(value.get('options'), list)
+    message = ('Test: question, type (choice/fill/context/listen/match), explanation; '
+               'choice-turlarda options (2–6 matn) va answer; match’da pairs (2–6 juftlik).')
+    if not isinstance(value, dict) or not isinstance(value.get('question'), str):
+        raise ValidationError(message)
+    if value.get('type', 'choice') not in QUIZ_TYPES or not isinstance(value.get('explanation', ''), str):
+        raise ValidationError(message)
+    if value.get('type') == 'match':
+        pairs = value.get('pairs')
+        if (not isinstance(pairs, list) or not 2 <= len(pairs) <= 6
+                or any(not isinstance(pair, dict) or not isinstance(pair.get('left'), str)
+                       or not isinstance(pair.get('right'), str) or not pair['left'].strip() or not pair['right'].strip()
+                       for pair in pairs)):
+            raise ValidationError(message)
+        rights = [pair['right'].strip() for pair in pairs]
+        if len(set(rights)) != len(rights):
+            raise ValidationError('Juftliklarning oʻng tomoni takrorlanmasin.')
+        return
+    if (not isinstance(value.get('options'), list)
             or not 2 <= len(value['options']) <= 6
             or any(not isinstance(option, str) for option in value['options'])
             or type(value.get('answer')) is not int
-            or not 0 <= value['answer'] < len(value['options'])
-            or not isinstance(value.get('explanation', ''), str)):
-        raise ValidationError('Test: question, options (2–6 matn), answer (0 dan), explanation.')
+            or not 0 <= value['answer'] < len(value['options'])):
+        raise ValidationError(message)
+    audio = value.get('audio', '')
+    if audio and (not isinstance(audio, str) or not audio.startswith(('https://', 'http://'))):
+        raise ValidationError('Audio manzil http(s) bilan boshlanishi kerak.')
 
 
 class Book(models.Model):

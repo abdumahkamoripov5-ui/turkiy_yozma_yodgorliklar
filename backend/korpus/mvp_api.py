@@ -77,6 +77,17 @@ class BookSerializer(serializers.ModelSerializer):
                   'pages', 'page_count', 'source', 'is_sample']
 
 
+def match_order(count, lesson_id):
+    """Juftliklarning oʻng ustun tartibi: sodda, deterministik aylantirish (id boʻyicha)."""
+    shift = (lesson_id or 0) % count
+    return [(index + shift) % count for index in range(count)]
+
+
+def served_index(count, lesson_id, pair_index):
+    """Chap i-juftlik uchun oʻng ustundagi (koʻrsatilgan) variant tartib raqami."""
+    return match_order(count, lesson_id).index(pair_index)
+
+
 class LessonSerializer(serializers.ModelSerializer):
     words = serializers.SerializerMethodField()
     quiz = serializers.SerializerMethodField()
@@ -85,7 +96,18 @@ class LessonSerializer(serializers.ModelSerializer):
         return WordSerializer(obj.words.filter(published=True), many=True).data
 
     def get_quiz(self, obj):
-        return {key: value for key, value in obj.quiz.items() if key in ['question', 'options']}
+        quiz = obj.quiz or {}
+        if not quiz:
+            return {}
+        data = {key: quiz[key] for key in ('question', 'type', 'audio') if key in quiz}
+        if quiz.get('type') == 'match':
+            # Juftliklar har bir dars uchun aralashtiriladi (oʻng ustun tartibi id boʻyicha siljiydi).
+            pairs = quiz['pairs']
+            data['lefts'] = [pair['left'] for pair in pairs]
+            data['options'] = [pairs[index]['right'] for index in match_order(len(pairs), obj.id)]
+        else:
+            data['options'] = quiz['options']
+        return data
 
     class Meta:
         model = MediaLesson
@@ -233,11 +255,21 @@ class LessonViewSet(PublicReadOnlyViewSet):
     @action(detail=True, methods=['post'], permission_classes=[permissions.AllowAny])
     def answer(self, request, pk=None):
         lesson = self.get_object()
+        quiz = lesson.quiz or {}
         value = request.data.get('answer')
-        if not lesson.quiz or type(value) is not int or not 0 <= value < len(lesson.quiz['options']):
+        if quiz.get('type') == 'match':
+            count = len(quiz['pairs'])
+            if (not isinstance(value, list) or len(value) != count
+                    or any(type(item) is not int or not 0 <= item < count for item in value)
+                    or len(set(value)) != count):
+                raise ValidationError({'answer': 'Har bir chap tomonga oʻng tomondan bittadan variant tanlang.'})
+            # value[i] — chap i-juftlikka tanlangan oʻng variantning tartib raqami
+            correct = all(value[i] == served_index(count, lesson.id, i) for i in range(count))
+            return Response({'correct': correct, 'explanation': quiz.get('explanation', '')})
+        if not quiz or type(value) is not int or not 0 <= value < len(quiz['options']):
             raise ValidationError({'answer': 'Javob variantini tanlang.'})
-        return Response({'correct': value == lesson.quiz['answer'],
-                         'answer': lesson.quiz['answer'], 'explanation': lesson.quiz.get('explanation', '')})
+        return Response({'correct': value == quiz['answer'],
+                         'answer': quiz['answer'], 'explanation': quiz.get('explanation', '')})
 
 
 class PollViewSet(PublicReadOnlyViewSet):

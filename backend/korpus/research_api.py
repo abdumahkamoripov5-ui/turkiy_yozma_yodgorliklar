@@ -17,7 +17,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from .csv_utils import safe_cell
-from .corpus_scope import core_monuments
+from .corpus_scope import core_monuments, START_YEAR, END_YEAR
 from .models import EditorialSuggestion, Monument, MonumentLine, ReadingVariant, ResearchItem, WordForm
 from .reading import reading_data
 from .research import (canonical, collocation_data, filtered_monuments, frequency_data,
@@ -397,7 +397,7 @@ class CorpusQualityView(APIView):
                   'year_end': monument.year_end, **monument_quality(monument) }
                 for monument in filtered_monuments({'scope': 'core'})]
         words = WordEntry.objects.filter(published=True)
-        return Response({'scope': {'start': 601, 'end': 800}, 'monuments': rows,
+        return Response({'scope': {'start': START_YEAR, 'end': END_YEAR}, 'monuments': rows,
             'total': len(rows), 'with_bibliography': sum(row['has_bibliography'] for row in rows),
             'with_editorial_lines': sum(row['editorial_line_count'] > 0 for row in rows),
             'editorial_lines': sum(row['editorial_line_count'] for row in rows),
