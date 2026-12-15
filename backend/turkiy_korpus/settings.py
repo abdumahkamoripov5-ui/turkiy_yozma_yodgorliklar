@@ -320,7 +320,9 @@ CORS_ALLOWED_ORIGIN_REGEXES = [
 # ── Security ──────────────────────────────────────────────────────────────────
 SECURE_CONTENT_TYPE_NOSNIFF = True
 X_FRAME_OPTIONS              = 'DENY'
-REFERRER_POLICY              = 'strict-origin-when-cross-origin'
+# Django'ning haqiqiy sozlamasi (default 'same-origin' edi). Tashqi tile serverlari (OpenStreetMap)
+# Referer'siz so'rovlarni 403 bilan bloklaydi, shuning uchun origin yuboriladi.
+SECURE_REFERRER_POLICY       = 'strict-origin-when-cross-origin'
 # React SPA (/app/) uchun Content-Security-Policy — XSS bo'lsa ham tokenlarni begona domenga
 # yuborishni cheklaydi. Vercel'dagi nusxa frontend/vercel.json da.
 CONTENT_SECURITY_POLICY = (
