@@ -19,7 +19,7 @@ export default function MonumentCatalogue() {
     const id = params.get('monument')
     setSelected(id && /^\d+$/.test(id) ? { id: Number(id) } : null)
   }, [params])
-  const remote = useRemote(`/monuments/?${params}`)
+  const remote = useRemote(`/monuments/?scope=all&${params}`)
   const current = Object.fromEntries(params)
   const page = Number(params.get('page') || 1)
   const pages = Math.max(1, Math.ceil((remote.data?.count || 0) / 20))
