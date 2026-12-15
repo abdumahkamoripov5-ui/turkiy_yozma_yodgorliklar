@@ -18,7 +18,7 @@ const paths = [
 export default function MerosHome() {
   useMerosLocale()
   const [selected, setSelected] = useState(null)
-  const featured = useRemote('/monuments/featured/')
+  const featured = useRemote('/monuments/featured/?scope=all')
   const books = useRemote('/books/?page_size=3')
   const lessons = useRemote('/lessons/?page_size=2')
   const stats = useRemote('/monuments/stats/')

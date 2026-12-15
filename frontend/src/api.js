@@ -73,24 +73,26 @@ api.interceptors.response.use(
 
 export default api
 
+// Yodgorlik katalogi, kartasi va xaritasi barcha chop etilgan yodgorliklarni koʻrsatadi
+// (admin qoʻshgan yozuvlar ham). Faqat asosiy korpus statistikasi va qidiruvi scope=core ishlatadi.
 export const monuments = {
   async all(params = {}) {
     const items = []
     let page = 1
     let more = true
     while (more) {
-      const { data } = await api.get('/monuments/', { params: { ...params, page_size: 200, page } })
+      const { data } = await api.get('/monuments/', { params: { scope: 'all', ...params, page_size: 200, page } })
       items.push(...(data.results || data))
       more = Boolean(data.next)
       page += 1
     }
     return { data: items }
   },
-  list: params => api.get('/monuments/', { params }),
+  list: params => api.get('/monuments/', { params: { scope: 'all', ...params } }),
   // countView=false — koʻrishlar soni oshirilmaydi (?noview=1)
   get: (id, { countView = true } = {}) =>
-    api.get(`/monuments/${id}/`, { params: countView ? undefined : { noview: 1 } }),
-  featured: () => api.get('/monuments/featured/'),
+    api.get(`/monuments/${id}/`, { params: { scope: 'all', ...(countView ? {} : { noview: 1 }) } }),
+  featured: () => api.get('/monuments/featured/', { params: { scope: 'all' } }),
   stats: () => api.get('/monuments/stats/'),
   concordance: q => api.get('/monuments/concordance/', { params: { q } }),
   wordFrequency: limit => api.get('/monuments/word-frequency/', { params: { limit } }),
