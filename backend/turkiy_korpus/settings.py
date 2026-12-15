@@ -207,6 +207,14 @@ SPECTACULAR_SETTINGS = {
     'SERVE_INCLUDE_SCHEMA': False,
     'COMPONENT_SPLIT_REQUEST': True,
     'SORT_OPERATIONS': False,
+    # Bir xil "status" nomli, lekin turli qiymatli tanlovlar sxemada aralashib ketmasligi uchun.
+    'ENUM_NAME_OVERRIDES': {
+        'MonumentStatusEnum': 'korpus.models.Monument.STATUS_CHOICES',
+        'MonumentSubmissionStatusEnum': 'korpus.models.MonumentSubmission.STATUS_CHOICES',
+        'CorpusSourceStatusEnum': 'korpus.mvp_models.CorpusSource.STATUS_CHOICES',
+        'InterfaceTranslationStatusEnum': 'korpus.translation_models.InterfaceTranslation.STATUS_CHOICES',
+        'EditorialSuggestionStatusEnum': 'korpus.research_models.EditorialSuggestion.STATUS',
+    },
     'TAGS': [
         {'name': 'monuments', 'description': 'Yodgorliklar, satrlar va konkordans'},
         {'name': 'words', 'description': 'Tarixiy lugʻat va soʻz bogʻlanishlari'},
