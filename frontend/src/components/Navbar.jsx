@@ -122,7 +122,6 @@ export default function Navbar() {
           >
             <Search size={16} />
             <span>{c('Qidirish', 'Поиск', 'Search')}</span>
-            <kbd>Ctrl K</kbd>
           </button>
 
           <label className="nav-lang">
