@@ -15,8 +15,6 @@ from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django.utils.encoding import force_bytes
 from django.utils.http import urlsafe_base64_encode, urlsafe_base64_decode
-from drf_spectacular.types import OpenApiTypes
-from drf_spectacular.utils import extend_schema
 from rest_framework import serializers, permissions, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.exceptions import ValidationError
@@ -38,27 +36,27 @@ class WordSerializer(serializers.ModelSerializer):
     audio_credit = serializers.SerializerMethodField()
     audio_demo = serializers.SerializerMethodField()
 
-    def get_audio_demo(self, obj) -> bool:
+    def get_audio_demo(self, obj):
         return not (obj.audio_approved and obj.audio) and bool(demo_audio_url(obj))
 
-    def get_audio(self, obj) -> str | None:
+    def get_audio(self, obj):
         url = obj.audio.url if obj.audio_approved and obj.audio else demo_audio_url(obj)
         if not url:
             return None
         request = self.context.get('request')
         return request.build_absolute_uri(url) if request else url
 
-    def get_audio_kind(self, obj) -> str | None:
+    def get_audio_kind(self, obj):
         if self.get_audio_demo(obj):
             return 'ai'
         return obj.audio_kind if obj.audio_approved and obj.audio else None
 
-    def get_audio_credit(self, obj) -> str:
+    def get_audio_credit(self, obj):
         if self.get_audio_demo(obj):
             return 'Microsoft Edge TTS · uz-UZ-MadinaNeural'
         return obj.audio_credit if obj.audio_approved and obj.audio else ''
 
-    def get_reviewed(self, obj) -> bool:
+    def get_reviewed(self, obj):
         return obj.reviewed_at is not None and obj.reviewed_by_id is not None
 
     class Meta:
@@ -70,7 +68,7 @@ class WordSerializer(serializers.ModelSerializer):
 class BookSerializer(serializers.ModelSerializer):
     page_count = serializers.SerializerMethodField()
 
-    def get_page_count(self, obj) -> int:
+    def get_page_count(self, obj):
         return len(obj.pages)
 
     class Meta:
@@ -94,10 +92,10 @@ class LessonSerializer(serializers.ModelSerializer):
     words = serializers.SerializerMethodField()
     quiz = serializers.SerializerMethodField()
 
-    def get_words(self, obj) -> list:
+    def get_words(self, obj):
         return WordSerializer(obj.words.filter(published=True), many=True).data
 
-    def get_quiz(self, obj) -> dict:
+    def get_quiz(self, obj):
         quiz = obj.quiz or {}
         if not quiz:
             return {}
@@ -124,15 +122,15 @@ class PollSerializer(serializers.ModelSerializer):
     is_open = serializers.BooleanField(read_only=True)
     published_word = serializers.SerializerMethodField()
 
-    def get_options(self, obj) -> list:
+    def get_options(self, obj):
         return list(obj.options.annotate(votes_count=Count('votes')).values(
             'id', 'word', 'explanation', 'source', 'votes_count'))
 
-    def get_my_vote(self, obj) -> int | None:
+    def get_my_vote(self, obj):
         user = self.context['request'].user
         return obj.votes.filter(user=user).values_list('option_id', flat=True).first() if user.is_authenticated else None
 
-    def get_published_word(self, obj) -> dict | None:
+    def get_published_word(self, obj):
         entry = WordEntry.objects.filter(campaign=obj, published=True).first()
         return WordSerializer(entry).data if entry else None
 
@@ -156,9 +154,8 @@ class BookViewSet(PublicReadOnlyViewSet):
     def get_serializer(self, *args, **kwargs):
         serializer = super().get_serializer(*args, **kwargs)
         # Page content is only fetched when a reader opens a book.
-        child = getattr(serializer, 'child', None)
-        if self.action == 'list' and child is not None:
-            child.fields.pop('pages', None)
+        if self.action == 'list':
+            serializer.child.fields.pop('pages', None)
         return serializer
 
 
@@ -309,7 +306,7 @@ class ResearchSerializer(serializers.ModelSerializer):
             data.pop('reviewer_note', None)
         return data
 
-    def get_document_url(self, obj) -> str | None:
+    def get_document_url(self, obj):
         if obj.document:
             return self.context['request'].build_absolute_uri(f'/api/v2/research/{obj.pk}/document/')
         return None
@@ -452,7 +449,6 @@ def snippet(text, variants, limit=190):
     return text[:limit] + ('…' if len(text) > limit else '')
 
 
-@extend_schema(request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
 class UnifiedSearchView(APIView):
     """F01 — yodgorlik, lug'at, kitob, dars va ilmiy ishlar bo'yicha yagona qidiruv.
 
@@ -687,7 +683,7 @@ class NotificationSerializer(serializers.ModelSerializer):
         model = Notification
         fields = ['id', 'kind', 'title', 'body', 'url', 'read', 'read_at', 'created_at']
 
-    def get_read(self, obj) -> bool:
+    def get_read(self, obj):
         return obj.read_at is not None
 
 
@@ -709,7 +705,6 @@ class ProgressSerializer(serializers.ModelSerializer):
         read_only_fields = ['id', 'updated_at']
 
 
-@extend_schema(request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
 class AccountView(APIView):
     """F08 — shaxsiy kabinet: profil, qiziqishlar va hisob holati."""
     permission_classes = [permissions.IsAuthenticated]
@@ -737,7 +732,6 @@ class AccountView(APIView):
         return Response(serializer.data)
 
 
-@extend_schema(request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
 class VerifyEmailView(APIView):
     permission_classes = [permissions.AllowAny]
     throttle_classes = [ScopedRateThrottle]
@@ -760,7 +754,6 @@ class VerifyEmailView(APIView):
         return Response({'verified': True, 'username': user.get_username()})
 
 
-@extend_schema(request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
 class SendVerificationView(APIView):
     permission_classes = [permissions.IsAuthenticated]
     throttle_classes = [ScopedRateThrottle]
@@ -771,7 +764,6 @@ class SendVerificationView(APIView):
         return Response({'sent': sent})
 
 
-@extend_schema(request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
 class PasswordResetRequestView(APIView):
     permission_classes = [permissions.AllowAny]
     throttle_classes = [ScopedRateThrottle]
@@ -788,7 +780,6 @@ class PasswordResetRequestView(APIView):
         return Response({'sent': True})
 
 
-@extend_schema(request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
 class PasswordResetConfirmView(APIView):
     permission_classes = [permissions.AllowAny]
     throttle_classes = [ScopedRateThrottle]
@@ -819,8 +810,6 @@ class NotificationViewSet(viewsets.ReadOnlyModelViewSet):
     permission_classes = [permissions.IsAuthenticated]
 
     def get_queryset(self):
-        if getattr(self, 'swagger_fake_view', False):
-            return Notification.objects.none()
         return Notification.objects.filter(user=self.request.user)
 
     @action(detail=True, methods=['post'])
@@ -843,8 +832,6 @@ class SubscriptionViewSet(viewsets.ModelViewSet):
     http_method_names = ['get', 'post', 'delete', 'head', 'options']
 
     def get_queryset(self):
-        if getattr(self, 'swagger_fake_view', False):
-            return Subscription.objects.none()
         return Subscription.objects.filter(user=self.request.user)
 
     def perform_create(self, serializer):
@@ -862,8 +849,6 @@ class ProgressViewSet(viewsets.ModelViewSet):
     http_method_names = ['get', 'post', 'delete', 'head', 'options']
 
     def get_queryset(self):
-        if getattr(self, 'swagger_fake_view', False):
-            return LearningProgress.objects.none()
         qs = LearningProgress.objects.filter(user=self.request.user)
         kind = self.request.query_params.get('kind')
         return qs.filter(kind=kind) if kind else qs
@@ -904,7 +889,6 @@ class RegisterSerializer(serializers.ModelSerializer):
         return data
 
 
-@extend_schema(request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
 class RegisterView(APIView):
     permission_classes = [permissions.AllowAny]
     throttle_classes = [ScopedRateThrottle]
@@ -925,7 +909,6 @@ class RegisterView(APIView):
                          'access': str(token.access_token), 'refresh': str(token)}, status=201)
 
 
-@extend_schema(request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
 class HealthView(APIView):
     permission_classes = [permissions.AllowAny]
     authentication_classes = []
