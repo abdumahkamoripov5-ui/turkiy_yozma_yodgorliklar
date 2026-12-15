@@ -10,6 +10,8 @@ from django.db import transaction
 from django.db.models import Q
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import extend_schema
 from rest_framework import permissions, serializers, viewsets
 from rest_framework.decorators import action
 from rest_framework.exceptions import ValidationError
@@ -67,6 +69,7 @@ def add_citations(request, rows):
             row['citation'] += ' [Manbaga bogʻlangan tanlangan parcha; normalizatsiya va UZ tarjima ishchi; mustaqil ilmiy tasdiq: ' + ('bor' if row.get('expert_reviewed') else 'yoʻq') + '.]'
 
 
+@extend_schema(request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
 class ResearchSearchView(APIView):
     permission_classes = [permissions.IsAuthenticated]
     throttle_classes = [SearchRateThrottle]
@@ -85,6 +88,7 @@ class ResearchSearchView(APIView):
         return Response(result)
 
 
+@extend_schema(request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
 class ResearchFrequencyView(APIView):
     permission_classes = [permissions.IsAuthenticated]
     throttle_classes = [SearchRateThrottle]
@@ -100,6 +104,7 @@ class ResearchFrequencyView(APIView):
         return Response(data)
 
 
+@extend_schema(request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
 class ResearchCollocationsView(APIView):
     permission_classes = [permissions.IsAuthenticated]
     throttle_classes = [SearchRateThrottle]
@@ -108,6 +113,7 @@ class ResearchCollocationsView(APIView):
         return Response(collocation_data(request.query_params))
 
 
+@extend_schema(request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
 class ResearchOptionsView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
@@ -122,6 +128,7 @@ class ResearchOptionsView(APIView):
                          'monuments_truncated': qs.count() > 1000})
 
 
+@extend_schema(request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
 class MorphologyView(APIView):
     permission_classes = [permissions.IsAuthenticated]
     throttle_classes = [SearchRateThrottle]
@@ -144,6 +151,7 @@ class MorphologyView(APIView):
         return Response({'query': query, 'results': rows, 'reviewed_only': True})
 
 
+@extend_schema(request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
 class ReadingVariantsView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
@@ -183,6 +191,7 @@ class EditorialSuggestionSerializer(serializers.ModelSerializer):
         return value
 
 
+@extend_schema(request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
 class EditorialSuggestionView(APIView):
     permission_classes = [permissions.IsAuthenticated]
     throttle_classes = [SearchRateThrottle]
@@ -231,6 +240,8 @@ class WorkspaceViewSet(viewsets.ModelViewSet):
         return response
 
     def get_queryset(self):
+        if getattr(self, 'swagger_fake_view', False):
+            return ResearchItem.objects.none()
         qs = ResearchItem.objects.filter(user=self.request.user)
         for key in ('kind', 'collection'):
             if self.request.query_params.get(key):
@@ -270,6 +281,7 @@ class WorkspaceViewSet(viewsets.ModelViewSet):
             return Response(serializer.data, status=200 if row else 201)
 
 
+@extend_schema(request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
 class WorkspaceExportView(APIView):
     permission_classes = [permissions.IsAuthenticated]
     throttle_classes = [ExportRateThrottle]
@@ -354,6 +366,7 @@ def tei_export(monuments):
     return response
 
 
+@extend_schema(request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
 class ResearchCorpusExportView(APIView):
     permission_classes = [permissions.IsAuthenticated]
     throttle_classes = [ExportRateThrottle]
@@ -387,6 +400,7 @@ class ResearchCorpusExportView(APIView):
             ('original', 'Asl matn'), ('transliteration', 'Transliteratsiya'), ('translation', 'Tarjima'),
             ('source', 'Manba'), ('url', 'Havola'), ('provenance', 'Manba va huquqlar'), ('expert_reviewed', 'Mustaqil ilmiy tasdiq')], fmt, 'tanlangan-korpus')
 
+@extend_schema(request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
 class CorpusQualityView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
