@@ -1712,6 +1712,15 @@ input[type="number"], input:not([type]), select, textarea {
   .xp-source-how { flex-direction: column; }
 }
 
+/* Telefonda doimiy, blur bilan animatsiyalar kadr tushishiga (qotishga) sabab boʻladi: ularni oʻchiramiz. */
+@media (max-width: 720px) {
+  .xp-halo, .xp-orbit, .xp-orbit-ring, .xp-chip--a, .xp-chip--b, .xp-hero::before, .xp-hero::after,
+  .corpus-hero::before, .xp-marquee-track, .xp-marquee > *, .xp-cue, .xp-cue::after {
+    animation: none !important;
+  }
+  .xp-halo { filter: none; }
+}
+
 /* ── Reduced motion ──────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

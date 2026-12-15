@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useCallback, useEffect } from 'react'
+import { createContext, useContext, useState, useCallback, useEffect, useMemo } from 'react'
 import { getLang, setLang as setI18nLang, setPublishedTranslations, t } from '../i18n'
 import { EXTRA_LANGUAGES } from '../locale-additions'
 import api from '../api'
@@ -44,7 +44,7 @@ export function AppProvider({ children }) {
 
   useEffect(() => {
     let active = true
-    setPublishedTranslations(lang, {})
+    // Eski tarjimalar oʻchirilmaydi: matn yoʻqolib, qayta paydo boʻlmasligi uchun.
     api.get(`/translations/${lang}/`).then(({ data }) => {
       if (!active) return
       setPublishedTranslations(lang, data.translations)
@@ -79,10 +79,16 @@ export function AppProvider({ children }) {
     return () => window.removeEventListener('auth-expired', logout)
   }, [logout])
 
-  const translate = (key, vars) => { void translationVersion; return t(key, vars, lang) }
+  const translate = useCallback((key, vars) => t(key, vars, lang), [lang, translationVersion])
+
+  // Qiymat memoize qilinadi: boshqa holat oʻzgarganda butun ilova qayta chizilmasin.
+  const value = useMemo(
+    () => ({ theme, toggleTheme, lang, changeLang, user, login, logout, t: translate }),
+    [theme, toggleTheme, lang, changeLang, user, login, logout, translate],
+  )
 
   return (
-    <AppContext.Provider value={{ theme, toggleTheme, lang, changeLang, user, login, logout, t: translate }}>
+    <AppContext.Provider value={value}>
       {children}
     </AppContext.Provider>
   )

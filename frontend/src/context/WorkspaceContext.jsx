@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import api from '../api'
 import { useApp } from './AppContext'
 
@@ -10,6 +10,7 @@ export function WorkspaceProvider({ children }) {
   const latestOwner = useRef(owner)
   latestOwner.current = owner
   const generation = useRef(0)
+  const lastLoaded = useRef(0)
   const [state, setState] = useState({ owner: '', items: [], loading: false, error: false })
   const reload = useCallback(async () => {
     const turn = ++generation.current
@@ -39,7 +40,10 @@ export function WorkspaceProvider({ children }) {
         }
       }
       try { localStorage.setItem(`meros-migrated:${owner}`, '1') } catch { /* Server storage still works without local storage. */ }
-      if (turn === generation.current) setState({ owner, items: rows, loading: false, error: false })
+      if (turn === generation.current) {
+        lastLoaded.current = Date.now()
+        setState({ owner, items: rows, loading: false, error: false })
+      }
     } catch {
       if (turn === generation.current) setState(previous => ({ ...previous, loading: false, error: true }))
     }
@@ -48,7 +52,8 @@ export function WorkspaceProvider({ children }) {
   useEffect(() => { void reload(); return cancelLoad }, [reload, cancelLoad])
   useEffect(() => {
     const sync = event => { if (event.key === `meros-workspace:${owner}`) void reload() }
-    const visible = () => { if (!document.hidden && owner) void reload() }
+    // Tab qaytganda har safar barcha sahifalarni qayta yuklamaslik uchun, yangi boʻlsa oʻtkazib yuboramiz.
+    const visible = () => { if (!document.hidden && owner && Date.now() - lastLoaded.current > 60000) void reload() }
     window.addEventListener('storage', sync)
     document.addEventListener('visibilitychange', visible)
     return () => { window.removeEventListener('storage', sync); document.removeEventListener('visibilitychange', visible) }
@@ -83,7 +88,8 @@ export function WorkspaceProvider({ children }) {
     }
   }, [owner, notify])
   const current = state.owner === owner ? state : { items: [], loading: Boolean(owner), error: false }
-  return <WorkspaceContext.Provider value={{ ...current, save, remove, reload }}>{children}</WorkspaceContext.Provider>
+  const value = useMemo(() => ({ ...current, save, remove, reload }), [current, save, remove, reload])
+  return <WorkspaceContext.Provider value={value}>{children}</WorkspaceContext.Provider>
 }
 
 // eslint-disable-next-line react-refresh/only-export-components
