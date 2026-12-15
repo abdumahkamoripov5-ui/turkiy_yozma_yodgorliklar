@@ -7,6 +7,7 @@ from django.utils.safestring import mark_safe
 from django.db.models import Sum, Count, Q, Exists, OuterRef
 from django.utils import timezone
 from django.core.mail import send_mail
+from django.core.exceptions import PermissionDenied
 from django.conf import settings as django_settings
 from .csv_utils import safe_cell
 from .models import Monument, MonumentLine, SiteSettings, MonumentSubmission, LoginActivity
@@ -28,6 +29,22 @@ def make_featured(modeladmin, request, queryset):
 def remove_featured(modeladmin, request, queryset):
     updated = queryset.update(featured=False)
     modeladmin.message_user(request, f"{updated} ta yodgorlikdan 'Tanlangan' belgisi olindi.")
+
+
+@admin.action(description="📢 Tanlanganlarni chop etish (ommaga ochish)")
+def publish_monuments(modeladmin, request, queryset):
+    if not modeladmin.has_change_permission(request):
+        raise PermissionDenied
+    updated = queryset.exclude(status='Chop etilgan').update(status='Chop etilgan')
+    modeladmin.message_user(request, f"{updated} ta yodgorlik chop etildi.")
+
+
+@admin.action(description="📝 Tanlanganlarni qoralamaga qaytarish (yashirish)")
+def unpublish_monuments(modeladmin, request, queryset):
+    if not modeladmin.has_change_permission(request):
+        raise PermissionDenied
+    updated = queryset.exclude(status='Qoralama').update(status='Qoralama')
+    modeladmin.message_user(request, f"{updated} ta yodgorlik qoralamaga qaytarildi.")
 
 @admin.action(description="🔄 Koʻrishlar sonini nolga qaytarish")
 def reset_views(modeladmin, request, queryset):
@@ -112,7 +129,7 @@ class MonumentAdmin(admin.ModelAdmin):
     list_editable = ['featured']
     ordering      = ['year']
     readonly_fields = ['views', 'created_at', 'updated_at', 'image_preview_large']
-    actions = [make_featured, remove_featured, reset_views, export_csv]
+    actions = [publish_monuments, unpublish_monuments, make_featured, remove_featured, reset_views, export_csv]
     list_per_page = 20
 
     fieldsets = (

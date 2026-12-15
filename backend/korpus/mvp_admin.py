@@ -22,6 +22,30 @@ class BookAdmin(admin.ModelAdmin):
     search_fields = ['title', 'author']
 
 
+@admin.action(description="📢 Tanlangan soʻzlarni nashr qilish (manba va maʼno talab qilinadi)")
+def publish_words(modeladmin, request, queryset):
+    if not modeladmin.has_change_permission(request):
+        raise PermissionDenied
+    ready, missing = [], []
+    for word in queryset.exclude(published=True):
+        if word.source.strip() and word.meaning.strip():
+            ready.append(word.pk)
+        else:
+            missing.append(word.word)
+    WordEntry.objects.filter(pk__in=ready).update(published=True)
+    modeladmin.message_user(request, f"{len(ready)} ta soʻz nashr qilindi.")
+    if missing:
+        modeladmin.message_user(request, f"Manba yoki maʼno yoʻq, nashr qilinmadi: {', '.join(missing)}", level=messages.WARNING)
+
+
+@admin.action(description="📝 Tanlangan soʻzlarni yashirish (qoralama)")
+def unpublish_words(modeladmin, request, queryset):
+    if not modeladmin.has_change_permission(request):
+        raise PermissionDenied
+    updated = queryset.filter(published=True).update(published=False)
+    modeladmin.message_user(request, f"{updated} ta soʻz yashirildi.")
+
+
 @admin.register(WordEntry)
 class WordAdmin(ScientificReviewMixin, admin.ModelAdmin):
     form = WordAdminForm
@@ -38,7 +62,7 @@ class WordAdmin(ScientificReviewMixin, admin.ModelAdmin):
     list_filter = ['status', 'published']
     search_fields = ['word', 'meaning']
     readonly_fields = ['campaign', 'reviewed_by', 'reviewed_at', 'audio_preview']
-    actions = [approve_scientific_content]
+    actions = [approve_scientific_content, publish_words, unpublish_words]
 
     @admin.display(description='Audioni tinglash')
     def audio_preview(self, obj):
