@@ -10,7 +10,7 @@ class MonumentListSerializer(serializers.ModelSerializer):
     century = serializers.SerializerMethodField()
     quality = serializers.SerializerMethodField()
 
-    def get_quality(self, obj) -> dict:
+    def get_quality(self, obj):
         from .corpus_scope import monument_quality
         return monument_quality(obj)
 
@@ -25,7 +25,7 @@ class MonumentListSerializer(serializers.ModelSerializer):
             'author_name', 'author_institution', 'is_user_submission',
         ]
 
-    def get_century(self, obj) -> str:
+    def get_century(self, obj):
         return century_of(obj.year)
 
 
@@ -36,7 +36,7 @@ class MonumentDetailSerializer(MonumentListSerializer):
     """
     reading = serializers.SerializerMethodField()
 
-    def get_reading(self, obj) -> dict:
+    def get_reading(self, obj):
         from .reading import reading_data
         return reading_data(obj)
 
