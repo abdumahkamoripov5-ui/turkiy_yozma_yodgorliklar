@@ -1,3 +1,5 @@
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import extend_schema
 from rest_framework import permissions, serializers, status
 from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
@@ -47,6 +49,7 @@ class CanGenerateTranslations(permissions.BasePermission):
         )
 
 
+@extend_schema(request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
 class GoogleTranslationDraftView(APIView):
     permission_classes = [CanGenerateTranslations]
     throttle_classes = [ScopedRateThrottle]
@@ -70,6 +73,7 @@ class GoogleTranslationDraftView(APIView):
         return Response({'batch_id': batch_id, 'results': results}, status=status.HTTP_201_CREATED)
 
 
+@extend_schema(request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
 class PublishedTranslationCatalogView(APIView):
     permission_classes = [permissions.AllowAny]
 

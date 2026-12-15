@@ -3,6 +3,8 @@ import re
 from collections import Counter
 from datetime import timedelta
 
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import extend_schema
 from rest_framework import viewsets, permissions, status, filters
 from rest_framework.decorators import action
 from rest_framework.response import Response
@@ -247,6 +249,7 @@ class MonumentViewSet(viewsets.ModelViewSet):
 
 # ── MonumentSubmission API ────────────────────────────────────────────────────
 
+@extend_schema(request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
 class SubmissionCreateView(APIView):
     permission_classes = [permissions.IsAuthenticated]
     # Spam va begona manzillarga xat yuborishni cheklash (settings: 'submit')
@@ -305,6 +308,7 @@ class SubmissionCreateView(APIView):
 
 # ── Taklif rasmi ──────────────────────────────────────────────────────────────
 
+@extend_schema(request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
 class SubmissionImageView(APIView):
     """Tasdiqlangan taklifning yuklangan rasmiga doimiy havola.
 
@@ -323,6 +327,7 @@ class SubmissionImageView(APIView):
 
 # ── SiteSettings API ──────────────────────────────────────────────────────────
 
+@extend_schema(request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
 class SiteSettingsView(APIView):
     permission_classes = [permissions.AllowAny]
 
@@ -335,6 +340,7 @@ class SiteSettingsView(APIView):
 
 # ── Export ────────────────────────────────────────────────────────────────────
 
+@extend_schema(request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
 class ExportView(APIView):
     permission_classes = [permissions.IsAuthenticated]
     throttle_classes = [ExportRateThrottle]
