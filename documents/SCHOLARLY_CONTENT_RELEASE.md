@@ -79,7 +79,7 @@ Render build va Vercelning aniq chaqiriladigan `bootstrap_vercel` jarayoniga ush
 
 ## Tekshiruv
 
-Backend testlari: 147 ta (2026-12-03 tekshiruvi, shu jumladan sayt marshrutlari va SVG kartochka). Frontend testlari: 10 ta; lint va production build toza. Manba paketining takroriy importi, tahrirlarni saqlash, pozitsiya to‘qnashuvida rollback, haqiqiy shakldan lug‘atga o‘tish, eksportda huquqlar, soxta tasdiqning oldini olish va tahrirdan keyin tasdiqni bekor qilish tekshirildi.
+Backend testlari: 204 ta (2026-12-15 tekshiruvi, `manage.py test korpus`; shu jumladan sayt marshrutlari va SVG kartochka). Frontend testlari: 10 ta; lint va production build toza. Manba paketining takroriy importi, tahrirlarni saqlash, pozitsiya to‘qnashuvida rollback, haqiqiy shakldan lug‘atga o‘tish, eksportda huquqlar, soxta tasdiqning oldini olish va tahrirdan keyin tasdiqni bekor qilish tekshirildi.
 
 Brauzer: haqiqiy nashr skani yuklanishi, fransuzcha ko‘chirma, 11/37 ko‘rsatkichlari, qapıγqa shaklidan qapıγ maqolasiga o‘tish, provenance bilan eksport va mobil o‘lcham tekshirildi. Production build ham muvaffaqiyatli tugadi.
 
