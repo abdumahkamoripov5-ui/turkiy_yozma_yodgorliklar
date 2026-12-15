@@ -1,6 +1,14 @@
 # Turkiy Yozma Yodgorliklar Korpusi
 
-## Yangilangan MVP
+VII–XI asrlardagi turkiy yozma yodgorliklarning elektron korpusi. Orxun, Yenisey, uyg'ur va dastlabki islom davri matnlari — asl yozuv, transliteratsiya va tarjima bilan.
+
+**Jonli demo:** [turkiy-meros.vercel.app](https://turkiy-meros.vercel.app)
+
+- Django REST API + React (Vite) frontend
+- Qidiruv, konkordans (KWIC), statistika, lug'at, eksport (JSON · CSV · TEI-XML)
+- Tillar: o'zbek · rus · ingliz
+
+## Holat (MVP)
 
 Ochiq va sodda bosh sahifa → ixtiyoriy 3D sayohat va uchta yodgorlik/uchta so‘z
 bilan tanishish → bepul hisob orqali to‘liq korpus, tadqiqot vositalari, saqlash
@@ -20,8 +28,6 @@ Joriy MVPda tarixiy korpus, kengaytirilgan lug‘at, tadqiqot vositalari va sodd
 Ishlatish, administrator kirishi va MVP chegaralari: [MVP qo‘llanmasi](documents/MVP_QOLLANMA.md).
 
 MVP qamrovi va domen/serverning oylik-yillik smetasi (23.10.2026): [hujjat](documents/MVP_va_xarajatlar_2026-10-23.md), [Word nusxasi](documents/MVP_va_xarajatlar_2026-10-23.docx).
-
-VII–XI asrlardagi turkiy yozma yodgorliklarning elektron korpusi. Orxun, Yenisey, uyg'ur va dastlabki islom davri matnlari — asl yozuv, transliteratsiya va tarjima bilan.
 
 ## Texnologiyalar
 
