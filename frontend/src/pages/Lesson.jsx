@@ -29,7 +29,7 @@ function LessonContent({ lesson }) {
   }
   return <>
     <Link to="/learn" className="meros-back">{tr("← Oʻrganish boʻlimi")}</Link>
-    <PageHeading eyebrow={`${lesson.audience === 'children' ? tr("7–12 YOSH") : tr("12–18 YOSH")} / ${lesson.series} / ${lesson.episode}${tr('-QISM')}`} title={lesson.title}>{lesson.description}</PageHeading>
+    <PageHeading eyebrow={`${({ children: tr("7–12 YOSH"), teens: tr("12–18 YOSH"), adult: tr("KATTALAR") })[lesson.audience] || tr("YOSH GURUHI")} / ${lesson.series} / ${lesson.episode}${tr('-QISM')}`} title={lesson.title}>{lesson.description}</PageHeading>
     <div className="meros-lesson-layout"><div>
       {lesson.video ? <video ref={video} className="meros-video" controls playsInline preload="metadata" src={lesson.video}
         onLoadedMetadata={() => { const position = Number(stored(`meros-video-${lesson.id}`, 0)); if (position > 0 && position < video.current.duration - 2) video.current.currentTime = position }}

@@ -156,7 +156,7 @@ class MediaLesson(models.Model):
     title = models.CharField('Nomi', max_length=250)
     description = models.TextField('Tavsif')
     audience = models.CharField('Yosh guruhi', max_length=20,
-                                choices=[('children', '7–12 yosh'), ('teens', '12–18 yosh')])
+                                choices=[('children', '7–12 yosh'), ('teens', '12–18 yosh'), ('adult', 'Kattalar')])
     series = models.CharField('Serial', max_length=150, blank=True)
     episode = models.PositiveIntegerField('Qism', default=1)
     video = models.FileField('Video (MP4/WebM)', upload_to=public_upload, blank=True,
