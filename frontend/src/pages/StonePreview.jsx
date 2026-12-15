@@ -64,8 +64,8 @@ export default function StonePreview() {
           <span className="meros-eyebrow">{c('Turkiy Meros', 'Тюркское наследие', 'Turkiy Meros')}</span>
           <h1>{c('Kül Tigin bitiktoshi', 'Стела Кюль-тегина', 'The Kül Tigin stele')}</h1>
           <p>{c(
-            'VII–VIII asrlardagi turkiy yozma yodgorlikning eng mashhur namunasi. Asl matn, transliteratsiya va tarjima korpusda oʻrganiladi.',
-            'Один из самых известных памятников тюркской письменности VII–VIII веков. Подлинный текст, транслитерация и перевод изучаются в корпусе.',
+            'VII–XI asrlardagi turkiy yozma yodgorlikning eng mashhur namunasi. Asl matn, transliteratsiya va tarjima korpusda oʻrganiladi.',
+            'Один из самых известных памятников тюркской письменности VII–XI веков. Подлинный текст, транслитерация и перевод изучаются в корпусе.',
             'One of the best-known Turkic written monuments of the 7th–8th centuries. The original text, transliteration and translation are studied in the corpus.'
           )}</p>
           <div className="kultegin-actions">

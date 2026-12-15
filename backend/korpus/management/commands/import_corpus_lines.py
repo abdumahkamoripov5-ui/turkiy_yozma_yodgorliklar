@@ -42,7 +42,7 @@ class Command(BaseCommand):
                         raise CommandError(f'Row {number}: positive, unique line position required.')
                     seen.add(key)
                     if not core_monuments(Monument.objects.all()).filter(pk=monument_id).exists():
-                        raise CommandError(f'Row {number}: monument is missing or outside centuries VII–VIII.')
+                        raise CommandError(f'Row {number}: monument is missing or outside VII–XI centuries.')
                     if MonumentLine.objects.filter(monument_id=monument_id, position=position).exists():
                         raise CommandError(f'Row {number}: line already exists; edit it in the admin instead.')
                     line = MonumentLine(monument_id=monument_id, position=position,

@@ -87,7 +87,7 @@ export default function Navbar() {
       <div className="container">
         <span>
           <i className="ribbon-rune" aria-hidden="true">𐰋𐰃𐱅𐰏</i>
-          {c('VII–VIII asrlar · raqamli ilmiy korpus', 'VII–VIII века · цифровой научный корпус', '7th–8th centuries · a digital scholarly corpus')}
+          {c('VII–XI asrlar · raqamli ilmiy korpus', 'VII–XI века · цифровой научный корпус', '7th–8th centuries · a digital scholarly corpus')}
         </span>
         <Link to="/guide">
           {c('Foydalanish qoʻllanmasi', 'Руководство', 'Corpus guide')}
@@ -190,7 +190,7 @@ export default function Navbar() {
         <div className="nav-drawer-top">
           <Link to="/" className="brand">
             <span className="brand-mark" aria-hidden="true">𐰋</span>
-            <span className="brand-text">Turkiy Meros<small>{c('VII–VIII asrlar', 'VII–VIII века', '7th–8th centuries')}</small></span>
+            <span className="brand-text">Turkiy Meros<small>{c('VII–XI asrlar', 'VII–XI века', '7th–8th centuries')}</small></span>
           </Link>
           <button type="button" className="nav-icon" onClick={() => setOpen(false)} aria-label={c('Yopish', 'Закрыть', 'Close')}>
             <X size={18} />

@@ -134,7 +134,7 @@ export default function CorpusHome() {
         <div className="container xp-hero-grid">
           <div className="xp-hero-copy">
             <span className="xp-kicker">
-              {c('VII–VIII asrlar · raqamli ilmiy korpus', 'VII–VIII века · цифровой научный корпус', '7th–8th centuries · a digital scholarly corpus')}
+              {c('VII–XI asrlar · raqamli ilmiy korpus', 'VII–XI века · цифровой научный корпус', '7th–8th centuries · a digital scholarly corpus')}
             </span>
 
             <h1 className="xp-hero-title">
@@ -144,8 +144,8 @@ export default function CorpusHome() {
 
             <p className="xp-hero-lead">
               {c(
-                'VII–VIII asrlardagi turkiy yozma yodgorliklar. Asl bitiklardan soʻz maʼnosigacha — merosimizni oʻqing, qiyoslang va tadqiq eting.',
-                'Тюркские письменные памятники VII–VIII веков. От оригинальных надписей до значений слов — читайте, сравнивайте и исследуйте.',
+                'VII–XI asrlardagi turkiy yozma yodgorliklar. Asl bitiklardan soʻz maʼnosigacha — merosimizni oʻqing, qiyoslang va tadqiq eting.',
+                'Тюркские письменные памятники VII–XI веков. От оригинальных надписей до значений слов — читайте, сравнивайте и исследуйте.',
                 'Turkic written monuments of the 7th–8th centuries. From original inscriptions to the meaning of a word — read, compare and research our shared heritage.',
               )}
             </p>
@@ -196,7 +196,7 @@ export default function CorpusHome() {
 
             <div className="xp-hero-meta">
               <div>
-                <strong>{total ? <AnimatedNumber value={total} /> : 'VII–VIII'}</strong>
+                <strong>{total ? <AnimatedNumber value={total} /> : 'VII–XI'}</strong>
                 <span>{c('korpusdagi yodgorlik', 'памятников в корпусе', 'monuments in the corpus')}</span>
               </div>
               <div>

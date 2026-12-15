@@ -39,12 +39,51 @@ function LessonContent({ lesson }) {
       {error && <p className="error-msg" role="alert">{error}</p>}
       {lesson.is_sample && <p className="meros-notice">{tr("Oʻquv namunasi. Tayyor videolar loyiha jamoasi tomonidan keyinchalik yuklanadi.")}</p>}
       <section className="meros-transcript"><span className="meros-eyebrow">{tr("HIKOYA MATNI")}</span><h2>{tr("Diqqat bilan oʻqing")}</h2><p>{lesson.transcript || tr("Matn hali kiritilmagan.")}</p></section>
-      {lesson.quiz?.question && <section className="meros-quiz"><span className="meros-eyebrow">{tr("OʻZINGIZNI SINAB KOʻRING")}</span><h2>{lesson.quiz.question}</h2><fieldset disabled={busy || !!result}><legend className="sr-only">{tr("Javobni tanlang")}</legend>{lesson.quiz.options.map((option, index) => <label key={index} className={selection === index ? 'selected' : ''}><input type="radio" name="quiz" checked={selection === index} onChange={() => setSelection(index)} />{option}</label>)}</fieldset>
-        {!result ? <button className="btn btn-primary" disabled={selection === null || busy} onClick={answer}>{busy ? tr("Tekshirilmoqda…") : tr("Javobni tekshirish →")}</button> : <div className="meros-quiz-result" role="status"><h3>{result.correct ? tr("Toʻgʻri topdingiz!") : tr("Yana bir bor oʻrganamiz")}</h3><p>{result.explanation}</p><button className="btn btn-outline" onClick={() => { setSelection(null); setResult(null) }}>{tr("Qayta bajarish")}</button></div>}
-      </section>}
+      {lesson.quiz?.question && <QuizBlock quiz={lesson.quiz} selection={selection} setSelection={setSelection}
+        result={result} busy={busy} onAnswer={answer} onReset={() => { setSelection(null); setResult(null) }} />}
     </div><aside className="meros-word-sidebar"><SaveButton item={{ key: `lesson-${lesson.id}`, title: lesson.title, to: `/learn/${lesson.id}`, type: 'Dars' }} /><h2>{tr("Darsdagi soʻzlar")}</h2><p>{tr("Soʻzni tanlab, uning izohini koʻring.")}</p>{lesson.words.map(entry => <button className={`meros-word-chip ${word?.id === entry.id ? 'active' : ''}`} key={entry.id} onClick={() => setWord(entry)}>{entry.word} ↗</button>)}
       {word && <div className="meros-word-detail"><h3>{word.word}</h3><p>{word.meaning}</p><blockquote>{word.example}</blockquote><small>{word.source}</small></div>}
       <Link to="/words" className="meros-text-link">{tr("Lugʻatni ochish →")}</Link>
     </aside></div>
   </>
+}
+
+
+function QuizBlock({ quiz, selection, setSelection, result, busy, onAnswer, onReset }) {
+  const type = quiz.type || 'choice'
+  const labels = {
+    choice: tr("OʻZINGIZNI SINAB KOʻRING"),
+    fill: tr("DIALOGNI TOʻLDIRING"),
+    context: tr("KONTEKSTDAN MAʼNONI TANLANG"),
+    listen: tr("ESHITIB TOPING"),
+    match: tr("SOʻZNI MOSLANG"),
+  }
+  const isMatch = type === 'match'
+  const ready = isMatch
+    ? Array.isArray(selection) && selection.length === quiz.lefts.length && selection.every(value => value !== null)
+    : selection !== null
+  const pick = (index, value) => {
+    const next = Array.isArray(selection) ? [...selection] : quiz.lefts.map(() => null)
+    next[index] = value
+    setSelection(next)
+  }
+  return <section className="meros-quiz">
+    <span className="meros-eyebrow">{labels[type] || labels.choice}</span>
+    <h2>{quiz.question}</h2>
+    {type === 'listen' && quiz.audio && <audio controls preload="none" src={quiz.audio}>{tr("Brauzeringiz audioni qoʻllab-quvvatlamaydi.")}</audio>}
+    <fieldset disabled={busy || !!result}><legend className="sr-only">{tr("Javobni tanlang")}</legend>
+      {isMatch
+        ? quiz.lefts.map((left, index) => <label key={index}>{left}
+            <select value={Array.isArray(selection) && selection[index] !== null ? selection[index] : ''}
+              onChange={event => pick(index, event.target.value === '' ? null : Number(event.target.value))}>
+              <option value="">{tr("Tanlang")}</option>
+              {quiz.options.map((option, optionIndex) => <option key={optionIndex} value={optionIndex}>{option}</option>)}
+            </select></label>)
+        : quiz.options.map((option, index) => <label key={index} className={selection === index ? 'selected' : ''}>
+            <input type="radio" name="quiz" checked={selection === index} onChange={() => setSelection(index)} />{option}</label>)}
+    </fieldset>
+    {!result
+      ? <button className="btn btn-primary" disabled={!ready || busy} onClick={onAnswer}>{busy ? tr("Tekshirilmoqda…") : tr("Javobni tekshirish →")}</button>
+      : <div className="meros-quiz-result" role="status"><h3>{result.correct ? tr("Toʻgʻri topdingiz!") : tr("Yana bir bor oʻrganamiz")}</h3><p>{result.explanation}</p><button className="btn btn-outline" onClick={onReset}>{tr("Qayta bajarish")}</button></div>}
+  </section>
 }

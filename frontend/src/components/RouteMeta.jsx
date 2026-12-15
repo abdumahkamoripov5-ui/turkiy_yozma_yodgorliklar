@@ -6,9 +6,9 @@ const BASE_TITLE = 'Turkiy Meros'
 const SITE_NAME = 'Turkiy Meros'
 
 const ROUTES = {
-  '/': ['Turkiy Meros — VII–VIII asrlardagi turkiy yozma yodgorliklar', 'VII–VIII asrlardagi turkiy yozma yodgorliklar: asl bitiklar, tarixiy lugʻat, elektron kitobxona, video darslar va yagona ilmiy qidiruv.'],
+  '/': ['Turkiy Meros — VII–XI asrlardagi turkiy yozma yodgorliklar', 'VII–XI asrlardagi turkiy yozma yodgorliklar: asl bitiklar, tarixiy lugʻat, elektron kitobxona, video darslar va yagona ilmiy qidiruv.'],
   '/search': ['Yagona qidiruv — Turkiy Meros', 'Yodgorlik matnlari, tarixiy lugʻat, kitoblar, video darslar va ilmiy ishlar boʻyicha yagona qidiruv.'],
-  '/monuments': ['Yodgorliklar katalogi — Turkiy Meros', 'VII–VIII asrlardagi turkiy yozma yodgorliklar katalogi: yil, joy, yozuv va mavzu boʻyicha filtr.'],
+  '/monuments': ['Yodgorliklar katalogi — Turkiy Meros', 'VII–XI asrlardagi turkiy yozma yodgorliklar katalogi: yil, joy, yozuv va mavzu boʻyicha filtr.'],
   '/corpus': ['Korpus qidiruvi va konkordans — Turkiy Meros', 'Asl matn, transliteratsiya va tarjima qatlamlari boʻyicha kontekstli qidiruv hamda konkordans.'],
   '/words': ['Tarixiy lugʻat — Turkiy Meros', 'Turkiy yozma yodgorliklardagi tarixiy soʻzlar, maʼnolar, misollar va hozirgi turkiy tillardagi shakllar.'],
   '/library': ['Ochiq kitobxona — Turkiy Meros', 'Turkiy merosga oid elektron kitoblar: bepul oʻqish, qidirish va xatchoʻp saqlash.'],
@@ -17,7 +17,7 @@ const ROUTES = {
   '/polls': ['Tarixiy soʻz boʻyicha ovoz berish — Turkiy Meros', 'Tarixiy atamalar talqini boʻyicha ochiq ovoz berish va jamoatchilik tanlovi natijalari.'],
   '/sources': ['Ilmiy manbalar — Turkiy Meros', 'Yodgorliklar boʻyicha ilmiy nashrlar, bibliografiya va foydalanish shartlari.'],
   '/map': ['Geografik xarita — Turkiy Meros', 'Turkiy yozma yodgorliklarning topilgan joylari va saqlanadigan muzeylari xaritada.'],
-  '/timeline': ['Vaqt chizigʻi — Turkiy Meros', 'VII–VIII asrlar turkiy yozma merosi xronologiyasi va yodgorliklararo bogʻlanish.'],
+  '/timeline': ['Vaqt chizigʻi — Turkiy Meros', 'VII–XI asrlar turkiy yozma merosi xronologiyasi va yodgorliklararo bogʻlanish.'],
   '/stats': ['Korpus statistikasi — Turkiy Meros', 'Korpus hajmi, soʻz boyligi, yodgorliklar va qidiruvlar boʻyicha jonli statistika.'],
   '/quality': ['Korpus sifati — Turkiy Meros', 'Manbalar, tekshiruv holati va ilmiy ishonchlilik koʻrsatkichlari.'],
   '/guide': ['Foydalanish qoʻllanmasi — Turkiy Meros', 'Korpus, lugʻat, kitobxona va tadqiqot vositalaridan foydalanish boʻyicha qoʻllanma.'],

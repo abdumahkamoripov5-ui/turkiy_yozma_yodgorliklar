@@ -2,7 +2,7 @@ import json
 from collections import Counter
 from django.core.management.base import BaseCommand
 from korpus.models import Monument, WordEntry
-from korpus.corpus_scope import monument_quality
+from korpus.corpus_scope import monument_quality, START_YEAR, END_YEAR
 
 
 class Command(BaseCommand):
@@ -28,7 +28,7 @@ class Command(BaseCommand):
                 'year_end': monument.year_end, 'published': monument.status == 'Chop etilgan',
                 'quality': quality, 'issues': issues})
         words = WordEntry.objects.filter(published=True)
-        report = {'scope': {'start': 601, 'end': 800}, 'monuments': rows,
+        report = {'scope': {'start': START_YEAR, 'end': END_YEAR}, 'monuments': rows,
             'issue_counts': dict(Counter(issue for row in rows for issue in row['issues'])),
             'published_words': words.count(),
             'source_prepared_words': sum(word.provenance.get('verification') == 'source_prepared' for word in words),
